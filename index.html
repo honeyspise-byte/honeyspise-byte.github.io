@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ハニースパイス｜Honey &amp; Spice</title>
+  <style>
+    :root {
+      --bg: #fffaf7;
+      --card: #ffffff;
+      --text: #2d2628;
+      --sub: #73676a;
+      --accent: #e06d85;
+      --border: #f0e2e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: linear-gradient(180deg, #fff6f8 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tool-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .brand-desc {
+      font-size: 0.88rem;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .tag-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      background: #fdecef;
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(45, 38, 40, 0.04);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .link-sub {
+      font-size: 0.78rem;
+      color: var(--sub);
+      font-weight: 400;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .members {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+    .member-item {
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+    .member-name { font-weight: 700; display: block; margin-bottom: 2px; }
+    .member-note { font-size: 0.75rem; color: var(--sub); }
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .en { display: none; }
+    body.lang-en .ja { display: none; }
+    body.lang-en .en { display: inline; }
+    body.lang-en div.en, body.lang-en p.en { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <button class="tool-btn" type="button" onclick="toggleLang()" id="langBtn">EN / 日本語</button>
+      <button class="tool-btn" type="button" onclick="copyUrl()" id="copyBtn">URL Copy</button>
+    </div>
+
+    <header class="header">
+      <h1 class="brand-title">ハニースパイス｜Honey &amp; Spice</h1>
+      <p class="brand-desc ja">オリジナルキャラクターの日常やAIイラスト・動画制作をゆるく楽しむクリエイティブプロジェクトです。</p>
+      <p class="brand-desc en">Original anime-style AI art, short videos, and character creative project.</p>
+      <span class="tag-badge">#ハニスパGirls</span>
+    </header>
+
+    <nav class="links">
+      <a class="link-btn" href="https://www.tiktok.com/@weekly_honey_spice" target="_blank" rel="noopener noreferrer">
+        <span>TikTok</span>
+        <span class="link-sub">@weekly_honey_spice</span>
+      </a>
+      <a class="link-btn" href="https://www.youtube.com/channel/UCz1gHvRnNPOtn4AuuI_lbFg" target="_blank" rel="noopener noreferrer">
+        <span>YouTube Shorts</span>
+        <span class="link-sub">Honey &amp; Spice</span>
+      </a>
+      <a class="link-btn" href="https://honey-spice.booth.pm/" target="_blank" rel="noopener noreferrer">
+        <span>BOOTH</span>
+        <span class="link-sub ja">日本語アーカイブ</span>
+        <span class="link-sub en">JP Archive</span>
+      </a>
+      <a class="link-btn" href="https://honeyspice.gumroad.com/" target="_blank" rel="noopener noreferrer">
+        <span>Gumroad</span>
+        <span class="link-sub ja">英語アーカイブ</span>
+        <span class="link-sub en">EN Archive</span>
+      </a>
+      <a class="link-btn" href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">
+        <span>X (Twitter)</span>
+        <span class="link-sub">@haneyspise</span>
+      </a>
+    </nav>
+
+    <section class="section-card">
+      <h2 class="section-title ja">ハニスパGirls（主要メンバー）</h2>
+      <h2 class="section-title en">Honey &amp; Spice Girls</h2>
+      <div class="members">
+        <div class="member-item">
+          <span class="member-name ja">緋月</span>
+          <span class="member-name en">Hizuki</span>
+          <span class="member-note ja">看板娘・企画ナビ</span>
+          <span class="member-note en">Mascot &amp; Navigator</span>
+        </div>
+        <div class="member-item">
+          <span class="member-name ja">氷室</span>
+          <span class="member-name en">Himuro</span>
+          <span class="member-note ja">クール・読書好き</span>
+          <span class="member-note en">Cool Beauty</span>
+        </div>
+        <div class="member-item">
+          <span class="member-name ja">陽向</span>
+          <span class="member-name en">Hinata</span>
+          <span class="member-note ja">陽だまり・癒し系</span>
+          <span class="member-note en">Sunny &amp; Sweet</span>
+        </div>
+        <div class="member-item">
+          <span class="member-name ja">桜庭</span>
+          <span class="member-name en">Sakuraba</span>
+          <span class="member-note ja">華やかモデル系</span>
+          <span class="member-note en">Glamorous Model</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="ja">※当プロジェクトのイラスト・動画はAI生成技術を活用して制作しています。<br>※全年齢向け・登場キャラクターはすべて成人設定のフィクションです。</p>
+      <p class="en">*Illustrations and videos are created using AI generation technology.<br>*General audiences. All characters depicted are fictional adults.</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleLang() {
+      document.body.classList.toggle('lang-en');
+    }
+    function copyUrl() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        var btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = 'URL Copy'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
