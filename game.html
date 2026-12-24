@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSGs ミニゲームラボ｜相性診断クイズ＆おしゃべりミニノベル — Honey &amp; Spice</title>
+  <meta name="description" content="ハニースパイス（HSGs）全10ヒロインと無料で遊べるブラウザミニゲーム！10ヒロイン相性診断クイズ＆分岐おしゃべりミニノベル。（AI生成作品・全年齢向け）" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
+
+    :root {
+      --hero-main: #c8103a;
+      --hero-deep: #2a0712;
+      --hero-accent: #e8c37a;
+      --hero-accent2: #fbe8b6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(251, 191, 36, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 16%, rgba(244, 63, 94, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(192, 132, 252, 0.14) 0%, transparent 50%),
+        linear-gradient(160deg, #fff8ef 0%, #fff1f5 48%, #f8f4ff 100%);
+      min-height: 100vh;
+    }
+
+    .font-editorial { font-family: 'Cormorant Garamond', 'Inter', serif; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(180, 95, 120, 0.12);
+    }
+
+    .stage-panel {
+      background:
+        radial-gradient(circle at 75% 24%, color-mix(in srgb, var(--hero-main) 46%, transparent) 0%, transparent 58%),
+        radial-gradient(circle at 18% 85%, color-mix(in srgb, var(--hero-accent) 24%, transparent) 0%, transparent 52%),
+        linear-gradient(145deg, color-mix(in srgb, var(--hero-deep) 92%, #0e0914) 0%, #15101f 58%, color-mix(in srgb, var(--hero-main) 34%, #120c1a) 100%);
+      box-shadow:
+        0 26px 60px rgba(24, 12, 32, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.45s ease;
+    }
+
+    .honeycomb-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .hero-art {
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.48));
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-art.switching {
+      opacity: 0;
+      transform: scale(0.97) translateY(8px);
+    }
+
+    .choice-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(200, 16, 58, 0.14);
+    }
+
+    .choice-btn:active {
+      transform: translateY(0);
+    }
+
+    .novel-box {
+      background: linear-gradient(180deg, rgba(16, 11, 24, 0.88) 0%, rgba(11, 7, 18, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out both;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.35s ease;
+    }
+
+    .pair-actor {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
+    }
+    .pair-actor.speaking {
+      transform: scale(1.04) translateY(-4px);
+      opacity: 1;
+      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.52)) brightness(1.04);
+      z-index: 15;
+    }
+    .pair-actor.listening {
+      transform: scale(0.93) translateY(6px);
+      opacity: 0.68;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35)) brightness(0.76) saturate(0.86);
+      z-index: 10;
+    }
+
+    .toast-enter { opacity: 1; transform: translate(-50%, 0); }
+    .toast-leave { opacity: 0; transform: translate(-50%, 10px); pointer-events: none; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/80 backdrop-blur-md">
+    <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Back to Portal -->
+      <a href="./index.html" id="nav-back"
+         class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition">
+        <span>←</span>
+        <span id="lbl-back">ポータルへ戻る</span>
+      </a>
+
+      <!-- Center: Mode Switcher Tabs -->
+      <div class="inline-flex items-center rounded-full bg-slate-100/95 p-1 border border-slate-200/80 text-xs font-extrabold" role="tablist">
+        <button id="tab-quiz" type="button" role="tab"
+                class="px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition">
+          💘 <span id="lbl-tab-quiz">相性診断クイズ</span>
+        </button>
+        <button id="tab-novel" type="button" role="tab"
+                class="px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition">
+          💬 <span id="lbl-tab-novel">おしゃべりミニノベル</span>
+        </button>
+        <button id="tab-pair" type="button" role="tab"
+                class="px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition">
+          🎀 <span id="lbl-tab-pair">ペア掛け合い劇場</span>
+        </button>
+      </div>
+
+      <!-- Right: SE Toggle & JP/EN Toggle -->
+      <div class="flex items-center gap-1.5">
+        <button id="btn-se" type="button"
+                class="px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[11px] font-extrabold transition"
+                title="効果音 ON/OFF">
+          🔊 <span id="lbl-se">SE ON</span>
+        </button>
+        <div class="inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold">
+          <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition">JP</button>
+          <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- =====================================================================
+         MODE 1: 10-HEROINE COMPATIBILITY QUIZ
+         ===================================================================== -->
+    <section id="section-quiz" class="animate-fade-up">
+
+      <!-- QUIZ: INTRO SCREEN -->
+      <div id="quiz-intro" class="stage-panel rounded-3xl overflow-hidden text-white relative border border-white/15">
+        <div class="honeycomb-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 px-5 sm:px-8 lg:px-10 py-7 lg:py-0 lg:min-h-[560px]">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 py-2 lg:py-8">
+            <span id="quiz-kicker" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-3">
+              🍯 HSGs INTERACTIVE LAB · FREE MINI GAME
+            </span>
+            <h1 id="quiz-title" class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-tight">
+              運命の推しが見つかる！<br />10ヒロイン相性診断クイズ
+            </h1>
+            <p id="quiz-intro-desc" class="text-sm sm:text-base text-white/85 leading-relaxed mt-3.5 max-w-xl">
+              ちょっとした休日の過ごし方や好きなドリンクから、全10人のハニスパガールズ（HSGs）の中であなたにぴったりの相性No.1ヒロインを診断します✨ 結果をそのままおしゃべりノベルやXシェアでも楽しめます！
+            </p>
+
+            <!-- Mini Medallion Strip -->
+            <div id="quiz-intro-medallions" class="flex flex-wrap items-center gap-2 mt-5"></div>
+
+            <!-- Kohane Host Bubble -->
+            <div class="mt-5 rounded-2xl bg-black/35 border border-amber-300/30 p-3.5 flex items-center gap-3 max-w-xl">
+              <img src="./assets/heroines/thumb_01.webp" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
+              <div class="text-xs sm:text-sm leading-snug">
+                <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 案内役：緋月</span>
+                <span id="quiz-host-line" class="text-white/95">「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」</span>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button id="btn-quiz-start" type="button"
+                      class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:brightness-110 text-white font-black text-sm sm:text-base shadow-xl transition transform hover:-translate-y-0.5">
+                ✨ <span id="lbl-quiz-start">診断をはじめる（全6問）</span>
+              </button>
+              <button type="button" onclick="switchMode('novel')"
+                      class="px-5 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition">
+                💬 <span id="lbl-jump-novel">先にノベルで遊ぶ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Jumbo Visual -->
+          <div class="lg:col-span-5 flex items-end justify-center h-[320px] sm:h-[400px] lg:h-[540px] relative">
+            <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
+                 style="background: radial-gradient(circle, #f43f5e 0%, transparent 72%);"></div>
+            <img src="./assets/heroines/closeup_01.webp" alt="#01 緋月 恋羽"
+                 class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ: QUESTION SCREEN -->
+      <div id="quiz-play" class="hidden max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 border border-rose-100">
+          <!-- Progress Bar -->
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 mb-2">
+            <span id="quiz-progress-text" class="text-rose-600">Q1 / 6</span>
+            <span id="quiz-progress-pct">17%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden mb-5">
+            <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-purple-500 transition-all duration-300" style="width: 16.6%;"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div class="mb-5">
+            <span id="quiz-q-tag" class="inline-block text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80 mb-2">QUESTION</span>
+            <h2 id="quiz-q-text" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug"></h2>
+          </div>
+
+          <!-- Choices Grid -->
+          <div id="quiz-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5"></div>
+
+          <!-- Kohane Reaction Footer -->
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70">
+            <div class="flex items-center gap-2.5">
+              <img src="./assets/heroines/thumb_01.webp" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
+              <p id="quiz-reaction" class="text-xs sm:text-sm font-medium text-slate-600"></p>
+            </div>
+            <button id="btn-quiz-back" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 transition">
+              ← <span id="lbl-quiz-back">1問もどる</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ: RESULT SCREEN -->
+      <div id="quiz-result" class="hidden animate-fade-up">
+        <div class="stage-panel rounded-3xl overflow-hidden text-white relative border border-white/15">
+          <div class="honeycomb-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end px-5 sm:px-8 pt-6 pb-6 lg:pb-0">
+            <!-- Left: Match Details -->
+            <div class="lg:col-span-6 lg:pb-8 flex flex-col justify-center">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="res-kicker" class="text-[11px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full bg-amber-400 text-slate-950">
+                  🎉 YOUR PERFECT MATCH
+                </span>
+                <span id="res-score-pill" class="text-xs font-black px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200">
+                  相性 97%
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3.5 mb-3">
+                <div id="res-medallion" class="w-16 h-16 shrink-0 drop-shadow-xl"></div>
+                <div>
+                  <p id="res-no-vol" class="text-xs font-extrabold tracking-wider text-amber-200">#01 · Vol.01</p>
+                  <h2 id="res-name" class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">緋月 恋羽</h2>
+                  <p id="res-name-en" class="text-xs font-bold tracking-[0.2em] text-white/75 uppercase">KOHANE HIZUKI</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-4 mb-3.5">
+                <div id="res-archetype" class="text-xs font-extrabold text-amber-300 mb-1"></div>
+                <p id="res-message" class="text-sm sm:text-base font-bold leading-relaxed text-white"></p>
+              </div>
+
+              <div class="rounded-2xl bg-black/35 border border-white/15 p-3.5 mb-4 text-xs sm:text-sm text-white/90 leading-relaxed">
+                <span id="lbl-res-reason" class="font-extrabold text-amber-300 block text-[11px] mb-1">✨ あなたとの相性ポイント</span>
+                <span id="res-reason"></span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap gap-2.5">
+                <button id="btn-res-novel" type="button"
+                        class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                  💬 <span id="lbl-res-novel">この子とおしゃべりノベルへ</span>
+                </button>
+                <a id="btn-res-xshare" href="#" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-3 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
+                  <span>𝕏</span>
+                  <span id="lbl-res-share">結果をXでシェア</span>
+                </a>
+                <button id="btn-res-copy" type="button"
+                        class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition">
+                  📋 <span id="lbl-res-copy">結果をコピー</span>
+                </button>
+                <button id="btn-res-retry" type="button"
+                        class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-bold text-xs sm:text-sm transition">
+                  🔄 <span id="lbl-res-retry">もう一度診断</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Jumbo Portrait + Toggle -->
+            <div class="lg:col-span-6 relative flex items-end justify-center h-[410px] sm:h-[490px] lg:h-[600px]">
+              <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
+                   style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
+              <img id="res-main-img" src="./assets/heroines/closeup_01.webp" alt="診断結果ヒロイン"
+                   class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
+              <button id="btn-res-toggle-view" type="button"
+                      class="absolute bottom-3 right-2 z-20 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/25 text-white text-xs font-extrabold backdrop-blur-md transition">
+                👗 <span id="lbl-res-toggle">全身を見る</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2nd & 3rd Runner-Ups -->
+        <div class="mt-6 glass-card rounded-3xl p-5 sm:p-6">
+          <h3 id="lbl-runner-ups" class="text-sm font-black text-slate-900 mb-3">💗 あなたと相性のいいサブヒロイン（2位・3位）</h3>
+          <div id="res-runner-ups" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE 2: INTERACTIVE VISUAL NOVEL (ALL 10 HEROINES PLAYABLE)
+         ===================================================================== -->
+    <section id="section-novel" class="hidden animate-fade-up">
+
+      <!-- NOVEL: HEROINE SELECTOR -->
+      <div id="novel-select" class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-[11px] font-extrabold tracking-widest uppercase text-rose-500">INTERACTIVE MINI VISUAL NOVEL</span>
+            <h1 id="novel-sel-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">
+              💬 おしゃべりミニノベル（全10ヒロイン）
+            </h1>
+            <p id="novel-sel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
+              好きなヒロインを選ぶと、特大ビジュアル付きの分岐ミニ会話がはじまります！クリアして全10個のエンブレムを集めよう✨
+            </p>
+          </div>
+          <div class="px-4 py-2 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-black text-amber-800">
+            🏆 <span id="lbl-cleared-count">クリア：0 / 10</span>
+          </div>
+        </div>
+
+        <div id="novel-hero-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- NOVEL: PLAY STAGE -->
+      <div id="novel-stage" class="hidden">
+        <div class="stage-panel rounded-3xl overflow-hidden text-white relative border border-white/15">
+          <div class="honeycomb-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+
+          <!-- Top HUD -->
+          <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 pt-4">
+            <div class="flex items-center gap-2">
+              <button id="btn-novel-list" type="button"
+                      class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-xs font-extrabold text-white transition">
+                ← <span id="lbl-novel-list">一覧へ</span>
+              </button>
+              <span id="novel-scene-pill" class="px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-[11px] font-bold text-amber-200">
+                SCENE 1 / 3
+              </span>
+            </div>
+
+            <!-- Tokimeki Meter + View Toggle -->
+            <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2 bg-black/45 backdrop-blur-md border border-rose-300/30 rounded-full px-3 py-1.5">
+                <span id="novel-heart-icon" class="text-sm leading-none">💖</span>
+                <span id="lbl-tokimeki" class="text-[11px] font-extrabold text-rose-200">ときめき</span>
+                <div class="w-20 sm:w-28 h-2 rounded-full bg-white/15 overflow-hidden">
+                  <div id="novel-meter-bar" class="h-full rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 transition-all duration-500" style="width: 30%;"></div>
+                </div>
+                <span id="novel-meter-val" class="text-[11px] font-black text-amber-200 w-8 text-right">30%</span>
+              </div>
+              <button id="btn-novel-view" type="button"
+                      class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-[11px] font-extrabold text-white transition">
+                👗 <span id="lbl-novel-view">全身切替</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage Body (PC Wide Split: Giant Portrait Right / Dialogue & Choices Left) -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end gap-4 px-4 sm:px-6 lg:px-8 pt-3 pb-5 lg:pb-0">
+            <!-- Heroine Portrait -->
+            <div class="order-1 lg:order-2 lg:col-span-6 relative flex items-end justify-center h-[350px] sm:h-[430px] lg:h-[600px]">
+              <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
+                   style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
+              <img id="novel-main-img" src="./assets/heroines/closeup_01.webp" alt="ヒロイン立ち絵"
+                   class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
+            </div>
+
+            <!-- Dialogue Box & Choices -->
+            <div class="order-2 lg:order-1 lg:col-span-6 lg:pb-7 flex flex-col justify-end">
+              <!-- Active Heroine Identity -->
+              <div class="flex items-center gap-3 mb-3">
+                <div id="novel-medallion" class="w-12 h-12 shrink-0 drop-shadow-lg"></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span id="novel-hero-no" class="text-xs font-black text-amber-300">#01</span>
+                    <span id="novel-scene-title" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/12 border border-white/15 text-white/90"></span>
+                  </div>
+                  <h2 id="novel-hero-name" class="text-xl sm:text-2xl font-black text-white leading-tight">緋月 恋羽</h2>
+                </div>
+              </div>
+
+              <!-- Dialogue Window (Click to finish typing) -->
+              <div id="novel-dialogue-box" class="novel-box rounded-2xl p-4 sm:p-5 cursor-pointer select-none min-h-[120px] flex flex-col justify-between mb-3.5">
+                <p id="novel-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
+                <div id="novel-click-hint" class="text-right text-[10px] font-bold text-amber-300/80 mt-2">
+                  ▼ クリックで全文表示
+                </div>
+              </div>
+
+              <!-- Branch Choices Container -->
+              <div id="novel-choices" class="space-y-2.5"></div>
+
+              <!-- Ending Card (Hidden until end) -->
+              <div id="novel-ending" class="hidden rounded-2xl bg-gradient-to-br from-amber-500/25 to-rose-600/25 border border-amber-300/45 p-4 sm:p-5 backdrop-blur-md animate-fade-up">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span id="novel-end-badge" class="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">TRUE SWEET END</span>
+                  <span id="novel-end-unlocked" class="text-xs font-extrabold text-amber-200">🏆 エンブレム獲得！</span>
+                </div>
+                <p id="novel-end-summary" class="text-xs sm:text-sm text-white/95 leading-relaxed mb-3.5"></p>
+                <div class="flex flex-wrap gap-2">
+                  <a id="btn-novel-xshare" href="#" target="_blank" rel="noopener noreferrer"
+                     class="px-4 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition">
+                    𝕏 <span id="lbl-novel-share">クリアをXでシェア</span>
+                  </a>
+                  <button id="btn-novel-replay" type="button"
+                          class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold transition">
+                    🔄 <span id="lbl-novel-replay">もう一度遊ぶ</span>
+                  </button>
+                  <button id="btn-novel-others" type="button"
+                          class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition">
+                    🎀 <span id="lbl-novel-others">他のヒロインを選ぶ</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE 3: PAIR THEATER (ALL 14 PAIRS DUAL PORTRAIT SKITS)
+         ===================================================================== -->
+    <section id="section-pair" class="hidden animate-fade-up">
+
+      <!-- PAIR: SELECTOR -->
+      <div id="pair-select" class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold tracking-widest uppercase text-fuchsia-600">DUAL-PORTRAIT PAIR THEATER</span>
+            <h1 id="pair-sel-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">
+              🎀 ペア掛け合い劇場（全14ペア）
+            </h1>
+            <p id="pair-sel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
+              可愛いペア相性マップに基づく2人の掛け合いショート劇場！途中の2択でリアクションが分岐します✨
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-pair-random" type="button"
+                    class="px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 text-white text-xs font-black shadow-md transition">
+              🎲 <span id="lbl-pair-random">ランダムで1組あそぶ</span>
+            </button>
+            <div class="px-4 py-2 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-black text-amber-800">
+              🏆 <span id="lbl-pair-cleared-count">クリア：0 / 14</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heroine Filter Chips -->
+        <div id="pair-hero-filter" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+        <!-- 14 Pair Cards Grid -->
+        <div id="pair-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+      </div>
+
+      <!-- PAIR: DUAL STAGE -->
+      <div id="pair-stage" class="hidden">
+        <div class="stage-panel rounded-3xl overflow-hidden text-white relative border border-white/15">
+          <div class="honeycomb-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+
+          <!-- Top HUD -->
+          <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 pt-4">
+            <div class="flex items-center gap-2">
+              <button id="btn-pair-list" type="button"
+                      class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-xs font-extrabold text-white transition">
+                ← <span id="lbl-pair-list">一覧へ</span>
+              </button>
+              <span id="pair-step-pill" class="px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-[11px] font-bold text-amber-200">
+                LINE 1 / 4
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pair-cat-pill" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-extrabold text-rose-100"></span>
+              <span id="pair-no-pill" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">PAIR 01</span>
+            </div>
+          </div>
+
+          <!-- Combo Title Header -->
+          <div class="relative z-20 text-center px-4 pt-3">
+            <h2 id="pair-combo-title" class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow"></h2>
+          </div>
+
+          <!-- Dual Portrait Area -->
+          <div class="relative z-10 grid grid-cols-2 items-end gap-2 sm:gap-6 px-3 sm:px-8 pt-2 h-[290px] sm:h-[380px] lg:h-[440px]">
+            <!-- Left Heroine -->
+            <div id="pair-actor-left" class="pair-actor listening relative flex items-end justify-center h-full">
+              <img id="pair-img-left" src="./assets/heroines/closeup_01.webp" alt="左ヒロイン"
+                   class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md whitespace-nowrap">
+                <span id="pair-med-left" class="w-5 h-5 shrink-0 block"></span>
+                <span id="pair-name-left" class="text-[11px] font-extrabold text-white"></span>
+              </div>
+            </div>
+            <!-- Right Heroine -->
+            <div id="pair-actor-right" class="pair-actor listening relative flex items-end justify-center h-full">
+              <img id="pair-img-right" src="./assets/heroines/closeup_02.webp" alt="右ヒロイン"
+                   class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md whitespace-nowrap">
+                <span id="pair-med-right" class="w-5 h-5 shrink-0 block"></span>
+                <span id="pair-name-right" class="text-[11px] font-extrabold text-white"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue & Choices Bottom Dock -->
+          <div class="relative z-20 px-4 sm:px-8 pb-6 pt-3">
+            <div class="max-w-4xl mx-auto">
+              <!-- Speaker Badge -->
+              <div id="pair-speaker-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-t-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm ml-2 shadow">
+                <span id="pair-speaker-name">緋月 恋羽</span>
+              </div>
+
+              <!-- Dialogue Box -->
+              <div id="pair-dialogue-box" class="novel-box rounded-2xl rounded-tl-sm p-4 sm:p-5 cursor-pointer select-none min-h-[108px] flex flex-col justify-between mb-3.5">
+                <p id="pair-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
+                <div id="pair-click-hint" class="text-right text-[10px] font-bold text-amber-300/80 mt-2">
+                  ▼ クリックで全文表示
+                </div>
+              </div>
+
+              <!-- Controls / Branch Choices -->
+              <div id="pair-choices" class="space-y-2.5"></div>
+
+              <!-- Ending Card -->
+              <div id="pair-ending" class="hidden rounded-2xl bg-gradient-to-br from-amber-500/25 to-rose-600/25 border border-amber-300/45 p-4 sm:p-5 backdrop-blur-md animate-fade-up">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span id="pair-end-badge" class="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">🏆 ペアクリア！</span>
+                  <span id="pair-end-unlocked" class="text-xs font-extrabold text-amber-200">スタンプ獲得✨</span>
+                </div>
+                <p id="pair-end-summary" class="text-xs sm:text-sm text-white/95 leading-relaxed mb-3.5"></p>
+                <div class="flex flex-wrap gap-2">
+                  <a id="btn-pair-xshare" href="#" target="_blank" rel="noopener noreferrer"
+                     class="px-4 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition">
+                    𝕏 <span id="lbl-pair-share">Xでシェア</span>
+                  </a>
+                  <button id="btn-pair-next" type="button"
+                          class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 text-xs font-black transition">
+                    → <span id="lbl-pair-next">次のペアへ</span>
+                  </button>
+                  <button id="btn-pair-replay" type="button"
+                          class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold transition">
+                    🔄 <span id="lbl-pair-replay">もう一度見る</span>
+                  </button>
+                  <button id="btn-pair-others" type="button"
+                          class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition">
+                    🎀 <span id="lbl-pair-others">一覧へもどる</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-rose-200/60 text-center pb-6">
+      <p id="footer-note" class="text-xs text-slate-500 leading-relaxed">
+        ※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />
+        登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
+      </p>
+      <p class="text-xs text-slate-400 mt-1.5 font-medium">&copy; 2026 Honey &amp; Spice (HSGs Interactive Lab)</p>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+       class="toast-leave fixed bottom-6 left-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-200">
+    コピーしました
+  </div>
+
+  <script>
+    const PORTAL_URL = 'https://honeyspise-byte.github.io/';
+    const STORAGE_KEY = 'hsgs_cleared_v1';
+    const PAIR_STORAGE_KEY = 'hsgs_pairs_cleared_v1';
+
+    /* =========================================================================
+       HEROINES MASTER DATA (10 Heroines, bilingual JP/EN, unified medallions)
+       ========================================================================= */
+    const HEROINES = [
+      {
+        id: 1, pad: '01', no: '#01', vol: 'Vol.01', surnameJa: '緋月', surnameEn: 'Hizuki',
+        nameJa: '緋月 恋羽', nameEn: 'KOHANE HIZUKI', age: 24,
+        archetypeJa: '看板娘・甘々×ヤンデレ', archetypeEn: 'Mascot · Sweet & Devoted',
+        motifKey: 'star',
+        colors: { main: '#c8103a', deep: '#3a0614', accent: '#e8c37a', accent2: '#fbe8b6' },
+        resMsgJa: '「えへへ、やっぱりキミの1番は私だよね？ 今日はもう、帰さないよ？♡」',
+        resMsgEn: '"Hehe, I knew I was your #1! I\'m not letting you go home today, okay? ♡"',
+        resReasonJa: 'まっすぐな愛情や距離の近さを求めるあなたと、看板娘・緋月の甘々スピードが100点満点でシンクロ！',
+        resReasonEn: 'Your love for heartfelt warmth and zero-distance affection syncs perfectly with mascot Kohane!'
+      },
+      {
+        id: 2, pad: '02', no: '#02', vol: 'Vol.02', surnameJa: '氷室', surnameEn: 'Himuro',
+        nameJa: '氷室 紗夜', nameEn: 'SAYA HIMURO', age: 24,
+        archetypeJa: 'クール優等生×二人きり甘え', archetypeEn: 'Cool Editor × Secretly Clingy',
+        motifKey: 'moon',
+        colors: { main: '#1f4fd1', deep: '#070b1e', accent: '#9fc0ff', accent2: '#dbe7ff' },
+        resMsgJa: '「……結果が私？ ……まあ、悪くありませんね。あなたにだけ、眼鏡を外してあげます。」',
+        resMsgEn: '"...You matched with me? Well, that\'s not unreasonable. I\'ll take off my glasses, just for you."',
+        resReasonJa: '落ち着いた大人の時間と、ふと見せる照れギャップに弱いあなたに紗夜ちゃんがベストマッチ。',
+        resReasonEn: 'You appreciate calm, intelligent evenings — and the rare warmth when her cool guard melts.'
+      },
+      {
+        id: 3, pad: '03', no: '#03', vol: 'Vol.03', surnameJa: '陽向', surnameEn: 'Hinata',
+        nameJa: '陽向 める', nameEn: 'MERU HINATA', age: 21,
+        archetypeJa: '陽だまり後輩×甘えんぼ小悪魔', archetypeEn: 'Sunny Junior × Sweet Tease',
+        motifKey: 'sun',
+        colors: { main: '#e08a2e', deep: '#2a1808', accent: '#f2d3a8', accent2: '#fbe9d2' },
+        resMsgJa: '「わぁっ、先輩と相性バッチリだぁ〜！ 今日のおやつ、ハチミツトースト半分こしよっ♡」',
+        resMsgEn: '"Yay, Senpai, we\'re a total match! Let\'s share some warm honey toast today ♡"',
+        resReasonJa: 'ぽかぽか癒やされる安心感と、ちょっとあざとい甘え方に思わず笑顔になるあなたにぴったり！',
+        resReasonEn: 'Cozy cafe warmth and playful affection make Meru your brightest everyday comfort.'
+      },
+      {
+        id: 4, pad: '04', no: '#04', vol: 'Vol.04', surnameJa: '桜庭', surnameEn: 'Sakuraba',
+        nameJa: '桜庭 ゆあ', nameEn: 'YUA SAKURABA', age: 23,
+        archetypeJa: '王道モデル×あざと独占欲', archetypeEn: 'Glamour Model × Charming Tease',
+        motifKey: 'sakura',
+        colors: { main: '#db6b92', deep: '#260f19', accent: '#e2dce8', accent2: '#fde8f0' },
+        resMsgJa: '「ふふっ、見る目あるじゃん♪ ……でも他の子の結果、見たりしないよね？」',
+        resMsgEn: '"Hehe, you\'ve got great taste ♪ ...You\'re not checking the other girls\' results, right?"',
+        resReasonJa: '華やかなセンスと、ちょっとヤキモチ焼きな王道ヒロイン感を楽しみたいあなたと相性抜群！',
+        resReasonEn: 'Stylish energy and cute jealous glances make Yua your dazzling number-one match.'
+      },
+      {
+        id: 5, pad: '05', no: '#05', vol: 'Vol.06', surnameJa: '白雪', surnameEn: 'Shirayuki',
+        nameJa: '白雪 紬', nameEn: 'TSUMUGI SHIRAYUKI', age: 22,
+        archetypeJa: '儚げ透明感×実は一番大胆', archetypeEn: 'Ethereal Artist × Secretly Bold',
+        motifKey: 'lily',
+        colors: { main: '#6f8ea9', deep: '#18222d', accent: '#8fd3f4', accent2: '#f4f8fb' },
+        resMsgJa: '「……ふふ、不思議な縁だね。よかったら今度、私のアトリエで二人きりでお話しよ？」',
+        resMsgEn: '"...Hehe, what a quiet twist of fate. Want to drop by my studio for tea sometime?"',
+        resReasonJa: '静かな美意識を持ちつつ、思いがけない大胆さにドキッとしたいあなたに紬ちゃんが運命の一人。',
+        resReasonEn: 'Quiet beauty paired with unexpectedly bold whispers hits right at your heart.'
+      },
+      {
+        id: 6, pad: '06', no: '#06', vol: 'Vol.07', surnameJa: '橘', surnameEn: 'Tachibana',
+        nameJa: '橘 琥珀', nameEn: 'KOHAKU TACHIBANA', age: 23,
+        archetypeJa: '小麦肌スポーティ姉御×乙女心', archetypeEn: 'Sporty Big Sis × Shy Heart',
+        motifKey: 'citrus',
+        colors: { main: '#e86317', deep: '#281104', accent: '#25b879', accent2: '#ffe0c4' },
+        resMsgJa: '「おっ、いい結果じゃん！ ……べ、別に嬉しいとかじゃないけど、今度ランニング付き合ってよな！」',
+        resMsgEn: '"Hey, not a bad match! ...N-Not that I\'m blushing or anything, just join me for a run next time!"',
+        resReasonJa: '爽やかで頼れる存在感と、褒めるとすぐ真っ赤になる乙女ギャップがあなたの好みにドンピシャ！',
+        resReasonEn: 'Energetic reliability hiding a super shy maiden heart makes Kohaku irresistible to you.'
+      },
+      {
+        id: 7, pad: '07', no: '#07', vol: 'Vol.08', surnameJa: '月城', surnameEn: 'Tsukishiro',
+        nameJa: '月城 玲奈', nameEn: 'REINA TSUKISHIRO', age: 24,
+        archetypeJa: '高嶺の花のお嬢様×秘密の逢瀬', archetypeEn: 'Noble Lady × Secret Rendezvous',
+        motifKey: 'rose',
+        colors: { main: '#723199', deep: '#1b0a28', accent: '#d6ae58', accent2: '#f3e5bc' },
+        resMsgJa: '「あら、お目が高いこと。……では今夜、私だけの秘密のお茶会へご招待いたしますわ。」',
+        resMsgEn: '"My, how discerning of you... Then tonight, I invite you to our private tea rendezvous."',
+        resReasonJa: '上品な非日常感と、二人だけの特別な距離感を味わいたいあなたに玲奈ちゃんが最高にマッチ！',
+        resReasonEn: 'Refined luxury and a secret after-hours smile align wonderfully with your style.'
+      },
+      {
+        id: 8, pad: '08', no: '#08', vol: 'Vol.09', surnameJa: '紅林', surnameEn: 'Kurebayashi',
+        nameJa: '紅林 ももか', nameEn: 'MOMOKA KUREBAYASHI', age: 20,
+        archetypeJa: '挑発小悪魔×ほんとは寂しがり', archetypeEn: 'Playful Imp × Secretly Lonely',
+        motifKey: 'wingedheart',
+        colors: { main: '#f03e78', deep: '#271226', accent: '#ffb3c9', accent2: '#ffe3ec' },
+        resMsgJa: '「ひゃっ、私が出たの？ ……ふふん、からかってあげてもいいけど、置いてかないでよ？」',
+        resMsgEn: '"Whoa, you got me? ...Hmph, I\'ll tease you plenty, just don\'t leave me behind, okay?"',
+        resReasonJa: 'テンポのいい掛け合いを楽しみながら、強がりの裏の可愛さを見抜けるあなたにピッタリ！',
+        resReasonEn: 'Playful banter and noticing the sweet lonely heart behind her wink make Momoka your match.'
+      },
+      {
+        id: 9, pad: '09', no: '#09', vol: 'Vol.11', surnameJa: '黒瀬', surnameEn: 'Kurose',
+        nameJa: '黒瀬 雫', nameEn: 'SHIZUKU KUROSE', age: 24,
+        archetypeJa: 'アンニュイ美人×雨夜の癒やし', archetypeEn: 'Book-Cafe Owner × Rainy Calm',
+        motifKey: 'umbrella',
+        colors: { main: '#2b6f80', deep: '#0b191e', accent: '#9fb4bf', accent2: '#e0ecef' },
+        resMsgJa: '「……いい雨だね。ちょうど珈琲を淹れたところ。ゆっくりしていかない？」',
+        resMsgEn: '"...Lovely rain tonight. I just brewed fresh coffee. Won\'t you stay a little?"',
+        resReasonJa: '騒がしくない静かな空間で、言葉少なでも心が通じ合う大人の癒やしを求めるあなたへ。',
+        resReasonEn: 'You love peaceful midnight vibes where silence feels cozy and comforting.'
+      },
+      {
+        id: 10, pad: '10', no: '#10', vol: 'Vol.12', surnameJa: '星宮', surnameEn: 'Hoshimiya',
+        nameJa: '星宮 愛莉', nameEn: 'AIRI HOSHIMIYA', age: 22,
+        archetypeJa: '国民的アイドル×舞台裏の素顔', archetypeEn: 'Star Idol × Backstage Smile',
+        motifKey: 'tiara',
+        colors: { main: '#d9a126', deep: '#261c06', accent: '#c5ace8', accent2: '#fff6dc' },
+        resMsgJa: '「キミが選んでくれて、すっごく嬉しい！ ……舞台裏の素顔も、内緒で見せてあげるね♡」',
+        resMsgEn: '"I\'m so happy you matched with me! ...I\'ll secretly show you my off-stage smile too ♡"',
+        resReasonJa: 'キラキラした前向きさと、自分だけに向けられる特別な笑顔に心を奪われるあなたに！',
+        resReasonEn: 'Dazzling starlight outside and a gentle secret smile just for you — Airi is your star!'
+      }
+    ];
+
+    /* Unified SVG Medallions */
+    function motifSvg(key, c) {
+      const a = c.accent2, b = c.accent;
+      if (key === 'star') return `<path d="M60 22 L69 47 L96 47 L74 63 L82 89 L60 73 L38 89 L46 63 L24 47 L51 47 Z" fill="${a}" stroke="${b}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="58" r="5" fill="${c.main}" opacity=".85"/><path d="M96 20 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="${a}" opacity=".8"/><path d="M24 86 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="${a}" opacity=".7"/>`;
+      if (key === 'moon') return `<path d="M74 20 A40 40 0 1 0 74 100 A32 32 0 1 1 74 20 Z" fill="${a}"/><path d="M84 44 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="${b}"/><circle cx="92" cy="78" r="2.2" fill="${a}"/><circle cx="30" cy="30" r="1.8" fill="${a}" opacity=".8"/>`;
+      if (key === 'sun') {
+        let rays = '';
+        for (let i = 0; i < 12; i++) {
+          const ang = i * 30 * Math.PI / 180;
+          const x1 = (60 + Math.cos(ang)*30).toFixed(1), y1 = (60 + Math.sin(ang)*30).toFixed(1);
+          const x2 = (60 + Math.cos(ang)*42).toFixed(1), y2 = (60 + Math.sin(ang)*42).toFixed(1);
+          rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`;
+        }
+        return rays + `<circle cx="60" cy="60" r="23" fill="${a}"/><circle cx="60" cy="60" r="17" fill="${b}" opacity=".55"/>`;
+      }
+      if (key === 'sakura') {
+        let petals = '';
+        for (let p = 0; p < 5; p++) {
+          petals += `<path transform="rotate(${p*72} 60 60)" d="M60 60 C50 50 48 36 55 27 C57 24 60 22 60 22 C60 22 63 24 65 27 C72 36 70 50 60 60 Z M57 25 L60 30 L63 25" fill="${a}" stroke="${b}" stroke-width="1"/>`;
+        }
+        return petals + `<circle cx="60" cy="60" r="6" fill="${c.main}"/><circle cx="92" cy="88" r="3.5" fill="${a}" opacity=".7"/>`;
+      }
+      if (key === 'lily') return `<path d="M60 20 C67 34 67 52 60 64 C53 52 53 34 60 20 Z" fill="${a}" stroke="${c.deep}" stroke-width="1.4"/><path d="M60 64 C44 58 34 44 33 31 C45 36 55 48 60 64 Z" fill="${a}" stroke="${c.deep}" stroke-width="1.4"/><path d="M60 64 C76 58 86 44 87 31 C75 36 65 48 60 64 Z" fill="${a}" stroke="${c.deep}" stroke-width="1.4"/><path d="M60 64 L60 96" stroke="${b}" stroke-width="3" stroke-linecap="round"/><path d="M60 79 C50 75 44 77 41 83 C49 85 55 83 60 79 Z" fill="${b}"/><circle cx="60" cy="48" r="3" fill="${b}"/>`;
+      if (key === 'citrus') return `<circle cx="60" cy="66" r="24" fill="${a}" stroke="${c.deep}" stroke-width="1.4"/><path d="M60 42 C60 30 72 22 86 24 C83 36 73 43 60 42 Z" fill="${b}" stroke="${c.deep}" stroke-width="1.2"/><path d="M60 42 L60 33" stroke="${c.deep}" stroke-width="2.2" stroke-linecap="round"/><circle cx="52" cy="58" r="3" fill="${c.main}" opacity=".45"/>`;
+      if (key === 'rose') return `<circle cx="60" cy="60" r="27" fill="${a}" opacity=".92"/><path d="M60 34 C76 34 86 46 84 62 C82 77 69 86 55 84 C41 82 34 70 37 56 C40 43 52 38 64 42 C74 46 77 57 72 67 C67 75 56 76 49 70 C44 65 45 55 52 51 C58 48 65 52 65 58 C65 63 60 66 56 64" fill="none" stroke="${c.deep}" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="${b}"/>`;
+      if (key === 'wingedheart') return `<path d="M36 52 C22 44 16 34 18 28 C25 34 31 35 37 32 C34 40 37 44 42 46 Z" fill="${c.deep}" stroke="${b}" stroke-width="1.2"/><path d="M84 52 C98 44 104 34 102 28 C95 34 89 35 83 32 C86 40 83 44 78 46 Z" fill="${c.deep}" stroke="${b}" stroke-width="1.2"/><path d="M60 88 C60 88 33 70 33 50 C33 40 41 34 50 36 C55 37 58 41 60 45 C62 41 65 37 70 36 C79 34 87 40 87 50 C87 70 60 88 60 88 Z" fill="${a}" stroke="${c.deep}" stroke-width="1.6"/>`;
+      if (key === 'umbrella') return `<path d="M26 58 A34 30 0 0 1 94 58 Q83 52 72 58 Q60 52 48 58 Q37 52 26 58 Z" fill="${b}" stroke="${a}" stroke-width="1.5"/><path d="M60 24 L60 82 A7 7 0 0 0 74 82" fill="none" stroke="${a}" stroke-width="3.2" stroke-linecap="round"/><path d="M78 70 C78 70 71 80 71 85 A7 7 0 0 0 85 85 C85 80 78 70 78 70 Z" fill="${a}"/>`;
+      return `<path d="M26 64 L36 38 L50 52 L60 30 L70 52 L84 38 L94 64 Z" fill="${a}" stroke="${b}" stroke-width="1.5" stroke-linejoin="round"/><rect x="26" y="64" width="68" height="7" rx="3" fill="${b}"/><path d="M60 72 L45 84 L48 69 Z M60 72 L75 84 L72 69 Z" fill="${b}"/><circle cx="60" cy="71" r="5" fill="${a}" stroke="${c.deep}" stroke-width="1.2"/><circle cx="60" cy="26" r="3" fill="${a}"/>`;
+    }
+
+    function emblemSvg(h, prefix) {
+      const c = h.colors;
+      const gid = `gm_${prefix}_${h.pad}`;
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
+        <defs><radialGradient id="${gid}" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="${c.main}" stop-opacity="0.96"/><stop offset="1" stop-color="${c.deep}"/></radialGradient></defs>
+        <circle cx="60" cy="60" r="56" fill="url(#${gid})" stroke="${c.accent}" stroke-width="2.5"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="${c.accent}" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2.5 4"/>
+        ${motifSvg(h.motifKey, c)}
+      </svg>`;
+    }
+
+    /* =========================================================================
+       LIGHTWEIGHT WEB AUDIO CHIMES (SE)
+       ========================================================================= */
+    let seEnabled = true;
+    let audioCtx = null;
+    function playChime(type = 'tap') {
+      if (!seEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = {
+          tap: [587.33],
+          choice: [523.25, 659.25],
+          heart: [659.25, 783.99, 1046.5],
+          win: [523.25, 659.25, 783.99, 1046.5]
+        }[type] || [523.25];
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.065);
+          gain.gain.setValueAtTime(0.001, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.065, now + i * 0.065 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       MODE 1: 6-QUESTION COMPATIBILITY QUIZ DATA
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        tagJa: 'Q1 · 休日の過ごし方', tagEn: 'Q1 · Ideal Weekend',
+        textJa: '次の休日、いちばんワクワクする予定は？',
+        textEn: 'Which weekend plan excites you the most?',
+        reactJa: '「なるほど〜！ 休日の過ごし方って性格がよく出るよね♪」',
+        reactEn: '"Ooh, nice pick! Weekends say so much about someone ♪"',
+        choices: [
+          { icon: '☕', ja: '日なたのカフェでのんびり新作スイーツ巡り', en: 'Cozy café hopping for new sweets', w: { 1: 2, 3: 3, 4: 2 } },
+          { icon: '📚', ja: '静かな書店や美術館でゆっくり感性をみがく', en: 'Quiet bookstores & art galleries', w: { 2: 3, 5: 3, 9: 2 } },
+          { icon: '🏃', ja: '外で思いきり体を動かしてリフレッシュ！', en: 'Getting active & moving outdoors!', w: { 6: 4, 3: 1, 8: 1 } },
+          { icon: '🌃', ja: '夜景の綺麗なラウンジやライブで特別な夜', en: 'City skyline lounge or live show', w: { 7: 3, 10: 3, 4: 1 } }
+        ]
+      },
+      {
+        tagJa: 'Q2 · カフェの注文', tagEn: 'Q2 · Café Order',
+        textJa: 'カフェでひと息つくなら、どのドリンクにする？',
+        textEn: 'Pick your go-to drink at a café!',
+        reactJa: '「美味しそう〜！ ちなみに私はいちごミルク派だよ🍓」',
+        reactEn: '"Sounds yummy! I\'m totally team strawberry milk 🍓"',
+        choices: [
+          { icon: '🍓', ja: '甘いいちごミルク・タピオカ・ピーチ系', en: 'Sweet strawberry milk or peach soda', w: { 1: 3, 8: 3, 10: 1 } },
+          { icon: '🖤', ja: '深煎りブラックコーヒー・アールグレイ', en: 'Dark roast coffee or Earl Grey tea', w: { 2: 3, 9: 3, 7: 2 } },
+          { icon: '🍯', ja: 'ハニーレモンティー・ハーブティー', en: 'Honey lemon or chamomile herb tea', w: { 3: 3, 5: 2, 10: 2 } },
+          { icon: '🍊', ja: '100%オレンジ・豆乳ラテ・ローズティー', en: 'Blood orange, soy latte, or rose tea', w: { 6: 3, 4: 3, 7: 1 } }
+        ]
+      },
+      {
+        tagJa: 'Q3 · ふたりの距離感', tagEn: 'Q3 · Ideal Distance',
+        textJa: '惹かれやすい「相手との距離感」はどっちに近い？',
+        textEn: 'Which relationship vibe makes your heart flutter most?',
+        reactJa: '「へぇ〜、そういうのが好みなんだね…しっかりメモしとこっ♡」',
+        reactEn: '"So that\'s your type... Taking mental notes right now ♡"',
+        choices: [
+          { icon: '💞', ja: '最初から距離ゼロ！まっすぐ甘く独占してほしい', en: 'Zero distance & total devotion from day one', w: { 1: 4, 4: 2, 10: 1 } },
+          { icon: '🌙', ja: '普段は凛としてるのに二人きりだと甘えてくる', en: 'Cool in public, secretly clingy in private', w: { 2: 3, 6: 3, 7: 2 } },
+          { icon: '☀️', ja: 'いつも笑顔で「そばにいて」と懐いてくる', en: 'Always smiling & leaning close warmly', w: { 3: 3, 8: 2, 10: 2 } },
+          { icon: '☔', ja: '静かな空間でふと本音を預けてくれる瞬間', en: 'Quiet shared moments & secret honesty', w: { 9: 4, 5: 3, 2: 1 } }
+        ]
+      },
+      {
+        tagJa: 'Q4 · 好きな時間帯', tagEn: 'Q4 · Favorite Time',
+        textJa: 'いちばん好きな時間帯や天気は？',
+        textEn: 'Which time of day or weather feels most like you?',
+        reactJa: '「季節や空気感も大事だよね！ あと2問で結果だよ〜！」',
+        reactEn: '"Atmosphere matters so much! Only 2 questions left!"',
+        choices: [
+          { icon: '🌅', ja: '爽やかで明るい朝の日ざし', en: 'Bright, crisp morning sunshine', w: { 6: 3, 3: 3, 1: 1 } },
+          { icon: '🌸', ja: 'お昼のきらきらした自然光', en: 'Sparkling afternoon daylight', w: { 4: 3, 5: 2, 10: 2 } },
+          { icon: '🌆', ja: 'ネオンが灯りはじめる夕暮れ〜宵の口', en: 'Twilight as neon lights come alive', w: { 8: 3, 1: 2, 10: 2 } },
+          { icon: '🌧️', ja: '静かな雨音やキャンドルの灯る夜', en: 'Rainy nights or warm candlelight', w: { 9: 3, 7: 3, 2: 2 } }
+        ]
+      },
+      {
+        tagJa: 'Q5 · グッとくるギャップ', tagEn: 'Q5 · Favorite Gap',
+        textJa: '思わず「ずるい…！」と心を奪われるギャップは？',
+        textEn: 'Which secret "gap" instantly steals your heart?',
+        reactJa: '「わかる〜！ みんな実はギャップの塊なんだよね✨」',
+        reactEn: '"I feel that! Every single member has an adorable secret side ✨"',
+        choices: [
+          { icon: '👓', ja: 'クール・お嬢様が見せる可愛すぎる不器用さ', en: 'Elegant & poised, yet adorably clumsy', w: { 2: 3, 7: 3, 9: 1 } },
+          { icon: '❄️', ja: '儚げに見えて、実はいちばん大胆な一言', en: 'Gentle appearance, unexpectedly bold words', w: { 5: 4, 4: 1, 7: 1 } },
+          { icon: '🍑', ja: '強気・からかい上手なのに本当は寂しがり屋', en: 'Playful teaser who secretly hates being alone', w: { 8: 4, 6: 2, 1: 1 } },
+          { icon: '⭐', ja: 'みんなの人気者が自分だけにくれる素の笑顔', en: 'A superstar\'s private smile meant only for you', w: { 10: 4, 4: 2, 1: 1 } }
+        ]
+      },
+      {
+        tagJa: 'Q6 · ラスト質問！', tagEn: 'Q6 · Final Question!',
+        textJa: '最後に、ふたりきりで出かけるならどこ？',
+        textEn: 'Finally, where are you heading for a hangout for two?',
+        reactJa: '「いよいよ診断結果がでるよ！ ドキドキするね〜🍯」',
+        reactEn: '"Time to reveal your match! Drumroll please... 🍯"',
+        choices: [
+          { icon: '🎡', ja: '王道イルミネーション＆夜景デート', en: 'Classic city lights & illuminations', w: { 1: 3, 4: 3, 10: 2 } },
+          { icon: '🎵', ja: 'レコードの流れる隠れ家ブックバー', en: 'Hideaway book-bar with vinyl records', w: { 9: 3, 2: 3, 5: 1 } },
+          { icon: '🛍️', ja: '話題のストリート＆おしゃれカフェ巡り', en: 'Trendy shopping street & pop-up café', w: { 8: 3, 3: 2, 4: 2 } },
+          { icon: '🎨', ja: '美術館アトリエか朝の公園散歩', en: 'Art studio or fresh morning park walk', w: { 5: 3, 6: 3, 7: 2 } }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE VISUAL NOVEL SCRIPTS (ALL 10 HEROINES, BILINGUAL)
+       Deep 3-turn scripts for #01-#04, bespoke 2-turn scripts for #05-#10
+       ========================================================================= */
+    const NOVEL_SCRIPTS = {
+      1: {
+        titleJa: 'おかえりの甘い約束', titleEn: 'A Sweet Promise Home',
+        scenes: [
+          {
+            ja: '「あ、来た来たー！ 待ってたよ？ 今日はキミとふたりで、新作のいちごミルク飲みながらおしゃべりしたかったんだ〜♪」',
+            en: '"Ah, you\'re here! I was waiting! Today I really wanted to chat just the two of us with fresh strawberry milk ♪"',
+            choices: [
+              { ja: '「俺も緋月に会いたかったよ」', en: '"I wanted to see you too, Kohane."', pts: 28,
+                replyJa: '「……っ！ もう、急にそんなまっすぐなこと言われたら、顔赤くなっちゃうじゃん♡」',
+                replyEn: '"...Wah! If you say something that sweet out of nowhere, I\'ll totally blush ♡"' },
+              { ja: '「今日も髪型すごく似合ってるね」', en: '"Your ponytail looks super cute today."', pts: 22,
+                replyJa: '「えへへ、気づいてくれたんだ！ 実はね、キミに会うから気合い入れて巻いたんだよ〜？」',
+                replyEn: '"Hehe, you noticed! I actually spent extra time styling it just for you!"' }
+            ]
+          },
+          {
+            ja: 'テーブルの端で、緋月ちゃんが少しだけ身を乗り出してくる。甘い香りがふわりと届いた。「ねぇ、他の子のことも気になってたり……する？」',
+            en: 'Kohane leans slightly closer across the cozy table. "Hey... are you checking out the other girls too?"',
+            choices: [
+              { ja: '「一番は緋月だけだよ」', en: '"You\'ll always be my #1."', pts: 30,
+                replyJa: '「……よしっ、その言葉ぜったい忘れないからね？ 今日はもう、帰さないんだから♡」',
+                replyEn: '"...Good! I\'m never forgetting that promise. I\'m keeping you right here today ♡"' },
+              { ja: '「みんな素敵だけど、案内役が最高だね」', en: '"Everyone\'s great, yet our mascot tops them all."', pts: 24,
+                replyJa: '「うぅ、ちょっとずるい言い方〜！ ……でも『最高』って言ってくれたから許しちゃう♪」',
+                replyEn: '"Aww, sneaky answer! ...I\'ll forgive you since you called me the best ♪"' }
+            ]
+          },
+          {
+            ja: '夕暮れの光が窓から差し込んで、ルビー色の瞳に星がきらめく。「最後にひとつだけ…キミの明日も、ちょっとだけ私に予約させて？」',
+            en: 'Warm sunset light catches the ruby stars in her eyes. "One last wish... can I reserve a piece of your tomorrow too?"',
+            choices: [
+              { ja: '「もちろん！ 毎日でも」', en: '"Of course! Every single day."', pts: 25,
+                replyJa: '「やったぁ！ じゃあ次は4コマの新作も一緒に見よ？ ずっと、私のそばにいてね🍯」',
+                replyEn: '"Yay! Then let\'s read the next 4-koma together too. Stay close to me, okay? 🍯"' },
+              { ja: '「いちごミルクおごってくれたらね」', en: '"If you treat me to strawberry milk!"', pts: 20,
+                replyJa: '「ふふっ、そんなの喜んで！ 苺サンドもセットにしちゃお〜っ♡」',
+                replyEn: '"Hehe, gladly! I\'ll throw in cream strawberry sandwiches too ♡"' }
+            ]
+          }
+        ],
+        endJa: '夕暮れのカフェで、緋月ちゃんと甘い約束を交わしました！ いつでもポータルに遊びに来てくださいね🍯',
+        endEn: 'You shared a sweet sunset promise with Kohane at the café! Come visit the portal anytime 🍯'
+      },
+      2: {
+        titleJa: '眼鏡を外す静かな夜', titleEn: 'Glasses Off After Dusk',
+        scenes: [
+          {
+            ja: '閉店間際の静かな喫茶店。氷室紗夜ちゃんはマグカップをそっと置き、「……遅かったですね。いえ、待っていたわけではありませんけれど」と目を逸らした。',
+            en: 'In a quiet evening café, Saya sets down her cup. "...You\'re late. Not that I was waiting or anything."',
+            choices: [
+              { ja: '「待ってくれてありがとう、紗夜ちゃん」', en: '"Thanks for waiting, Saya."', pts: 28,
+                replyJa: '「……っ。急に名前で呼ばないでください。……いえ、嫌ではありませんが。」',
+                replyEn: '"...Please don\'t catch me off guard like that. ...Not that I dislike it."' },
+              { ja: '「お疲れさま。何か甘いもの頼む？」', en: '"Long day? Want something sweet?"', pts: 22,
+                replyJa: '「……では、濃厚なチーズケーキを。普段は隠れていますが、あなたの前なら。」',
+                replyEn: '"...Rich cheesecake, then. I usually hide my sweet tooth, except around you."' }
+            ]
+          },
+          {
+            ja: '紗夜ちゃんは細いフレームの眼鏡に指を添え、そっと外した。「……優等生の仮面、今夜だけ少し休んでもいいですか？」',
+            en: 'Saya gently touches her thin-rimmed glasses and slips them off. "...May I rest my proper mask for tonight?"',
+            choices: [
+              { ja: '「もちろん。そのままの紗夜が一番素敵」', en: '"Of course. The real you is lovely."', pts: 30,
+                replyJa: '「……ずるい人ですね。そんなことを言われたら、もう少しここにいたくなります。」',
+                replyEn: '"...How unfair of you. Saying that makes me want to stay even longer."' },
+              { ja: '「眼鏡なしもすごく綺麗だね」', en: '"You look stunning without glasses."', pts: 24,
+                replyJa: '「…見すぎです。でも、あなたの前だけですからね？」',
+                replyEn: '"...You\'re staring too much. Remember, it\'s only for you."' }
+            ]
+          },
+          {
+            ja: '外に出ると、冷たい夜風が吹いた。紗夜ちゃんが少しだけ躊躇ってから、そっとあなたの袖先をつかんだ。「……送って、いただけますか？」',
+            en: 'Outside in the crisp night breeze, Saya hesitantly tugs lightly at your sleeve. "...Could you walk me home?"',
+            choices: [
+              { ja: '「喜んで！ ゆっくり帰ろう」', en: '"Happily. Let\'s take our time."', pts: 25,
+                replyJa: '「……ありがとうございます。今夜は、いい夢が見られそうです。」',
+                replyEn: '"...Thank you. I think I\'ll have wonderful dreams tonight."' },
+              { ja: '「また次も、チーズケーキを食べに行こう」', en: '"Let\'s grab cheesecake again soon."', pts: 20,
+                replyJa: '「ええ、約束ですよ。手帳に書き込んでおきます。」',
+                replyEn: '"Yes, it\'s a promise. I\'ll write it right in my planner."' }
+            ]
+          }
+        ],
+        endJa: '静かな夜道、優等生の仮面を外した紗夜ちゃんと少し特別な距離になりました🌙',
+        endEn: 'Under the quiet night sky, Saya lowered her guard just for you 🌙'
+      },
+      3: {
+        titleJa: '陽だまりカフェの半分こ', titleEn: 'Sunny Café Sharing',
+        scenes: [
+          {
+            ja: '「あーっ、先輩っ！ いらっしゃいませ〜！ 今日はちょうど特製のハチミツトースト焼きたてなんですっ♪」',
+            en: '"Ah, Senpai! Welcome in! I just baked fresh honey butter toast right on time ♪"',
+            choices: [
+              { ja: '「めるちゃんの笑顔に元気もらったよ」', en: '"Your smile already energized me!"', pts: 28,
+                replyJa: '「えへへっ、先輩にそう言われると、しっぽあったらぶんぶん振っちゃいそう！」',
+                replyEn: '"Hehe, hearing that makes me feel like I\'m wagging an invisible tail!"' },
+              { ja: '「いい匂いだね！ 一緒に食べよ」', en: '"Smells amazing! Let\'s share it."', pts: 24,
+                replyJa: '「わぁっ、いいんですかっ？ じゃあ大きいほう、先輩にあげちゃいますね！」',
+                replyEn: '"Really?! Yay! Then I\'ll give you the bigger half, Senpai!"' }
+            ]
+          },
+          {
+            ja: '窓際のひだまり席で、めるちゃんがくすっと笑って顔を近づけてきた。「ねぇ先輩、めるの淹れたハニーレモンティー、何点ですか？」',
+            en: 'By the sunlit window, Meru leans in with a warm grin. "Hey Senpai, how many points for my honey lemon tea?"',
+            choices: [
+              { ja: '「文句なしの100点満点！」', en: '"A flawless 100 out of 100!"', pts: 28,
+                replyJa: '「やったぁ〜っ！ ……じゃあご褒美に、もうちょっとだけ甘えてもいい？」',
+                replyEn: '"Yay! ...Then as my reward, can I lean on you a tiny bit more?"' },
+              { ja: '「めるちゃんの愛情込みで120点！」', en: '"120 points with your warmth added!"', pts: 30,
+                replyJa: '「も、もう〜先輩ってば！ 顔あつくなっちゃうじゃないですかぁ〜♡」',
+                replyEn: '"S-Senpai, you tease! Now my cheeks are all warm too ♡"' }
+            ]
+          },
+          {
+            ja: '「あ、そろそろ休憩終わっちゃうかも……。ねぇ先輩、また明日もここに来てくれますか？」',
+            en: '"Aw, my break is almost over... Will you come back again tomorrow, Senpai?"',
+            choices: [
+              { ja: '「毎日通いたくなっちゃったよ」', en: '"I want to become a regular!"', pts: 25,
+                replyJa: '「ほんとですかっ？ じゃあめる、一番お日さまがあたる席をとっときますね☀️」',
+                replyEn: '"Promise? Then I\'ll save you the sunniest window seat every time ☀️"' },
+              { ja: '「次は新作ケーキを食べに来るね」', en: '"I\'ll come try the new cake next!"', pts: 20,
+                replyJa: '「えへへ、楽しみにしてます！ また絶対、おしゃべりしようねっ♪」',
+                replyEn: '"Hehe, I can\'t wait! Let\'s chat lots again soon ♪"' }
+            ]
+          }
+        ],
+        endJa: 'ぽかぽかの陽だまりカフェで、めるちゃんとの特別な常連シートができました☀️',
+        endEn: 'You earned your very own sunny window seat with Meru at the café ☀️'
+      },
+      4: {
+        titleJa: 'レンズ越しのひとりじめ', titleEn: 'All Eyes on the Lens',
+        scenes: [
+          {
+            ja: '「おっ、やっと来た！ 見て見て、このピンクのニットと桜ピアス。今日の撮影コーデ、一番かわいくない？」',
+            en: '"Oh, finally! Look, this pink knit and sakura earrings — isn\'t today\'s shoot outfit adorable?"',
+            choices: [
+              { ja: '「雑誌の表紙みたいに完璧だよ」', en: '"Total magazine-cover perfection!"', pts: 28,
+                replyJa: '「ふふっ、よくわかってるじゃん♪ そういう素直なところ、けっこう好きかも♡」',
+                replyEn: '"Hehe, you\'ve got great eyes ♪ I really like how honest you are ♡"' },
+              { ja: '「服より、ゆあちゃんの笑顔が可愛い」', en: '"Your smile steals the spotlight!"', pts: 30,
+                replyJa: '「……っ！ もう、急にモデル殺しのセリフ言わないでよぉ。照れるじゃん！」',
+                replyEn: '"...Hey! Don\'t drop lines like that right before a shoot, I\'m blushing!"' }
+            ]
+          },
+          {
+            ja: 'スタジオのカーテンがふわりと揺れる。ゆあちゃんが少し上目遣いで微笑んだ。「ねぇ、写真の中の私と、目の前の私…どっちが好き？」',
+            en: 'Sheer studio curtains sway as Yua looks up playfully. "Hey, who do you like more — photo-me, or right-here-me?"',
+            choices: [
+              { ja: '「今ここで笑ってるゆあちゃん！」', en: '"The Yua smiling right in front of me!"', pts: 30,
+                replyJa: '「大正解っ！ じゃあカメラをしまう前に、二人だけの記念写真撮ろっか？」',
+                replyEn: '"Gold star! Then let\'s snap one secret selfie just for the two of us!"' },
+              { ja: '「どっちも選べないくらい最高だよ」', en: '"Both are way too good to pick!"', pts: 22,
+                replyJa: '「んー、欲張りだなぁ♪ ……でも両方ちゃんと見ててくれるならOKかな♡」',
+                replyEn: '"Ooh, greedy! ...That\'s totally okay as long as your eyes stay on me ♡"' }
+            ]
+          },
+          {
+            ja: '「撮影おわったらさ、近くのテラスでお茶しよ？ …他の子のとこ、行っちゃダメだからね🌸」',
+            en: '"After wrap-up, want tea on the terrace? ...Don\'t wander off to the other girls, okay? 🌸"',
+            choices: [
+              { ja: '「ゆあちゃんの隣を予約しておくよ」', en: '"Saving the seat right beside you."', pts: 25,
+                replyJa: '「約束だよ！ 最高に盛れた笑顔、ずっとキミだけに見せてあげるっ♡」',
+                replyEn: '"It\'s a deal! I\'ll save my brightest smile just for you ♡"' },
+              { ja: '「マカロンも一緒に食べよ！」', en: '"Let\'s grab strawberry macarons too!"', pts: 20,
+                replyJa: '「わーい！ 今日は特別に解禁しちゃおっかな♪」',
+                replyEn: '"Yay! Guess today gets to be a special treat day ♪"' }
+            ]
+          }
+        ],
+        endJa: '自然光あふれるスタジオの帰り、ゆあちゃんとふたりきりのテラスお茶会が決まりました🌸',
+        endEn: 'After the sunlit studio shoot, you booked a cozy terrace tea date with Yua 🌸'
+      },
+      5: {
+        titleJa: '白いアトリエの秘密', titleEn: 'Secrets in the White Studio',
+        scenes: [
+          {
+            ja: '「……あ、来てくれたんだ。今、新しいスケッチを描いてたの。ねえ、キミをモデルにしたら……どんな顔になるのかな？」',
+            en: '"...Oh, you came. I was sketching just now. I wonder what expression you\'d make if I drew you?"',
+            choices: [
+              { ja: '「紬ちゃんに描いてもらえるなら光栄だよ」', en: '"I\'d be honored to pose for you."', pts: 38,
+                replyJa: '「……ふふ。じゃあもうちょっとだけ、近くに座って？ ちゃんと瞳の色まで見たいの。」',
+                replyEn: '"...Hehe. Then sit just a little closer? I want to catch every spark in your eyes."' },
+              { ja: '「カモミールティー淹れてきたよ」', en: '"I brought warm chamomile tea."', pts: 32,
+                replyJa: '「わあ、優しい香り……ありがとう。心がぽかぽかして、大胆になっちゃいそう。」',
+                replyEn: '"Oh, it smells so gentle... Thank you. It makes me feel strangely brave."' }
+            ]
+          },
+          {
+            ja: '白いレースのカーテン越しに光が揺れる。耳先をほんのり赤くして、紬ちゃんはそっと囁いた。「……帰り道、私のマフラー巻いてあげる。」',
+            en: 'Light dances through white lace curtains. With pink-tipped ears, Tsumugi whispers, "...Let me share my scarf on the way back."',
+            choices: [
+              { ja: '「ありがとう、大切に巻かせてもらうね」', en: '"Thank you, I\'ll treasure it."', pts: 40,
+                replyJa: '「えへへ、温かいでしょ？ 次はキミの好きな色でも、編んでみようかな❄️」',
+                replyEn: '"Hehe, warm, right? Maybe I\'ll knit one in your favorite color next ❄️"' },
+              { ja: '「手も冷たいね、一緒に帰ろう」', en: '"Your hands are chilly — let\'s walk."', pts: 36,
+                replyJa: '「……うん。触れたら溶けちゃうかもって思ったけど、全然へいきだね♡」',
+                replyEn: '"...Yes. I thought I might melt at first, yet this feels wonderfully safe ♡"' }
+            ]
+          }
+        ],
+        endJa: '静かなアトリエで、儚くも大胆な紬ちゃんと心があたたまる午後を過ごしました❄️',
+        endEn: 'In her sunlit studio, you shared a quietly bold, heartwarming afternoon with Tsumugi ❄️'
+      },
+      6: {
+        titleJa: '夕暮れのクールダウン', titleEn: 'Sunset Cool-Down',
+        scenes: [
+          {
+            ja: '「おっ、いいタイミングで来たじゃん！ ちょうどランニング終わってストレッチするところ。……ほら、アンタも肩ほぐせよ！」',
+            en: '"Oh, great timing! Just wrapped up my run and stretching out. ...Come on, loosen your shoulders too!"',
+            choices: [
+              { ja: '「琥珀ちゃん、今日もカッコいいな！」', en: '"Looking super cool today, Kohaku!"', pts: 36,
+                replyJa: '「なっ…！ か、カッコいいとか言うなって！ ……ほら、オレンジジュース飲むだろ？」',
+                replyEn: '"W-Whoa! Don\'t just blurt that out! ...H-Here, have some orange juice!"' },
+              { ja: '「さすが姉御、頼りになる！」', en: '"Always reliable, Coach!"', pts: 34,
+                replyJa: '「ははっ、任せとけって！ でも…たまには『可愛い』とか言われても、いいかな…なんてな！」',
+                replyEn: '"Haha, leave it to me! ...Wait, forget I mumbled that last bit!"' }
+            ]
+          },
+          {
+            ja: '夕日に照らされながら、琥珀ちゃんが少しだけ照れくさそうに首の後ろを掻いた。「あのさ…今度、普段着でカフェとか…行かない？」',
+            en: 'Glowing in the sunset, Kohaku shyly rubs the back of her neck. "Hey... want to hit a café in casual outfits sometime?"',
+            choices: [
+              { ja: '「もちろん！ 絶対に可愛いよ」', en: '"Absolutely! You\'ll look amazing."', pts: 42,
+                replyJa: '「っ……！ もう、それ反則だって！ 耳まで赤くなっちまったじゃねぇか…🍊」',
+                replyEn: '"Gah...! That\'s totally unfair! Now my ears are glowing bright red... 🍊"' },
+              { ja: '「いいね！ 焼き芋スイーツも探そう」', en: '"Yes! Let\'s find sweet-potato treats!"', pts: 35,
+                replyJa: '「おっ、よく知ってんな！ よーし、今度の休日、予定空けとけよ！」',
+                replyEn: '"Ooh, you know me well! Deal — keep your next day off open!"' }
+            ]
+          }
+        ],
+        endJa: '夕暮れの公園で、頼れる琥珀ちゃんの可愛すぎる乙女ギャップを見ちゃいました🍊',
+        endEn: 'At sunset in the park, you caught a glimpse of Kohaku\'s adorable shy side 🍊'
+      },
+      7: {
+        titleJa: '夜だけのティーパーティー', titleEn: 'After-Hours Tea Party',
+        scenes: [
+          {
+            ja: '「ごきげんよう。今夜はギャラリーが閉まったあとの、特別なティータイムですわ。……お嬢様でいるのは、昼間だけですから。」',
+            en: '"Good evening. Tonight is our private tea time after the gallery closes. ...I\'m only a proper lady by day, after all."',
+            choices: [
+              { ja: '「玲奈ちゃん、今夜もとても優雅だね」', en: '"You look graceful as ever, Reina."', pts: 38,
+                replyJa: '「あら、お上手ですこと。……ここではもう、苗字ではなく名前で呼んでくださる？」',
+                replyEn: '"My, such sweet manners. ...In here, you may call me Reina directly."' },
+              { ja: '「実は地図アプリで迷わなかった？」', en: '"Wait, did you get lost on the way?"', pts: 34,
+                replyJa: '「っ……！ な、なぜそれをご存じなのですか！？ ちょっとだけ確認に時間がかかっただけですわ…！」',
+                replyEn: '"W-What?! How did you know?! The map app simply rotated unexpectedly!"' }
+            ]
+          },
+          {
+            ja: '紫の照明が揺れるラウンジで、玲奈ちゃんがティーカップを両手で包み微笑んだ。「……ねぇ、少しだけ敬語、やめてもいい？」',
+            en: 'Beneath warm amber lamps, Reina cradles her teacup. "...Hey, may I drop the formal speech for a moment?"',
+            choices: [
+              { ja: '「もちろん。そのままの玲奈がいいな」', en: '"Of course. Just be yourself."', pts: 42,
+                replyJa: '「……ありがとう。ふふ、なんだか安心しちゃった。また今夜みたいに会おうね💜」',
+                replyEn: '"...Thank you. Hehe, I feel so comfortable. Let\'s meet like this again 💜"' },
+              { ja: '「じゃあ次は一緒に屋台にも行こう」', en: '"Next time, let\'s try street food!"', pts: 36,
+                replyJa: '「たこ焼きってやつね？ あなたが食べさせてくれるなら、挑戦してみるわ。」',
+                replyEn: '"Takoyaki, yes? If you guide me, I shall gladly accept the challenge."' }
+            ]
+          }
+        ],
+        endJa: '真鍮ランプの光に包まれて、玲奈ちゃんとの秘密の優雅な夜を過ごしました💜',
+        endEn: 'Under warm brass lanterns, you shared a graceful private evening with Reina 💜'
+      },
+      8: {
+        titleJa: 'からかい上手の帰り道', titleEn: 'The Teasing Walk Home',
+        scenes: [
+          {
+            ja: '「あーっ、見ぃつけたっ！ ねぇねぇ、顔ちょっと赤くない？ ももかのウインクにやられちゃった〜？♡」',
+            en: '"Aha, found you! Hey, isn\'t your face turning red? Did my wink just knock you out? ♡"',
+            choices: [
+              { ja: '「うん、めっちゃ可愛くて反則！」', en: '"Yeah, way too cute — total cheat!"', pts: 40,
+                replyJa: '「うっさいっ！ 急に素直に言うな〜っ！ ……調子くるっちゃうじゃん！」',
+                replyEn: '"H-Hey, don\'t just admit it directly! You\'re throwing off my rhythm!"' },
+              { ja: '「ももかちゃん、今日も元気だね」', en: '"Full of energy today, Momoka!"', pts: 33,
+                replyJa: '「ふふん、当然っしょ！ ……ね、まだ時間あるでしょ？ 少しだけ付き合ってよ。」',
+                replyEn: '"Hehe, obviously! ...Hey, you\'ve got a few more minutes to hang out, right?"' }
+            ]
+          },
+          {
+            ja: '駅前の明かりが灯る頃、強気な表情が少しだけほどけて、ももかちゃんがそっと袖口をつまんだ。「……ねえ、置いてかないでよ？」',
+            en: 'As evening lights flicker on, Momoka\'s playful grin softens as she tugs your cuff. "...Hey, don\'t leave me behind, okay?"',
+            choices: [
+              { ja: '「ずっと一緒におしゃべりしよう」', en: '"I\'m staying right here to chat."', pts: 42,
+                replyJa: '「……えへへ。キミってほんと、優しいね。よし、いちご飴おごっちゃう🍑」',
+                replyEn: '"...Hehe. You\'re really kind, you know that? Okay, candied strawberries are on me 🍑"' },
+              { ja: '「また明日もからかいに来ていいよ」', en: '"Come tease me again tomorrow too."', pts: 36,
+                replyJa: '「やったぁ！ 絶対に忘れないでよ？ 約束の指切りねっ！」',
+                replyEn: '"Yay! Pinky promise you won\'t forget, okay?!"' }
+            ]
+          }
+        ],
+        endJa: '強がりの裏の優しさに触れて、ももかちゃんと約束の指切りをしました🍑',
+        endEn: 'Beneath her playful wink, you made a sweet pinky promise with Momoka 🍑'
+      },
+      9: {
+        titleJa: '雨音と珈琲の隠れ家', titleEn: 'Raindrops & Fresh Coffee',
+        scenes: [
+          {
+            ja: 'しとしとと窓を叩く雨音。「……いらっしゃい。晴れた日より、こんな静かな夜のほうが落ち着くでしょう？」',
+            en: 'Soft rain taps against the glass. "...Welcome. Quiet nights like this feel more calming than sunny days, don\'t they?"',
+            choices: [
+              { ja: '「雫ちゃんのお店、すごく安心するよ」', en: '"Your book-café feels so peaceful."', pts: 40,
+                replyJa: '「……嬉しいわ。ちょうど水出し珈琲と、黒糖の和菓子を用意したの。」',
+                replyEn: '"...I\'m glad. I just set out cold-brew coffee and brown-sugar sweets."' },
+              { ja: '「雨の香りのアロマ、いい匂いだね」', en: '"That rain-scent aroma is lovely."', pts: 36,
+                replyJa: '「気づいてくれたのね。自分で調合したのよ。……あなたのために、焚いておいたの。」',
+                replyEn: '"You noticed. I blended it myself... and lit it just for your visit."' }
+            ]
+          },
+          {
+            ja: 'レコードの針がゆっくり回る。「ねえ、傘……ひとつしかないみたい。もう少しだけ、雨やどりしていく？」',
+            en: 'A vinyl record spins gently. "Looks like there\'s only one umbrella tonight. Want to wait out the rain a little longer?"',
+            choices: [
+              { ja: '「うん、レコード聴きながらいさせて」', en: '"Yes, let\'s listen to the music."', pts: 42,
+                replyJa: '「ふふ……ありがとう。雨の日が、また少しだけ好きになりそうだわ☔」',
+                replyEn: '"Hehe... Thank you. I think I just fell in love with rainy days all over again ☔"' },
+              { ja: '「止んだら、相合い傘で送らせてね」', en: '"Let\'s share the umbrella when you close."', pts: 38,
+                replyJa: '「……あら、優しいのね。じゃあ今夜は、特別に鍵を閉めるわ。」',
+                replyEn: '"...Oh, how thoughtful. Then let me lock up just for our walk home."' }
+            ]
+          }
+        ],
+        endJa: '雨音とレコードに包まれた隠れ家で、雫ちゃんと穏やかな夜の時間を過ごしました☔',
+        endEn: 'With rain and vinyl melodies playing softly, you shared a serene night with Shizuku ☔'
+      },
+      10: {
+        titleJa: '舞台裏のいちばん星', titleEn: 'Backstage First Star',
+        scenes: [
+          {
+            ja: 'ライブ終わりの静かな控え室。「あっ、来てくれたんだ〜！ ステージの上、ちゃんと見えてた？ ……ふふ、ほっとしちゃった。」',
+            en: '"Ah, you came backstage! Could you see me clearly on stage? ...Hehe, seeing you makes me feel so relieved."',
+            choices: [
+              { ja: '「愛莉ちゃん、最高にキラキラだった！」', en: '"You shone brighter than anyone!"', pts: 38,
+                replyJa: '「わぁっ、ありがとう！ ……でもね、こうしてお疲れさまって言ってもらえるのが一番うれしいかも♡」',
+                replyEn: '"Aww, thank you! ...Honestly, hearing that from you right now makes me happiest ♡"' },
+              { ja: '「無理しないで、まず温かい飲み物をどうぞ」', en: '"Rest up — here\'s warm honey lemon!"', pts: 40,
+                replyJa: '「……っ！ 喉のことまで気にかけてくれるの？ うう、もう甘えちゃいそう…！」',
+                replyEn: '"...Wait, you remembered to look after my voice? I might start spoiling myself around you!"' }
+            ]
+          },
+          {
+            ja: '鏡のライトの下、愛莉ちゃんが星形のヘアピンをそっと指で触れた。「ねぇ…ステージじゃ言えないこと、今だけ内緒で聞いてもらえる？」',
+            en: 'Under dressing-room lights, Airi gently touches her star hairpin. "Can I tell you a secret I can\'t say on stage?"',
+            choices: [
+              { ja: '「もちろん。ずっと応援してるよ」', en: '"Always. I\'m cheering right beside you."', pts: 42,
+                replyJa: '「んぅ…ありがとう♡ 次の一番星も、キミに向けて歌うね。ずっと秘密の味方でいて⭐」',
+                replyEn: '"Thank you ♡ I\'ll sing the next song right to you. Stay my secret supporter ⭐"' },
+              { ja: '「次は変装して商店街お散歩しよう！」', en: '"Next day off, let\'s stroll in disguise!"', pts: 36,
+                replyJa: '「えっ、いいの！？ いちご大福、ぜったい食べ歩こうね〜っ！」',
+                replyEn: '"Really?! Then strawberry daifuku tasting is officially on the schedule!"' }
+            ]
+          }
+        ],
+        endJa: 'スポットライトが落ちた舞台裏で、国民的アイドル愛莉ちゃんの特別な笑顔をもらいました⭐',
+        endEn: 'Behind the stage lights, Airi shared her sweet secret smile just with you ⭐'
+      }
+    };
+
+    /* =========================================================================
+       MODE 3: PAIR THEATER SCRIPTS (ALL 14 PAIRS, BILINGUAL, SYNCED WITH BIBLE)
+       ========================================================================= */
+    const PAIR_SKITS = [
+      {
+        num: 1, id: 'pair_01_kohane_saya', a: 1, b: 2,
+        nameJa: '熱×氷の看板コンビ', nameEn: 'Fire & Ice Mascot Duo',
+        catJa: '初期×初期 · #1人気', catEn: 'Gen 1 × Gen 1',
+        lines: [
+          { s: 1, ja: '「紗夜ちゃんっ、今日もおつかれさま〜！ いっしょに帰ろ？ いちごミルクおごっちゃうよ♪」', en: '"Saya-chan, great work today~! Walk home with me? Strawberry milk\'s on me ♪"' },
+          { s: 2, ja: '「……私はブラック派です、恋羽。まあ、駅まで同じ方向ですし……別にいいですけど。」', en: '"...I drink mine black, Kohane. Though we\'re headed the same way... fine, I suppose."' },
+          { s: 1, ja: '「わぁ、この道ちょうど人通りなくなったね！ ……ってあれ？ 紗夜ちゃん？」', en: '"Ooh, the street just got totally quiet! ...Wait, huh? Saya-chan?"' },
+          { s: 2, ja: '（そっと恋羽の袖をつかんで）「……風が冷たいだけです。もう少しだけ、歩幅を合わせてください。」', en: '(Tugging Kohane\'s sleeve) "...It\'s just a chilly breeze. Please match my pace a little longer."' }
+        ],
+        promptJa: '二人きりで急に甘えてきた紗夜ちゃんに、どうする？', promptEn: 'How do you react to Saya suddenly softening up?',
+        opts: [
+          { ja: '☕ あったかい飲み物を買ってあげて見守る', en: '☕ Buy warm drinks and walk quietly with them', s: 2,
+            rJa: '「……ふふ、助かります。じゃあ恋羽も、私がチーズケーキを半分あげますよ。」',
+            rEn: '"...Hehe, how thoughtful. Then I\'ll share half a cheesecake with Kohane too."' },
+          { ja: '✨ 『紗夜ちゃん可愛いね』とストレートに褒める', en: '✨ Tell Saya straight out: "You\'re so cute!"', s: 1,
+            rJa: '「わかるぅ〜！ ほら紗夜ちゃん、耳まで真っ赤だよ〜？ 私だけが見つけたかったのにぃ♡」',
+            rEn: '"Right?! Look, Saya-chan, your ears are bright red! I wanted that smile all to myself ♡"' }
+        ],
+        endJa: '熱血甘々な恋羽と、二人きりでだけ氷が溶ける紗夜。駅に着くまでの遠回りが、二人のいちばん好きな時間。',
+        endEn: 'Fiery-sweet Kohane and ice-melting Saya — their little detour to the station is their favorite secret routine.'
+      },
+      {
+        num: 2, id: 'pair_02_saya_tsumugi', a: 2, b: 5,
+        nameJa: '静寂のアイス・デュオ', nameEn: 'Quiet Ice Duo',
+        catJa: '第1期 × 第2期', catEn: 'Gen 1 × Gen 2',
+        lines: [
+          { s: 2, ja: '「白雪さん、その画集……私も先月、同じものを探していたんです。」', en: '"Shirayuki-san, that artbook... I was looking for that exact edition last month."' },
+          { s: 5, ja: '「……ふふ、じゃあ一緒に見よ、紗夜さん。ページ、近い方がよく見えるでしょ？」', en: '"...Hehe, then let\'s read it together, Saya-san. Closer means we see better, right?"' },
+          { s: 2, ja: '「っ……ち、近いのでは？ ギャラリーではもう少し距離を……」', en: '"Ah... i-isn\'t this a little close? In a gallery we should keep some distance..."' },
+          { s: 5, ja: '「……紗夜さん、一人の時より少しだけ大胆な目になってるよ。私だけ、気づいちゃった。」', en: '"...Saya-san, your eyes look a tiny bit bolder than alone. I\'m the only one who noticed."' }
+        ],
+        promptJa: '静かなギャラリーで見つめ合う2人に、どう声をかける？', promptEn: 'What do you do beside the quiet ice duo?',
+        opts: [
+          { ja: '📖 そっと栞を差し出して静かに隣へ座る', en: '📖 Offer a bookmark and sit quietly beside them', s: 5,
+            rJa: '「……ありがとう。三人で見ても、静かで心地いい時間になりそうだね。」',
+            rEn: '"...Thank you. Even with three of us, this quiet moment feels so warm."' },
+          { ja: '☕ カモミールティーと珈琲を差し入れする', en: '☕ Bring chamomile tea and black coffee', s: 2,
+            rJa: '「お気遣いありがとうございます……っ、白雪さん、今だけからかうのはお休みしてください。」',
+            rEn: '"Thank you for the thought... Shirayuki-san, please pause the teasing for a moment."' }
+        ],
+        endJa: 'サファイアの静けさとプラチナの透明感。言葉少なでも心の奥まで見抜き合う、美しい静寂コンビ。',
+        endEn: 'Sapphire stillness meets platinum clarity — two quiet souls who read each other\'s hearts effortlessly.'
+      },
+      {
+        num: 3, id: 'pair_03_meru_kohaku', a: 3, b: 6,
+        nameJa: '朝の柑橘ハニー隊', nameEn: 'Morning Citrus Honey Squad',
+        catJa: '第1期 × 第2期', catEn: 'Gen 1 × Gen 2',
+        lines: [
+          { s: 6, ja: '「おいめる！ 窓越しに見えてんぞ、開店前からハチミツトースト頬張ってんだろ！」', en: '"Hey, Meru! I saw you through the window — sneaking honey toast before opening!"' },
+          { s: 3, ja: '「もぐもぐ……琥珀ねーさんっ！ だって朝からいい匂いするんだもーん！ はい、あーん♡」', en: '"Munch... Kohaku-neesan! It smelled too good to resist! Here, say ahh ♡"' },
+          { s: 6, ja: '「っ、ちょっ、朝から急に何すんだ！ ほらしゃきっとしろ、朝ラン行くぞ！」', en: '"W-Whoa, don\'t spring that on me in the morning! Shape up — let\'s go run!"' },
+          { s: 3, ja: '「えへへ、琥珀ねーさんほっぺぷにぷに〜♪ 照れると耳まで真っ赤でかわいいねっ。」', en: '"Hehe, your cheeks are so squishy, Kohaku-neesan ♪ Your ears turn bright red!"' }
+        ],
+        promptJa: '朝のカフェ前ドタバタ隊に、どっちの応援をする？', promptEn: 'Which morning side do you join?',
+        opts: [
+          { ja: '🍯 めるちゃん側で一緒にハチミツトーストを食べる', en: '🍯 Team Meru: share the honey toast first', s: 3,
+            rJa: '「わぁいっ！ 琥珀ねーさんもほら、ひとつ食べたら走る元気が2倍になるよ〜！」',
+            rEn: '"Yay! Come on Kohaku-neesan, one bite doubles your running energy!"' },
+          { ja: '🏃 琥珀ちゃん側でストレッチから一緒に始める', en: '🏃 Team Kohaku: join the morning stretch', s: 6,
+            rJa: '「よしっ、わかってんじゃん！ ……ほら、ほっぺつつくのは反則だぞめる！」',
+            rEn: '"Nice, you get it! ...Hey, poking my cheeks is totally a foul, Meru!"' }
+        ],
+        endJa: 'ぽかぽかの甘え後輩と、元気いっぱい照れ屋な姉御。朝のエネルギーチャージはハニー×シトラスで決まり！',
+        endEn: 'Sunny sweet junior meets fiery shy big sis — the brightest honey-and-citrus morning duo!'
+      },
+      {
+        num: 4, id: 'pair_04_kohane_reina', a: 1, b: 7,
+        nameJa: '深夜の背徳スイーツ同盟', nameEn: 'Midnight Sweets Alliance',
+        catJa: '第1期 × 第2期', catEn: 'Gen 1 × Gen 2',
+        lines: [
+          { s: 7, ja: '「ごきげんよう、恋羽さん。こんな夜分に……とっておきのカヌレをお持ちしましたわ。」', en: '"Good evening, Kohane-san. Forgive the late visit... I brought artisan canelés for us."' },
+          { s: 1, ja: '「玲奈ちゃんっ、待ってたよ〜！ こっちもクリームたっぷりの苺サンド用意したの♪」', en: '"Reina-chan, I was waiting! I got creamy strawberry sandwiches ready too ♪"' },
+          { s: 7, ja: '「……ふふ、昼間はお嬢様の仮面がございますから。誰かを独り占めしたい本音は、ここだけ。」', en: '"...Hehe, I wear my proper mask by day. Only here can I confess how much I want to keep someone."' },
+          { s: 1, ja: '「すっごくわかる〜！ じゃあ今夜は『重めラブ同盟』で乾杯しよっ♡」', en: '"I totally get that! Then tonight, let\'s toast to our Heavy-Love Alliance ♡"' }
+        ],
+        promptJa: '2人の深夜スイーツ会、どれで乾杯する？', promptEn: 'What do you bring to their midnight toast?',
+        opts: [
+          { ja: '🫖 高級アールグレイで優雅に乾杯', en: '🫖 Toast elegantly with Earl Grey tea', s: 7,
+            rJa: '「あら、気が利きますこと。……では今夜だけは、誰にも内緒の特別な夜にいたしましょう。」',
+            rEn: '"My, how thoughtful... Then just tonight, let\'s make this our own secret evening."' },
+          { ja: '🍓 苺サンドとカヌレを半分こ交換する', en: '🍓 Swap halves of strawberry sandwich & canelé', s: 1,
+            rJa: '「えへへ、甘〜い！ こんな夜更かし、玲奈ちゃんとなら何回でもしたくなっちゃうね♡」',
+            rEn: '"Hehe, so sweet! Late nights like this with Reina-chan are way too addictive ♡"' }
+        ],
+        endJa: 'ルビーとアメジストが輝く秘密の夜会。背徳スイーツと重めラブトークが最高のご褒美。',
+        endEn: 'Ruby and amethyst glow in the midnight lounge — guilty sweets and heartfelt devotion.'
+      },
+      {
+        num: 5, id: 'pair_05_meru_momoka', a: 3, b: 8,
+        nameJa: '凸凹あざと小悪魔ラボ', nameEn: 'Opposites Cute-Imp Lab',
+        catJa: '第1期 × 第2期', catEn: 'Gen 1 × Gen 2',
+        lines: [
+          { s: 8, ja: '「ちょっとめるっち！ 並んでみたらスタイル差やばくない？ なんでそんなにふわっとしてるのさ〜！」', en: '"Hey Merucchi! Standing next to you feels unfair — how are you so soft and curvy?!"' },
+          { s: 3, ja: '「え〜っ、ももちゃんみたいな華奢でぴょんぴょん可愛いスタイルこそ憧れるよぉ！」', en: '"No way! I\'m super jealous of Momo-chan\'s sleek, bouncy, adorable style!"' },
+          { s: 8, ja: '「ふふん、じゃあどっちの『キラーウインク』が強いか、カメラの前で勝負だっ！」', en: '"Hmph, then let\'s settle who has the stronger killer wink on camera!"' },
+          { s: 3, ja: '「あっ、ずるいよももちゃん、もう練習してる〜！ せーのっ、えへへ♡」', en: '"Hey, no fair practicing early! Ready, set — hehe ♡"' }
+        ],
+        promptJa: '2人のウインク対決、審判としてどっちを選ぶ？', promptEn: 'As judge of their wink battle, what\'s your call?',
+        opts: [
+          { ja: '🌟 『2人同時がいちばん最強！』で引き分け', en: '🌟 Tie! Both at once is way too powerful!', s: 8,
+            rJa: '「むぅ〜、上手いこと言うじゃん！ ……でもまぁ、めるっちと引き分けなら悪くないかも♪」',
+            rEn: '"Hmph, smooth answer! ...Well, a tie with Merucchi isn\'t bad at all ♪"' },
+          { ja: '📸 オフショットの笑顔をそのままパシャリ！', en: '📸 Snap their candid laughing moment instead', s: 3,
+            rJa: '「あっ、いまの撮ったの〜？ えへへ、ももちゃんとおそろいでいい写真だねっ！」',
+            rEn: '"Oh, you caught us laughing? Hehe, matching smiles with Momo-chan look so good!"' }
+        ],
+        endJa: '154cm×151cmの正反対コンビ。ウインク勝負のはずが、最後は仲良く笑い合う最強あざとラボ！',
+        endEn: 'A 154cm × 151cm pair of opposites — their wink showdown ends in matching giggles.'
+      },
+      {
+        num: 6, id: 'pair_06_saya_shizuku', a: 2, b: 9,
+        nameJa: '雨夜のカウンター常連', nameEn: 'Rainy Counter Regulars',
+        catJa: '第1期 × 第3期', catEn: 'Gen 1 × Gen 3',
+        lines: [
+          { s: 9, ja: '「いらっしゃい、紗夜ちゃん。今夜も雨だね……もう眼鏡、外してゆっくりしたら？」', en: '"Welcome in, Saya-chan. Rainy again tonight... why not take off your glasses?"' },
+          { s: 2, ja: '「……雫さんには、いつもお見通しですね。今日は少しだけ、校閲の仕事が長引いてしまって。」', en: '"...You always see right through me, Shizuku-san. Proofreading ran late today."' },
+          { s: 9, ja: '（温かい珈琲とジャズのレコードを用意して）「今夜は仮面を外す日、でしょ？」', en: '(Pouring warm coffee & spinning jazz) "Tonight\'s a mask-off night, right?"' },
+          { s: 2, ja: '「……はい。ここに来ると、優等生でいなくてもいい気がして……救われます。」', en: '"...Yes. Coming here lets me stop being the perfect student... It truly saves me."' }
+        ],
+        promptJa: '雨夜の隠れ家カウンター、どんな時間を過ごす？', promptEn: 'How do you spend this rainy hideaway evening?',
+        opts: [
+          { ja: '🎵 言葉少なにレコードと雨音を楽しむ', en: '🎵 Enjoy the jazz record and rain in silence', s: 9,
+            rJa: '「……いいね。心地いい沈黙を分け合える相手って、本当に貴重だから。」',
+            rEn: '"...Lovely. Sharing comfortable silence with someone is such a rare gift."' },
+          { ja: '🍫 差し入れのビター生チョコをそっと置く', en: '🍫 Set down dark nama chocolate for everyone', s: 2,
+            rJa: '「……ありがとうございます。今夜だけは、いただきますね。」',
+            rEn: '"...Thank you. Just tonight, I\'ll happily accept."' }
+        ],
+        endJa: '仕事終わりの編集者と、静かなバー店主。サファイアとティールの灯りが雨の夜を優しく溶かしていく。',
+        endEn: 'A tired editor and a calm book-bar owner — sapphire and teal lights melt the night away.'
+      },
+      {
+        num: 7, id: 'pair_07_yua_airi', a: 4, b: 10,
+        nameJa: '最旬ビジュアル・プロ同盟', nameEn: 'Top Visual Pro Alliance',
+        catJa: '第1期 × 第3期', catEn: 'Gen 1 × Gen 3',
+        lines: [
+          { s: 4, ja: '「はいっ、あいりん！ 照明ここからの角度が一番盛れるってば〜！ ほら、顎少し引いて♪」', en: '"Right here, Airin! This lighting angle is unbeatable! Tuck your chin a tiny bit ♪"' },
+          { s: 10, ja: '「わぁ〜、さすがゆあちゃん！ さっきより10倍キラキラに映ってるよ〜！」', en: '"Whoa, you\'re a genius, Yua-chan! I look ten times sparklier than before!"' },
+          { s: 4, ja: '「ふふっ、本命の前でもそう笑うの？ ……お礼にいちご大福、机に置いといたからね。」', en: '"Hehe, do you smile like that for someone special too? ...Left strawberry daifuku on your desk."' },
+          { s: 10, ja: '「えへへ、気づいてたよ！ ほんとにありがとう。ゆあちゃんといると舞台裏でも楽しいな♡」', en: '"Hehe, I noticed! Thanks so much — backstage feels so warm with you around ♡"' }
+        ],
+        promptJa: '最強ビジュアル同盟の2人に、どう声をかける？', promptEn: 'What do you say to this dazzling pro duo?',
+        opts: [
+          { ja: '📸 『2人のツーショット、最強すぎる！』と絶賛する', en: '📸 Praise their unstoppable two-shot chemistry', s: 4,
+            rJa: '「でしょ〜♪ 一番に見せてあげてるんだから、ちゃんと保存してよね？」',
+            rEn: '"Right? ♪ You\'re getting the first look, so save it, okay?"' },
+          { ja: '🍵 温かいはちみつレモンを差し入れてねぎらう', en: '🍵 Hand over warm honey lemon tea to unwind', s: 10,
+            rJa: '「わぁ、喉にやさしい〜！ ゆあちゃんも一緒に休憩しよっ♪」',
+            rEn: '"Ooh, so soothing! Take a break with me too, Yua-chan ♪"' }
+        ],
+        endJa: '華やかなプロ意識の裏で、互いの疲れをそっと癒やし合う理解者。モデル×アイドルの黄金タッグ！',
+        endEn: 'Behind dazzling spotlights, two pros who quietly look out for each other.'
+      },
+      {
+        num: 8, id: 'pair_08_tsumugi_kohaku', a: 5, b: 6,
+        nameJa: 'アトリエの世話焼き幼馴染', nameEn: 'Studio Caretaker Duo',
+        catJa: '第2期 × 第2期', catEn: 'Gen 2 × Gen 2',
+        lines: [
+          { s: 6, ja: '「こら紬！ また絵に集中して昼飯抜いたろ！ 鶏ハムとオレンジサラダ作ってきたぞ。」', en: '"Hey, Tsumugi! You skipped lunch painting again! I brought chicken and orange salad."' },
+          { s: 5, ja: '「……あ、琥珀ちゃん。ありがとう。匂いだけで、お腹が鳴っちゃったかも……」', en: '"...Oh, Kohaku-chan. Thank you. Just the aroma made my stomach rumble..."' },
+          { s: 6, ja: '「まったく手のかかるやつだな……っ、うおっ！ いきなり肩に寄りかかるなって！」', en: '"Such a handful... W-Whoa! Don\'t suddenly lean right on my shoulder!"' },
+          { s: 5, ja: '「……あったかいから、もう少しだけこのままでいい？ 琥珀ちゃんの顔、オレンジ色だね。」', en: '"...You\'re so warm. Stay like this a little longer? Your face is glowing orange."' }
+        ],
+        promptJa: 'アトリエの陰陽ケアコンビに、どう参加する？', promptEn: 'How do you join this studio caretaking scene?',
+        opts: [
+          { ja: '🍊 みかんを剥いてお皿に並べてあげる', en: '🍊 Peel fresh tangerines for both of them', s: 5,
+            rJa: '「……ふふ、優しいね。じゃあ私は琥珀ちゃんに、ひと房『あーん』してあげよっか。」',
+            rEn: '"...Hehe, how sweet. Maybe I\'ll feed Kohaku-chan a slice too."' },
+          { ja: '🎨 スケッチと琥珀ちゃんの面倒見を両方褒める', en: '🎨 Praise Tsumugi\'s art and Kohaku\'s kindness', s: 6,
+            rJa: '「ば、馬鹿！ そういうのさらっと言うなよっ……ほら紬、冷める前に食えって！」',
+            rEn: '"H-Hey! Don\'t drop lines like that...! Eat before it cools, Tsumugi!"' }
+        ],
+        endJa: '銀白のマイペース作家と、オレンジの世話焼き姉御。陽光みたいに温かい関係。',
+        endEn: 'Silver-haired dreamy artist and orange-bright caretaker — warm as afternoon sunlight.'
+      },
+      {
+        num: 9, id: 'pair_09_tsumugi_shizuku', a: 5, b: 9,
+        nameJa: '白銀×漆黒ミステリアス', nameEn: 'Silver × Obsidian Mystery',
+        catJa: '第2期 × 第3期', catEn: 'Gen 2 × Gen 3',
+        lines: [
+          { s: 9, ja: '「……雪、静かに降ってるね。窓を開けていたら冷えるよ、紬ちゃん。」', en: '"...Snow is falling softly. Leaving the window cracked will chill you, Tsumugi-chan."' },
+          { s: 5, ja: '「雫さん、黒い傘に雪が積もって綺麗……。ほら、マフラー少しほどいてあげるね。」', en: '"Shizuku-san, the snow on your black umbrella is pretty... let me loosen your scarf."' },
+          { s: 9, ja: '「……くすぐったいよ。いつもふわふわしてるのに、こういう時は本当に大胆だね。」', en: '"...That tickles. You always seem so delicate, yet you\'re surprisingly bold up close."' },
+          { s: 5, ja: '「ふふ……雫さんの前だと、静かなまま本音になれちゃうから。このまま雪、見てよ？」', en: '"Hehe... around you, my heart stays quiet and honest. Watch the snow together?"' }
+        ],
+        promptJa: '白と黒の静かな夜に、何を添える？', promptEn: 'What do you add to this snow night?',
+        opts: [
+          { ja: '☕ 温かいハーブティーを2人分運ぶ', en: '☕ Bring two steaming cups of herb tea', s: 9,
+            rJa: '「……ありがとう。温かい湯気越しに見る雪も、案外すてきだね。」',
+            rEn: '"...Thank you. Watching snow through warm tea steam feels surprisingly lovely."' },
+          { ja: '🧶 紬ちゃんの編んだブランケットをそっと掛ける', en: '🧶 Drape Tsumugi\'s knit blanket around them', s: 5,
+            rJa: '「……あ、気づいてくれたんだ。雫さんも、冷えないように一緒に包まろ？」',
+            rEn: '"...Oh, you noticed it. Want to wrap up under it together, Shizuku-san?"' }
+        ],
+        endJa: '白銀の雪と漆黒の雨傘。言葉がいらないほど通じ合う幻想的ミステリアス・デュオ。',
+        endEn: 'Silver snow meets obsidian umbrella — an ethereal duo whose hearts speak in silence.'
+      },
+      {
+        num: 10, id: 'pair_10_reina_momoka', a: 7, b: 8,
+        nameJa: '高嶺のお嬢様×挑発小悪魔', nameEn: 'Noble Lady × Playful Imp',
+        catJa: '第2期 × 第2期', catEn: 'Gen 2 × Gen 2',
+        lines: [
+          { s: 8, ja: '「じゃーね玲奈お姉さまっ！ ……って、え、引き止めるの？ 今日は強がりモードなのに！」', en: '"Bye, Reina-oneesama! ...Wait, you\'re stopping me? I was in tough-girl mode!"' },
+          { s: 7, ja: '「ふふ、もう少しだけ……お紅茶、いかがかしら？ 帰りの夜道、寂しいのではありませんの？」', en: '"Hehe, just one more cup of tea? Isn\'t the walk home a little lonely tonight?"' },
+          { s: 8, ja: '（頭を撫でられて）「……んぅ。玲奈お姉さまの隣、あったかいから……動かないでよね。」', en: '(Getting gentle headpats) "...Mmh. It\'s so warm beside you... don\'t move, okay?"' },
+          { s: 7, ja: '「あら、やっと素直になりましたわね。今夜はたっぷり甘やかして差し上げますわ。」', en: '"My, finally being honest? Tonight I shall spoil you to my heart\'s content."' }
+        ],
+        promptJa: 'すっかり甘えモードのももかちゃんに、どうする？', promptEn: 'What do you do as Momoka melts into cuddle mode?',
+        opts: [
+          { ja: '🧸 ふわふわクッションをそっと手渡す', en: '🧸 Hand over a fluffy velvet cushion', s: 8,
+            rJa: '「……んー、ありがとう。……べ、別に甘えてるわけじゃないけど、落ち着くの。」',
+            rEn: '"...Mmh, thanks. N-Not that I\'m clingy, it\'s just comfiest right here."' },
+          { ja: '🍬 ピーチキャンディを添えて微笑んで見守る', en: '🍬 Leave peach candies and smile warmly', s: 7,
+            rJa: '「ふふ、なんて可愛い末っ子でしょう。あなたもどうぞ、くつろいでくださいませ。」',
+            rEn: '"Hehe, what an adorable little sister. Please relax here too."' }
+        ],
+        endJa: '紫の包容力に包まれて、ピンクの小悪魔が素直な末っ子に戻る夜。癒やし度MAX！',
+        endEn: 'Wrapped in royal violet warmth, the playful pink imp turns into the sweetest little sister.'
+      },
+      {
+        num: 11, id: 'pair_11_shizuku_airi', a: 9, b: 10,
+        nameJa: '舞台裏の秘密の避難所', nameEn: 'Backstage Secret Haven',
+        catJa: '第3期 × 第3期', catEn: 'Gen 3 × Gen 3',
+        lines: [
+          { s: 10, ja: '（深いキャップを外して）「……ふぅ。雫さ〜ん、今日だけ『ただの愛莉』でいていい？」', en: '(Slipping off her cap) "...Whew. Shizuku-san, can I just be ordinary Airi tonight?"' },
+          { s: 9, ja: '「おかえり、愛莉ちゃん。もちろん。今日はもうスポットライトはいらないね。」', en: '"Welcome back, Airi-chan. Of course. No spotlights needed in here tonight."' },
+          { s: 10, ja: '「わぁ、あったかいココア……！ 両手で包んでると、なんだか安心するよぉ。」', en: '"Ooh, warm cocoa...! Holding this cup in both hands makes me feel so safe."' },
+          { s: 9, ja: '「ここは誰にも見つからない避難所だからね。ゆっくり、充電していきなよ。」', en: '"Nobody will disturb you in this little haven. Take all the time you need."' }
+        ],
+        promptJa: '束の間のオフを楽しむ愛莉ちゃんに、どう接する？', promptEn: 'How do you welcome off-duty Airi?',
+        opts: [
+          { ja: '🌟 『今日のステージ最高だったよ』と労う', en: '🌟 Softly tell her today\'s stage was wonderful', s: 10,
+            rJa: '「えへへ……そう言ってもらえると、明日もまた一番星になれる気がするよ♡」',
+            rEn: '"Hehe... hearing that makes me ready to shine as #1 again tomorrow ♡"' },
+          { ja: '🍪 星形クッキーをそっとお皿に乗せてあげる', en: '🍪 Quietly offer star-shaped cookies', s: 9,
+            rJa: '「ふふ、気が利くね。……さあ愛莉ちゃん、ここでは好きなだけ素顔で笑いなよ。」',
+            rEn: '"Hehe, how thoughtful. Smile as freely as you like here, Airi-chan."' }
+        ],
+        endJa: '光のトップアイドルと静かな深夜の守り人。次の輝きを充電する秘密の避難所。',
+        endEn: 'Bright idol and calm midnight keeper — a sanctuary where starlight recharges.'
+      },
+      {
+        num: 12, id: 'pair_12_kohane_yua', a: 1, b: 4,
+        nameJa: '独占欲ダブルセンター', nameEn: 'Double-Center Spotlight Duo',
+        catJa: '初期×初期', catEn: 'Gen 1 × Gen 1',
+        lines: [
+          { s: 1, ja: '「あーっゆあちゃん、ちょっとセンター寄りすぎじゃない？ 看板娘のポジションだよ〜！」', en: '"Hey, Yua-chan, aren\'t you creeping into center? That\'s the mascot\'s spot!"' },
+          { s: 4, ja: '「え〜っ、こはねんこそ！ モデル的にはこの光の当たり方が完璧なんだもん♪」', en: '"Oh please, Kohanen! From a model\'s eye, the lighting right here is perfection ♪"' },
+          { s: 1, ja: '「もうっ、カメラの向こうのキミはどっちを見てるの〜？」', en: '"Jeez! Hey you, behind the camera — who are you looking at?!"' },
+          { s: 4, ja: '「ふふっ……決まった。結局、二人とも一緒に見ててくれるよね？」', en: '"Hehe... settled then. You\'re going to keep looking at BOTH of us, right?"' }
+        ],
+        promptJa: '左右から挟み撃ちの2人に、なんて答える？', promptEn: 'Caught between the double centers — your answer?',
+        opts: [
+          { ja: '📸 『2人並んだ時がいちばん最強だよ！』', en: '📸 "You\'re unstoppable together!"', s: 1,
+            rJa: '「えへへ、満点回答〜！ この写真、いちばん目立つとこに飾ってね♡」',
+            rEn: '"Hehe, 10/10 answer! Put this photo where everyone can see it ♡"' },
+          { ja: '🍰 『苺マカロンと苺サンド用意したよ』', en: '🍰 "I brought strawberry macarons & sandwiches!"', s: 4,
+            rJa: '「わぁっ、わかってるじゃん♪ ほらこはねん、休憩して一緒に食べよ！」',
+            rEn: '"Ooh, you know us so well ♪ Break time, Kohanen!"' }
+        ],
+        endJa: 'ルビーと桜ピンクの豪華ダブルセンター！ 最後は二人であなたの視線をひとりじめ。',
+        endEn: 'Ruby meets sakura pink — a dazzling double center who steal your gaze together.'
+      },
+      {
+        num: 13, id: 'pair_13_kohane_airi', a: 1, b: 10,
+        nameJa: '看板娘×大トリの星リレー', nameEn: 'Mascot × Grand Star Relay',
+        catJa: '第1期 × 第3期', catEn: 'Gen 1 × Gen 3',
+        lines: [
+          { s: 10, ja: '（星ピンを外して）「……ふぅ。恋羽ちゃん、今日のライブ、見ててくれた？」', en: '(Unclipping her star pin) "...Whew. Kohane-chan, did you watch tonight\'s show?"' },
+          { s: 1, ja: '「もちろん最前列の気持ちで見てたよ〜！ キラキラで、ほんっとうに最高だったっ！」', en: '"Of course, cheering like front row! You sparkled so bright — it was amazing!"' },
+          { s: 10, ja: '「えへへ、嬉しいな。……素の顔、恋羽ちゃんの前だと自然に出ちゃうの。」', en: '"Hehe, I\'m so glad... My quiet off-stage smile comes out naturally around you."' },
+          { s: 1, ja: '「よしっ、#01と#10の『星リレー』で、これからも一緒にみんなを笑顔にしよっ⭐」', en: '"Let\'s keep our #01-to-#10 star relay shining together ⭐"' }
+        ],
+        promptJa: '楽屋で輝く2つの星に、どんな言葉を送る？', promptEn: 'What words do you give these two stars?',
+        opts: [
+          { ja: '💐 小さな花束を渡して『最高のステージだった！』', en: '💐 Bouquet: "An unforgettable show!"', s: 10,
+            rJa: '「わぁっ、きれい……！ 恋羽ちゃん、一緒に記念写真撮ろっ⭐」',
+            rEn: '"Whoa, gorgeous...! Let\'s take a keepsake photo, Kohane-chan ⭐"' },
+          { ja: '🍓 『打ち上げスイーツ買ってきたよ！』', en: '🍓 Bring after-show sweets for the relay', s: 1,
+            rJa: '「さすが〜！ 星形クッキーといちごミルクで乾杯しよっか♪」',
+            rEn: '"Awesome! Let\'s toast with star cookies and strawberry milk ♪"' }
+        ],
+        endJa: '星の瞳の#01と、星ピンの#10。最初と最後をつなぐ物語の星リレー。',
+        endEn: 'Starry-eyed #01 and star-pinned #10 — linking the start and finale of HSGs.'
+      },
+      {
+        num: 14, id: 'pair_14_yua_momoka', a: 4, b: 8,
+        nameJa: 'あざと女王×挑発小悪魔', nameEn: 'Charm Queen × Teasing Imp',
+        catJa: '第1期 × 第2期', catEn: 'Gen 1 × Gen 2',
+        lines: [
+          { s: 8, ja: '「ふふん、ゆあ姉ってば今日もわざと可愛く上目遣いしてるでしょ〜？」', en: '"Hmph, Yua-nee, you\'re totally doing that cute glance on purpose again!"' },
+          { s: 4, ja: '「あら、ももたんに言われたくないんだけど？ 自分のリボンとウインク、プロ顔負けじゃない♪」', en: '"Oh please, Momotan! Your ribbons and winks are practically pro-level ♪"' },
+          { s: 8, ja: '（夕暮れの商店街で）「……ねぇ、明日も帰り道、空いてる？」', en: '(In the sunset arcade) "...Hey, are you free to walk home tomorrow too?"' },
+          { s: 4, ja: '（同時に）「……明日も一緒に帰ろっか？ ……ふふ、ハモっちゃったね♪」', en: '(In unison) "...Walk home tomorrow too? ...Hehe, we said it at the same time ♪"' }
+        ],
+        promptJa: '帰り道にハモっちゃった2人に、どう声をかける？', promptEn: 'What do you say when they jinx each other?',
+        opts: [
+          { ja: '🌅 『ほんとは2人とも仲良しだよね』と微笑む', en: '🌅 Smile: "You two really are best friends!"', s: 4,
+            rJa: '「も、もうっ、茶化さないでよ〜！ ……でも楽しいのはホントかも。」',
+            rEn: '"J-Jeez, don\'t tease us! ...Though hanging out with Momotan really is fun."' },
+          { ja: '🍦 夕焼けの寄り道にアイスをもう1つ買ってくる', en: '🍦 Grab ice cream for their sunset detour', s: 8,
+            rJa: '「やったぁ！ ゆあ姉、いちご味とピーチ味、一口ずつ交換しよっ♪」',
+            rEn: '"Yay! Yua-nee, let\'s trade bites of strawberry and peach ♪"' }
+        ],
+        endJa: '計算あざと×直球小悪魔の駆け引き合戦。寂しがり屋な本音が重なる帰り道、2人は一番の相棒。',
+        endEn: 'Calculated charm meets bold teasing — two lonely hearts walking home side by side.'
+      }
+    ];
+
+    /* =========================================================================
+       UI TRANSLATIONS (JP / EN)
+       ========================================================================= */
+    const COPY = {
+      ja: {
+        back: 'ポータルへ戻る',
+        tabQuiz: '相性診断クイズ',
+        tabNovel: 'おしゃべりミニノベル',
+        tabPair: 'ペア掛け合い劇場',
+        quizKicker: '🍯 HSGs INTERACTIVE LAB · FREE MINI GAME',
+        quizTitle: '運命の推しが見つかる！<br />10ヒロイン相性診断クイズ',
+        quizIntroDesc: 'ちょっとした休日の過ごし方や好きなドリンクから、全10人のハニスパガールズ（HSGs）の中であなたにぴったりの相性No.1ヒロインを診断します✨ 結果をそのままおしゃべりノベルやXシェアでも楽しめます！',
+        quizHostName: '🍯 案内役：緋月',
+        quizHostLine: '「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」',
+        quizStart: '診断をはじめる（全6問）',
+        jumpNovel: '先にノベルで遊ぶ',
+        quizBack: '1問もどる',
+        resKicker: '🎉 YOUR PERFECT MATCH',
+        resReasonLbl: '✨ あなたとの相性ポイント',
+        resNovel: 'この子とおしゃべりノベルへ',
+        resShare: '結果をXでシェア',
+        resCopy: '結果をコピー',
+        resRetry: 'もう一度診断',
+        resToFull: '全身を見る',
+        resToClose: 'アップを見る',
+        runnerUps: '💗 あなたと相性のいいサブヒロイン（2位・3位）',
+        novelSelTitle: '💬 おしゃべりミニノベル（全10ヒロイン）',
+        novelSelSub: '好きなヒロインを選ぶと、特大ビジュアル付きの分岐ミニ会話がはじまります！クリアして全10個のエンブレムを集めよう✨',
+        novelList: '一覧へ',
+        tokimeki: 'ときめき',
+        novelViewFull: '全身切替',
+        novelViewClose: 'アップ切替',
+        clickHint: '▼ クリックで全文表示',
+        endUnlocked: '🏆 エンブレム獲得！',
+        novelShare: 'クリアをXでシェア',
+        novelReplay: 'もう一度遊ぶ',
+        novelOthers: '他のヒロインを選ぶ',
+        clearedBadge: 'CLEAR済',
+        pairSelTitle: '🎀 ペア掛け合い劇場（全14ペア）',
+        pairSelSub: '可愛いペア相性マップに基づく2人の掛け合いショート劇場！途中の2択でリアクションが分岐します✨',
+        pairRandom: 'ランダムで1組あそぶ',
+        pairList: '一覧へ',
+        pairNextLine: 'つぎのセリフへ →',
+        pairToChoice: '選択肢へ進む →',
+        pairToEnd: '✨ まとめを見る',
+        pairEndBadge: '🏆 ペアクリア！',
+        pairEndUnlocked: 'スタンプ獲得✨',
+        pairShare: 'Xでシェア',
+        pairNext: '次のペアへ',
+        pairReplay: 'もう一度見る',
+        pairOthers: '一覧へもどる',
+        footerNote: '※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。',
+        copiedToast: 'シェア用テキストをコピーしました！',
+        matchWord: '相性',
+        rank2: '2位', rank3: '3位'
+      },
+      en: {
+        back: 'Back to Portal',
+        tabQuiz: 'Heroine Quiz',
+        tabNovel: 'Mini Visual Novel',
+        tabPair: 'Pair Theater',
+        quizKicker: '🍯 HSGs INTERACTIVE LAB · FREE MINI GAME',
+        quizTitle: 'Find Your HSGs Match!<br />10-Heroine Compatibility Quiz',
+        quizIntroDesc: 'Answer 6 fun questions about your ideal weekend, café order, and charm preferences to discover your #1 match among all 10 Honey & Spice Girls ✨ Jump right into her mini-novel afterward!',
+        quizHostName: '🍯 Host: Kohane Hizuki',
+        quizHostLine: '"6 quick questions! ...No pressure, though I\'d love to be your #1 match ♡"',
+        quizStart: 'Start Quiz (6 Questions)',
+        jumpNovel: 'Play Visual Novel',
+        quizBack: 'Previous',
+        resKicker: '🎉 YOUR PERFECT MATCH',
+        resReasonLbl: '✨ Why You Two Click',
+        resNovel: 'Chat in Her Mini-Novel',
+        resShare: 'Share on X',
+        resCopy: 'Copy Result',
+        resRetry: 'Retake Quiz',
+        resToFull: 'Full Body',
+        resToClose: 'Close-Up',
+        runnerUps: '💗 Your Close Matches (#2 & #3)',
+        novelSelTitle: '💬 Interactive Mini Visual Novel (All 10)',
+        novelSelSub: 'Pick any heroine for a branching café chat with jumbo visuals! Collect all 10 cleared emblems ✨',
+        novelList: 'Roster',
+        tokimeki: 'Bond',
+        novelViewFull: 'Full Body',
+        novelViewClose: 'Close-Up',
+        clickHint: '▼ Click to reveal line',
+        endUnlocked: '🏆 Emblem Unlocked!',
+        novelShare: 'Share on X',
+        novelReplay: 'Replay Story',
+        novelOthers: 'Pick Another',
+        clearedBadge: 'CLEARED',
+        pairSelTitle: '🎀 Pair Theater (All 14 Duos)',
+        pairSelSub: 'Dual-portrait mini skits based on our Cute Pair Map! Your choice sparks a unique reply ✨',
+        pairRandom: 'Play Random Pair',
+        pairList: 'Pairs',
+        pairNextLine: 'Next Line →',
+        pairToChoice: 'Pick Your Reply →',
+        pairToEnd: '✨ See Summary',
+        pairEndBadge: '🏆 PAIR CLEARED!',
+        pairEndUnlocked: 'Stamp Unlocked ✨',
+        pairShare: 'Share on X',
+        pairNext: 'Next Pair',
+        pairReplay: 'Replay',
+        pairOthers: 'Back to List',
+        footerNote: '*All illustrations are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).',
+        copiedToast: 'Share text copied!',
+        matchWord: 'Match',
+        rank2: '#2', rank3: '#3'
+      }
+    };
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    let currentLang = 'ja';
+    let currentMode = 'quiz';
+    let quizStep = 0;
+    let quizAnswers = [];
+    let lastMatch = null;
+    let resViewMode = 'closeup';
+
+    let novelHeroIdx = 0;
+    let novelSceneIdx = 0;
+    let novelMeter = 30;
+    let novelViewMode = 'closeup';
+    let novelPhase = 'ask'; // 'ask' | 'reply' | 'end'
+    let typeTimer = null;
+    let currentFullText = '';
+    let toastTimer = null;
+
+    let pairFilterHero = 0; // 0 = all
+    let pairActiveIdx = 0;
+    let pairLineIdx = 0;
+    let pairPhase = 'lines'; // 'lines' | 'choice' | 'reply' | 'end'
+    let pairTypeTimer = null;
+    let pairFullText = '';
+
+    function loadCleared() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) { return []; }
+    }
+    function markCleared(heroId) {
+      const list = loadCleared();
+      if (!list.includes(heroId)) {
+        list.push(heroId);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+      updateClearedCount();
+    }
+    function updateClearedCount() {
+      const n = loadCleared().length;
+      const el = document.getElementById('lbl-cleared-count');
+      if (el) el.textContent = currentLang === 'ja' ? `クリア：${n} / 10` : `Cleared: ${n} / 10`;
+    }
+    function loadPairsCleared() {
+      try {
+        return JSON.parse(localStorage.getItem(PAIR_STORAGE_KEY) || '[]');
+      } catch (e) { return []; }
+    }
+    function markPairCleared(pairNum) {
+      const list = loadPairsCleared();
+      if (!list.includes(pairNum)) {
+        list.push(pairNum);
+        try { localStorage.setItem(PAIR_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+      updatePairClearedCount();
+    }
+    function updatePairClearedCount() {
+      const n = loadPairsCleared().length;
+      const el = document.getElementById('lbl-pair-cleared-count');
+      if (el) el.textContent = currentLang === 'ja' ? `クリア：${n} / 14` : `Cleared: ${n} / 14`;
+    }
+
+    function applyTheme(c) {
+      const r = document.documentElement;
+      r.style.setProperty('--hero-main', c.main);
+      r.style.setProperty('--hero-deep', c.deep);
+      r.style.setProperty('--hero-accent', c.accent);
+      r.style.setProperty('--hero-accent2', c.accent2);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('toast-leave');
+      el.classList.add('toast-enter');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('toast-enter');
+        el.classList.add('toast-leave');
+      }, 2200);
+    }
+
+    function copyText(txt) {
+      const msg = COPY[currentLang].copiedToast;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    /* =========================================================================
+       MODE SWITCHING
+       ========================================================================= */
+    function switchMode(mode) {
+      currentMode = mode;
+      const secQ = document.getElementById('section-quiz');
+      const secN = document.getElementById('section-novel');
+      const secP = document.getElementById('section-pair');
+      const tabQ = document.getElementById('tab-quiz');
+      const tabN = document.getElementById('tab-novel');
+      const tabP = document.getElementById('tab-pair');
+      const activeCls = 'px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition';
+      const idleCls = 'px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition';
+      secQ.classList.toggle('hidden', mode !== 'quiz');
+      secN.classList.toggle('hidden', mode !== 'novel');
+      secP.classList.toggle('hidden', mode !== 'pair');
+      tabQ.className = mode === 'quiz' ? activeCls : idleCls;
+      tabN.className = mode === 'novel' ? activeCls : idleCls;
+      tabP.className = mode === 'pair' ? activeCls : idleCls;
+      if (mode === 'quiz') {
+        if (lastMatch && !document.getElementById('quiz-result').classList.contains('hidden')) {
+          applyTheme(lastMatch.top.colors);
+        } else {
+          applyTheme(HEROINES[0].colors);
+        }
+      } else if (mode === 'novel') {
+        renderNovelSelector();
+      } else if (mode === 'pair') {
+        renderPairSelector();
+      }
+      playChime('tap');
+    }
+
+    /* =========================================================================
+       MODE 1: QUIZ FUNCTIONS
+       ========================================================================= */
+    function renderIntroMedallions() {
+      const wrap = document.getElementById('quiz-intro-medallions');
+      wrap.innerHTML = HEROINES.map(h => `<div class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-md" title="${h.nameJa}">${emblemSvg(h, 'intro')}</div>`).join('');
+    }
+
+    function startQuiz() {
+      quizStep = 0;
+      quizAnswers = [];
+      lastMatch = null;
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-play').classList.remove('hidden');
+      renderQuizQuestion();
+      playChime('choice');
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizStep];
+      const isJa = currentLang === 'ja';
+      const pct = Math.round(((quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('quiz-progress-text').textContent = `Q${quizStep + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+      document.getElementById('quiz-q-tag').textContent = isJa ? q.tagJa : q.tagEn;
+      document.getElementById('quiz-q-text').textContent = isJa ? q.textJa : q.textEn;
+      document.getElementById('quiz-reaction').textContent = isJa ? q.reactJa : q.reactEn;
+      document.getElementById('btn-quiz-back').classList.toggle('invisible', quizStep === 0);
+
+      const grid = document.getElementById('quiz-choices');
+      grid.innerHTML = q.choices.map((ch, idx) => `
+        <button type="button" onclick="pickQuizChoice(${idx})"
+                class="choice-btn text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-white to-rose-50/50 border-2 border-slate-200/80 hover:border-rose-400 flex items-center gap-3.5 cursor-pointer">
+          <span class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 text-2xl flex items-center justify-center shrink-0">${ch.icon}</span>
+          <span class="font-extrabold text-sm sm:text-[15px] text-slate-800 leading-snug">${isJa ? ch.ja : ch.en}</span>
+        </button>
+      `).join('');
+    }
+
+    function pickQuizChoice(choiceIdx) {
+      playChime('choice');
+      quizAnswers[quizStep] = choiceIdx;
+      if (quizStep < QUIZ_QUESTIONS.length - 1) {
+        quizStep++;
+        renderQuizQuestion();
+      } else {
+        computeAndShowResult();
+      }
+    }
+
+    function computeAndShowResult() {
+      const scores = {};
+      HEROINES.forEach(h => { scores[h.id] = 0; });
+      quizAnswers.forEach((cIdx, qIdx) => {
+        const w = QUIZ_QUESTIONS[qIdx].choices[cIdx].w;
+        Object.keys(w).forEach(hid => { scores[hid] = (scores[hid] || 0) + w[hid]; });
+      });
+
+      const ranked = [...HEROINES]
+        .map(h => ({ hero: h, score: scores[h.id] || 0 }))
+        .sort((a, b) => b.score - a.score || a.hero.id - b.hero.id);
+
+      const topScore = ranked[0].score || 1;
+      lastMatch = {
+        top: ranked[0].hero,
+        topPct: Math.min(99, Math.max(92, 91 + Math.round((topScore / 18) * 8))),
+        second: ranked[1].hero,
+        secondPct: Math.min(94, Math.max(82, 80 + Math.round((ranked[1].score / Math.max(1, topScore)) * 13))),
+        third: ranked[2].hero,
+        thirdPct: Math.min(89, Math.max(75, 74 + Math.round((ranked[2].score / Math.max(1, topScore)) * 13)))
+      };
+
+      resViewMode = 'closeup';
+      document.getElementById('quiz-play').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      renderQuizResult();
+      playChime('win');
+    }
+
+    function renderQuizResult() {
+      if (!lastMatch) return;
+      const t = COPY[currentLang];
+      const isJa = currentLang === 'ja';
+      const h = lastMatch.top;
+      applyTheme(h.colors);
+
+      document.getElementById('res-score-pill').textContent = `${t.matchWord} ${lastMatch.topPct}%`;
+      document.getElementById('res-medallion').innerHTML = emblemSvg(h, 'res');
+      document.getElementById('res-no-vol').textContent = `${h.no} · ${h.vol}`;
+      document.getElementById('res-name').textContent = isJa ? h.nameJa : h.nameEn;
+      document.getElementById('res-name-en').textContent = isJa ? h.nameEn : `${h.nameJa} · ${h.vol}`;
+      document.getElementById('res-archetype').textContent = isJa ? h.archetypeJa : h.archetypeEn;
+      document.getElementById('res-message').textContent = isJa ? h.resMsgJa : h.resMsgEn;
+      document.getElementById('res-reason').textContent = isJa ? h.resReasonJa : h.resReasonEn;
+
+      const img = document.getElementById('res-main-img');
+      img.src = `./assets/heroines/${resViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp`;
+      img.alt = h.nameJa;
+      document.getElementById('lbl-res-toggle').textContent = resViewMode === 'closeup' ? t.resToFull : t.resToClose;
+
+      const shareText = isJa
+        ? `🍯 HSGs 10ヒロイン相性診断の結果…\n私の運命の推しは【${h.no} ${h.nameJa}】（相性${lastMatch.topPct}%）でした✨\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=quiz`
+        : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)! ✨\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=quiz`;
+      document.getElementById('btn-res-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      document.getElementById('btn-res-copy').onclick = () => copyText(shareText);
+
+      // Runner ups
+      const runners = document.getElementById('res-runner-ups');
+      runners.innerHTML = [
+        [t.rank2, lastMatch.second, lastMatch.secondPct],
+        [t.rank3, lastMatch.third, lastMatch.thirdPct]
+      ].map(([rankLbl, rh, pct]) => `
+        <button type="button" onclick="openNovelForHero(${rh.id - 1})"
+                class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200/80 hover:border-rose-300 flex items-center gap-3 transition">
+          <img src="./assets/heroines/thumb_${rh.pad}.webp" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${rankLbl}</span>
+              <span class="text-xs font-extrabold text-amber-700">${t.matchWord} ${pct}%</span>
+            </div>
+            <div class="font-black text-sm text-slate-900 mt-0.5">${isJa ? rh.nameJa : rh.nameEn}</div>
+            <div class="text-[11px] text-slate-500 truncate">${isJa ? rh.archetypeJa : rh.archetypeEn}</div>
+          </div>
+          <div class="w-8 h-8 shrink-0">${emblemSvg(rh, 'run')}</div>
+        </button>
+      `).join('');
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE VISUAL NOVEL
+       ========================================================================= */
+    function renderNovelSelector() {
+      const isJa = currentLang === 'ja';
+      const cleared = loadCleared();
+      const t = COPY[currentLang];
+      updateClearedCount();
+      const grid = document.getElementById('novel-hero-grid');
+      grid.innerHTML = HEROINES.map((h, idx) => {
+        const isDone = cleared.includes(h.id);
+        const sc = NOVEL_SCRIPTS[h.id];
+        return `
+          <button type="button" onclick="openNovelForHero(${idx})"
+                  style="border-top: 3px solid ${h.colors.main};"
+                  class="group relative text-left rounded-2xl p-3 bg-white hover:bg-rose-50/50 border ${isDone ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/80'} shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            ${isDone ? `<span class="absolute top-2.5 right-2.5 z-10 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow">🏆 ${t.clearedBadge}</span>` : ''}
+            <div>
+              <div class="flex items-center gap-1.5 mb-2">
+                <div class="w-6 h-6 shrink-0">${emblemSvg(h, 'nsel')}</div>
+                <span class="text-xs font-black text-slate-900">${h.no}</span>
+              </div>
+              <div class="rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2">
+                <img src="./assets/heroines/closeup_${h.pad}.webp" alt="${h.nameJa}" loading="lazy"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              </div>
+              <div class="font-black text-sm text-slate-900">${isJa ? h.nameJa : h.nameEn}</div>
+              <div class="text-[11px] font-semibold text-rose-500 mt-0.5 line-clamp-1">${isJa ? sc.titleJa : sc.titleEn}</div>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1 font-semibold">${sc.scenes.length} ${isJa ? 'シーン' : 'Scenes'}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openNovelForHero(idx) {
+      if (currentMode !== 'novel') switchMode('novel');
+      novelHeroIdx = (idx + HEROINES.length) % HEROINES.length;
+      novelSceneIdx = 0;
+      novelMeter = 30;
+      novelViewMode = 'closeup';
+      novelPhase = 'ask';
+      document.getElementById('novel-select').classList.add('hidden');
+      document.getElementById('novel-stage').classList.remove('hidden');
+      document.getElementById('novel-ending').classList.add('hidden');
+      document.getElementById('novel-choices').classList.remove('hidden');
+      updateNovelChrome();
+      renderNovelScene();
+      playChime('choice');
+    }
+
+    function updateNovelChrome() {
+      const h = HEROINES[novelHeroIdx];
+      const sc = NOVEL_SCRIPTS[h.id];
+      const isJa = currentLang === 'ja';
+      const t = COPY[currentLang];
+      applyTheme(h.colors);
+
+      document.getElementById('novel-medallion').innerHTML = emblemSvg(h, 'nstg');
+      document.getElementById('novel-hero-no').textContent = `${h.no} · ${h.vol}`;
+      document.getElementById('novel-hero-name').textContent = isJa ? h.nameJa : h.nameEn;
+      document.getElementById('novel-scene-title').textContent = isJa ? sc.titleJa : sc.titleEn;
+      document.getElementById('novel-scene-pill').textContent = `SCENE ${Math.min(novelSceneIdx + 1, sc.scenes.length)} / ${sc.scenes.length}`;
+      document.getElementById('novel-meter-bar').style.width = `${Math.min(100, novelMeter)}%`;
+      document.getElementById('novel-meter-val').textContent = `${Math.min(100, novelMeter)}%`;
+
+      const img = document.getElementById('novel-main-img');
+      img.src = `./assets/heroines/${novelViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp`;
+      img.alt = h.nameJa;
+      document.getElementById('lbl-novel-view').textContent = novelViewMode === 'closeup' ? t.novelViewFull : t.novelViewClose;
+    }
+
+    function typeText(text) {
+      if (typeTimer) clearInterval(typeTimer);
+      currentFullText = text;
+      const el = document.getElementById('novel-dialogue-text');
+      const hint = document.getElementById('novel-click-hint');
+      el.textContent = '';
+      hint.classList.remove('invisible');
+      let i = 0;
+      typeTimer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typeTimer);
+          typeTimer = null;
+          hint.classList.add('invisible');
+        }
+      }, 18);
+    }
+
+    function finishTyping() {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        document.getElementById('novel-dialogue-text').textContent = currentFullText;
+        document.getElementById('novel-click-hint').classList.add('invisible');
+      }
+    }
+
+    function renderNovelScene() {
+      const h = HEROINES[novelHeroIdx];
+      const sc = NOVEL_SCRIPTS[h.id];
+      const scene = sc.scenes[novelSceneIdx];
+      const isJa = currentLang === 'ja';
+      novelPhase = 'ask';
+      updateNovelChrome();
+      typeText(isJa ? scene.ja : scene.en);
+
+      const box = document.getElementById('novel-choices');
+      box.innerHTML = scene.choices.map((c, idx) => `
+        <button type="button" onclick="pickNovelChoice(${idx})"
+                class="choice-btn w-full text-left px-4 py-3.5 rounded-2xl bg-white/14 hover:bg-white/24 border border-white/25 hover:border-amber-300 text-white font-bold text-sm flex items-center justify-between gap-2 cursor-pointer backdrop-blur-md">
+          <span>${isJa ? c.ja : c.en}</span>
+          <span class="text-amber-300 text-xs shrink-0">→</span>
+        </button>
+      `).join('');
+    }
+
+    function pickNovelChoice(cIdx) {
+      const h = HEROINES[novelHeroIdx];
+      const sc = NOVEL_SCRIPTS[h.id];
+      const scene = sc.scenes[novelSceneIdx];
+      const ch = scene.choices[cIdx];
+      const isJa = currentLang === 'ja';
+
+      novelMeter = Math.min(100, novelMeter + ch.pts);
+      const heart = document.getElementById('novel-heart-icon');
+      heart.classList.remove('heart-pop');
+      void heart.offsetWidth;
+      heart.classList.add('heart-pop');
+      playChime('heart');
+
+      novelPhase = 'reply';
+      updateNovelChrome();
+      typeText(isJa ? ch.replyJa : ch.replyEn);
+
+      const box = document.getElementById('novel-choices');
+      const isLast = novelSceneIdx >= sc.scenes.length - 1;
+      const nextLbl = isLast
+        ? (isJa ? '✨ エンディングを見る' : '✨ See Ending')
+        : (isJa ? 'つぎの会話へ →' : 'Next Scene →');
+      box.innerHTML = `
+        <button type="button" onclick="advanceNovel()"
+                class="choice-btn w-full px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
+          ${nextLbl}
+        </button>
+      `;
+    }
+
+    function advanceNovel() {
+      const h = HEROINES[novelHeroIdx];
+      const sc = NOVEL_SCRIPTS[h.id];
+      if (novelSceneIdx < sc.scenes.length - 1) {
+        novelSceneIdx++;
+        renderNovelScene();
+        playChime('tap');
+      } else {
+        novelPhase = 'end';
+        markCleared(h.id);
+        const isJa = currentLang === 'ja';
+        document.getElementById('novel-choices').classList.add('hidden');
+        document.getElementById('novel-ending').classList.remove('hidden');
+        document.getElementById('novel-end-badge').textContent = novelMeter >= 90 ? 'TRUE SWEET END 💖' : 'HAPPY END ✨';
+        document.getElementById('novel-end-summary').textContent = isJa ? sc.endJa : sc.endEn;
+        const shareText = isJa
+          ? `💬 HSGs おしゃべりミニノベル\n【${h.no} ${h.nameJa}】編クリア！（ときめき度 ${novelMeter}%）🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=novel`
+          : `💬 Cleared【${h.no} ${h.nameEn}】in the HSGs Mini Visual Novel! (${novelMeter}% Bond) 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=novel`;
+        document.getElementById('btn-novel-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        playChime('win');
+      }
+    }
+
+    /* =========================================================================
+       MODE 3: PAIR THEATER FUNCTIONS
+       ========================================================================= */
+    function getHeroById(id) {
+      return HEROINES.find(h => h.id === id) || HEROINES[0];
+    }
+
+    function renderPairSelector() {
+      const isJa = currentLang === 'ja';
+      const t = COPY[currentLang];
+      const cleared = loadPairsCleared();
+      updatePairClearedCount();
+
+      // Filter chips
+      const fWrap = document.getElementById('pair-hero-filter');
+      const allBtn = `<button type="button" onclick="setPairFilter(0)" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${pairFilterHero === 0 ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-rose-50'}">ALL 14</button>`;
+      const hBtns = HEROINES.map(h => {
+        const on = pairFilterHero === h.id;
+        return `<button type="button" onclick="setPairFilter(${h.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition border ${on ? 'bg-rose-500 text-white border-rose-500 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
+      }).join('');
+      fWrap.innerHTML = allBtn + hBtns;
+
+      // Cards
+      const grid = document.getElementById('pair-cards-grid');
+      const visible = PAIR_SKITS.filter(p => pairFilterHero === 0 || p.a === pairFilterHero || p.b === pairFilterHero);
+      grid.innerHTML = visible.map(p => {
+        const ha = getHeroById(p.a), hb = getHeroById(p.b);
+        const isDone = cleared.includes(p.num);
+        return `
+          <button type="button" onclick="openPairByNum(${p.num})"
+                  style="background: linear-gradient(135deg, ${ha.colors.main}12 0%, #ffffff 50%, ${hb.colors.main}12 100%); border-top: 3px solid ${ha.colors.main};"
+                  class="group relative text-left rounded-2xl p-4 border ${isDone ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/80'} hover:shadow-md transition flex flex-col justify-between gap-2.5 cursor-pointer">
+            ${isDone ? `<span class="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-xs">🏆 ${t.clearedBadge}</span>` : ''}
+            <div>
+              <div class="flex items-center gap-1.5 mb-2">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-900 text-white">PAIR ${String(p.num).padStart(2, '0')}</span>
+                <span class="text-[10px] font-bold text-slate-500">${isJa ? p.catJa : p.catEn}</span>
+              </div>
+              <div class="flex items-center gap-2 mb-2">
+                <div class="flex -space-x-2 shrink-0">
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm" />
+                </div>
+                <div class="min-w-0">
+                  <div class="font-black text-sm text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
+                  <div class="text-[11px] font-semibold text-slate-500 truncate">${isJa ? `${ha.surnameJa} × ${hb.surnameJa}` : `${ha.surnameEn} × ${hb.surnameEn}`}</div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 text-[11px] font-extrabold text-rose-600">
+              <span class="flex items-center gap-1">
+                <span class="w-4 h-4 inline-block">${emblemSvg(ha, 'pc')}</span>
+                <span class="w-4 h-4 inline-block">${emblemSvg(hb, 'pc')}</span>
+              </span>
+              <span>${isJa ? '劇場であそぶ →' : 'Watch Skit →'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setPairFilter(heroId) {
+      pairFilterHero = heroId;
+      renderPairSelector();
+      playChime('tap');
+    }
+
+    function openPairByNum(num) {
+      const idx = PAIR_SKITS.findIndex(p => p.num === num);
+      if (idx < 0) return;
+      if (currentMode !== 'pair') switchMode('pair');
+      pairActiveIdx = idx;
+      pairLineIdx = 0;
+      pairPhase = 'lines';
+      document.getElementById('pair-select').classList.add('hidden');
+      document.getElementById('pair-stage').classList.remove('hidden');
+      document.getElementById('pair-ending').classList.add('hidden');
+      document.getElementById('pair-choices').classList.remove('hidden');
+      setupPairStageChrome();
+      renderPairLine();
+      playChime('choice');
+    }
+
+    function setupPairStageChrome() {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const ha = getHeroById(p.a), hb = getHeroById(p.b);
+      const isJa = currentLang === 'ja';
+      applyTheme(ha.colors);
+
+      document.getElementById('pair-no-pill').textContent = `PAIR ${String(p.num).padStart(2, '0')}`;
+      document.getElementById('pair-cat-pill').textContent = isJa ? p.catJa : p.catEn;
+      document.getElementById('pair-combo-title').textContent = isJa ? p.nameJa : p.nameEn;
+
+      document.getElementById('pair-img-left').src = `./assets/heroines/closeup_${ha.pad}.webp`;
+      document.getElementById('pair-img-left').alt = ha.nameJa;
+      document.getElementById('pair-med-left').innerHTML = emblemSvg(ha, 'pl');
+      document.getElementById('pair-name-left').textContent = isJa ? ha.nameJa : ha.surnameEn;
+
+      document.getElementById('pair-img-right').src = `./assets/heroines/closeup_${hb.pad}.webp`;
+      document.getElementById('pair-img-right').alt = hb.nameJa;
+      document.getElementById('pair-med-right').innerHTML = emblemSvg(hb, 'pr');
+      document.getElementById('pair-name-right').textContent = isJa ? hb.nameJa : hb.surnameEn;
+    }
+
+    function highlightPairSpeaker(speakerId) {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const left = document.getElementById('pair-actor-left');
+      const right = document.getElementById('pair-actor-right');
+      const badge = document.getElementById('pair-speaker-badge');
+      const sHero = getHeroById(speakerId);
+      const isJa = currentLang === 'ja';
+
+      document.getElementById('pair-speaker-name').textContent = speakerId === 0
+        ? (isJa ? 'あなた（プレイヤー）' : 'YOU')
+        : (isJa ? `${sHero.no} ${sHero.nameJa}` : `${sHero.no} ${sHero.nameEn}`);
+
+      if (speakerId === p.a) {
+        left.classList.add('speaking'); left.classList.remove('listening');
+        right.classList.add('listening'); right.classList.remove('speaking');
+        badge.style.background = sHero.colors.accent2;
+        badge.style.color = '#111827';
+        applyTheme(sHero.colors);
+      } else if (speakerId === p.b) {
+        right.classList.add('speaking'); right.classList.remove('listening');
+        left.classList.add('listening'); left.classList.remove('speaking');
+        badge.style.background = sHero.colors.accent2;
+        badge.style.color = '#111827';
+        applyTheme(sHero.colors);
+      } else {
+        left.classList.add('speaking'); left.classList.remove('listening');
+        right.classList.add('speaking'); right.classList.remove('listening');
+        badge.style.background = '#fbbf24';
+        badge.style.color = '#0f172a';
+      }
+    }
+
+    function pairTypeText(text) {
+      if (pairTypeTimer) clearInterval(pairTypeTimer);
+      pairFullText = text;
+      const el = document.getElementById('pair-dialogue-text');
+      const hint = document.getElementById('pair-click-hint');
+      el.textContent = '';
+      hint.classList.remove('invisible');
+      let i = 0;
+      pairTypeTimer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(pairTypeTimer);
+          pairTypeTimer = null;
+          hint.classList.add('invisible');
+        }
+      }, 17);
+    }
+
+    function finishPairTyping() {
+      if (pairTypeTimer) {
+        clearInterval(pairTypeTimer);
+        pairTypeTimer = null;
+        document.getElementById('pair-dialogue-text').textContent = pairFullText;
+        document.getElementById('pair-click-hint').classList.add('invisible');
+      }
+    }
+
+    function renderPairLine() {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const line = p.lines[pairLineIdx];
+      const isJa = currentLang === 'ja';
+      const t = COPY[currentLang];
+      pairPhase = 'lines';
+      document.getElementById('pair-step-pill').textContent = `LINE ${pairLineIdx + 1} / ${p.lines.length}`;
+      highlightPairSpeaker(line.s);
+      pairTypeText(isJa ? line.ja : line.en);
+      const isLast = pairLineIdx >= p.lines.length - 1;
+      document.getElementById('pair-choices').innerHTML = `
+        <button type="button" onclick="advancePairLine()"
+                class="choice-btn w-full px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
+          ${isLast ? t.pairToChoice : t.pairNextLine}
+        </button>
+      `;
+    }
+
+    function advancePairLine() {
+      const p = PAIR_SKITS[pairActiveIdx];
+      if (pairLineIdx < p.lines.length - 1) {
+        pairLineIdx++;
+        renderPairLine();
+        playChime('tap');
+      } else {
+        renderPairChoice();
+        playChime('choice');
+      }
+    }
+
+    function renderPairChoice() {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const isJa = currentLang === 'ja';
+      pairPhase = 'choice';
+      document.getElementById('pair-step-pill').textContent = isJa ? 'CHOICE · 2択' : 'CHOICE';
+      highlightPairSpeaker(0);
+      pairTypeText(isJa ? p.promptJa : p.promptEn);
+      document.getElementById('pair-choices').innerHTML = p.opts.map((opt, idx) => `
+        <button type="button" onclick="pickPairOption(${idx})"
+                class="choice-btn w-full text-left px-4 py-3.5 rounded-2xl bg-white/14 hover:bg-white/24 border border-white/25 hover:border-amber-300 text-white font-bold text-sm flex items-center justify-between gap-2 cursor-pointer backdrop-blur-md">
+          <span>${isJa ? opt.ja : opt.en}</span>
+          <span class="text-amber-300 text-xs shrink-0">→</span>
+        </button>
+      `).join('');
+    }
+
+    function pickPairOption(optIdx) {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const opt = p.opts[optIdx];
+      const isJa = currentLang === 'ja';
+      const t = COPY[currentLang];
+      pairPhase = 'reply';
+      highlightPairSpeaker(opt.s);
+      pairTypeText(isJa ? opt.rJa : opt.rEn);
+      playChime('heart');
+      document.getElementById('pair-choices').innerHTML = `
+        <button type="button" onclick="showPairEnding()"
+                class="choice-btn w-full px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
+          ${t.pairToEnd}
+        </button>
+      `;
+    }
+
+    function showPairEnding() {
+      const p = PAIR_SKITS[pairActiveIdx];
+      const ha = getHeroById(p.a), hb = getHeroById(p.b);
+      const isJa = currentLang === 'ja';
+      pairPhase = 'end';
+      markPairCleared(p.num);
+      highlightPairSpeaker(0);
+      document.getElementById('pair-choices').classList.add('hidden');
+      document.getElementById('pair-ending').classList.remove('hidden');
+      document.getElementById('pair-end-summary').textContent = isJa ? p.endJa : p.endEn;
+      const shareText = isJa
+        ? `🎀 HSGs ペア掛け合い劇場\n【PAIR ${String(p.num).padStart(2, '0')}：${p.nameJa}】（${ha.surnameJa}×${hb.surnameJa}）クリア！🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`
+        : `🎀 Cleared【PAIR ${String(p.num).padStart(2, '0')}: ${p.nameEn}】in HSGs Pair Theater! 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`;
+      document.getElementById('btn-pair-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      playChime('win');
+    }
+
+    /* =========================================================================
+       LANGUAGE SWITCH
+       ========================================================================= */
+    function setLang(lang) {
+      currentLang = lang;
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+
+      document.getElementById('lbl-back').textContent = t.back;
+      document.getElementById('lbl-tab-quiz').textContent = t.tabQuiz;
+      document.getElementById('lbl-tab-novel').textContent = t.tabNovel;
+      document.getElementById('lbl-tab-pair').textContent = t.tabPair;
+      document.getElementById('quiz-kicker').textContent = t.quizKicker;
+      document.getElementById('quiz-title').innerHTML = t.quizTitle;
+      document.getElementById('quiz-intro-desc').textContent = t.quizIntroDesc;
+      document.getElementById('quiz-host-name').textContent = t.quizHostName;
+      document.getElementById('quiz-host-line').textContent = t.quizHostLine;
+      document.getElementById('lbl-quiz-start').textContent = t.quizStart;
+      document.getElementById('lbl-jump-novel').textContent = t.jumpNovel;
+      document.getElementById('lbl-quiz-back').textContent = t.quizBack;
+      document.getElementById('res-kicker').textContent = t.resKicker;
+      document.getElementById('lbl-res-reason').textContent = t.resReasonLbl;
+      document.getElementById('lbl-res-novel').textContent = t.resNovel;
+      document.getElementById('lbl-res-share').textContent = t.resShare;
+      document.getElementById('lbl-res-copy').textContent = t.resCopy;
+      document.getElementById('lbl-res-retry').textContent = t.resRetry;
+      document.getElementById('lbl-runner-ups').textContent = t.runnerUps;
+      document.getElementById('novel-sel-title').textContent = t.novelSelTitle;
+      document.getElementById('novel-sel-sub').textContent = t.novelSelSub;
+      document.getElementById('lbl-novel-list').textContent = t.novelList;
+      document.getElementById('lbl-tokimeki').textContent = t.tokimeki;
+      document.getElementById('novel-click-hint').textContent = t.clickHint;
+      document.getElementById('novel-end-unlocked').textContent = t.endUnlocked;
+      document.getElementById('lbl-novel-share').textContent = t.novelShare;
+      document.getElementById('lbl-novel-replay').textContent = t.novelReplay;
+      document.getElementById('lbl-novel-others').textContent = t.novelOthers;
+      document.getElementById('pair-sel-title').textContent = t.pairSelTitle;
+      document.getElementById('pair-sel-sub').textContent = t.pairSelSub;
+      document.getElementById('lbl-pair-random').textContent = t.pairRandom;
+      document.getElementById('lbl-pair-list').textContent = t.pairList;
+      document.getElementById('pair-click-hint').textContent = t.clickHint;
+      document.getElementById('pair-end-badge').textContent = t.pairEndBadge;
+      document.getElementById('pair-end-unlocked').textContent = t.pairEndUnlocked;
+      document.getElementById('lbl-pair-share').textContent = t.pairShare;
+      document.getElementById('lbl-pair-next').textContent = t.pairNext;
+      document.getElementById('lbl-pair-replay').textContent = t.pairReplay;
+      document.getElementById('lbl-pair-others').textContent = t.pairOthers;
+      document.getElementById('footer-note').innerHTML = t.footerNote;
+
+      const btnJa = document.getElementById('btn-ja');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'ja') {
+        btnJa.className = 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition';
+        btnJa.className = 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+      }
+
+      if (!document.getElementById('quiz-play').classList.contains('hidden')) renderQuizQuestion();
+      if (!document.getElementById('quiz-result').classList.contains('hidden')) renderQuizResult();
+      renderNovelSelector();
+      if (!document.getElementById('novel-stage').classList.contains('hidden')) {
+        updateNovelChrome();
+        if (novelPhase === 'ask') renderNovelScene();
+        if (novelPhase === 'end') {
+          const sc = NOVEL_SCRIPTS[HEROINES[novelHeroIdx].id];
+          document.getElementById('novel-end-summary').textContent = lang === 'ja' ? sc.endJa : sc.endEn;
+        }
+      }
+      updateClearedCount();
+      renderPairSelector();
+      if (!document.getElementById('pair-stage').classList.contains('hidden')) {
+        setupPairStageChrome();
+        if (pairPhase === 'lines') renderPairLine();
+        else if (pairPhase === 'choice') renderPairChoice();
+        else if (pairPhase === 'end') {
+          const p = PAIR_SKITS[pairActiveIdx];
+          document.getElementById('pair-end-summary').textContent = lang === 'ja' ? p.endJa : p.endEn;
+        }
+      }
+      updatePairClearedCount();
+    }
+
+    /* =========================================================================
+       EVENTS & INIT
+       ========================================================================= */
+    document.getElementById('tab-quiz').addEventListener('click', () => switchMode('quiz'));
+    document.getElementById('tab-novel').addEventListener('click', () => switchMode('novel'));
+    document.getElementById('tab-pair').addEventListener('click', () => switchMode('pair'));
+    document.getElementById('btn-ja').addEventListener('click', () => setLang('ja'));
+    document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('btn-se').addEventListener('click', () => {
+      seEnabled = !seEnabled;
+      document.getElementById('lbl-se').textContent = seEnabled ? 'SE ON' : 'SE OFF';
+      document.getElementById('btn-se').firstChild.textContent = seEnabled ? '🔊 ' : '🔇 ';
+      if (seEnabled) playChime('tap');
+    });
+
+    document.getElementById('btn-quiz-start').addEventListener('click', startQuiz);
+    document.getElementById('btn-quiz-back').addEventListener('click', () => {
+      if (quizStep > 0) { quizStep--; renderQuizQuestion(); playChime('tap'); }
+    });
+    document.getElementById('btn-res-retry').addEventListener('click', startQuiz);
+    document.getElementById('btn-res-novel').addEventListener('click', () => {
+      if (lastMatch) openNovelForHero(lastMatch.top.id - 1);
+    });
+    document.getElementById('btn-res-toggle-view').addEventListener('click', () => {
+      resViewMode = resViewMode === 'closeup' ? 'full' : 'closeup';
+      renderQuizResult();
+      playChime('tap');
+    });
+
+    document.getElementById('btn-novel-list').addEventListener('click', () => {
+      document.getElementById('novel-stage').classList.add('hidden');
+      document.getElementById('novel-select').classList.remove('hidden');
+      renderNovelSelector();
+      playChime('tap');
+    });
+    document.getElementById('btn-novel-view').addEventListener('click', () => {
+      novelViewMode = novelViewMode === 'closeup' ? 'full' : 'closeup';
+      updateNovelChrome();
+      playChime('tap');
+    });
+    document.getElementById('novel-dialogue-box').addEventListener('click', finishTyping);
+    document.getElementById('btn-novel-replay').addEventListener('click', () => openNovelForHero(novelHeroIdx));
+    document.getElementById('btn-novel-others').addEventListener('click', () => {
+      document.getElementById('novel-stage').classList.add('hidden');
+      document.getElementById('novel-select').classList.remove('hidden');
+      renderNovelSelector();
+      playChime('tap');
+    });
+
+    document.getElementById('btn-pair-random').addEventListener('click', () => {
+      const randNum = Math.floor(Math.random() * PAIR_SKITS.length) + 1;
+      openPairByNum(randNum);
+    });
+    document.getElementById('btn-pair-list').addEventListener('click', () => {
+      document.getElementById('pair-stage').classList.add('hidden');
+      document.getElementById('pair-select').classList.remove('hidden');
+      renderPairSelector();
+      playChime('tap');
+    });
+    document.getElementById('pair-dialogue-box').addEventListener('click', finishPairTyping);
+    document.getElementById('btn-pair-replay').addEventListener('click', () => openPairByNum(PAIR_SKITS[pairActiveIdx].num));
+    document.getElementById('btn-pair-next').addEventListener('click', () => {
+      const nextIdx = (pairActiveIdx + 1) % PAIR_SKITS.length;
+      openPairByNum(PAIR_SKITS[nextIdx].num);
+    });
+    document.getElementById('btn-pair-others').addEventListener('click', () => {
+      document.getElementById('pair-stage').classList.add('hidden');
+      document.getElementById('pair-select').classList.remove('hidden');
+      renderPairSelector();
+      playChime('tap');
+    });
+
+    /* Init */
+    renderIntroMedallions();
+    renderNovelSelector();
+    renderPairSelector();
+    updateClearedCount();
+    updatePairClearedCount();
+    const params = new URLSearchParams(window.location.search);
+    const initMode = params.get('mode');
+    const initHero = parseInt(params.get('hero') || '', 10);
+    const initPair = parseInt(params.get('pair') || '', 10);
+    if (initMode === 'novel') {
+      switchMode('novel');
+      if (!isNaN(initHero) && initHero >= 1 && initHero <= 10) {
+        openNovelForHero(initHero - 1);
+      }
+    } else if (initMode === 'pair') {
+      switchMode('pair');
+      if (!isNaN(initPair) && initPair >= 1 && initPair <= 14) {
+        openPairByNum(initPair);
+      }
+    } else {
+      switchMode('quiz');
+    }
+  </script>
+</body>
+</html>
