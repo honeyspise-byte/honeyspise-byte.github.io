@@ -193,7 +193,7 @@
 
             <!-- Kohane Host Bubble -->
             <div class="mt-5 rounded-2xl bg-black/35 border border-amber-300/30 p-3.5 flex items-center gap-3 max-w-xl">
-              <img src="./assets/heroines/thumb_01.webp" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
+              <img src="./assets/heroines/thumb_01.webp?v=2" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
               <div class="text-xs sm:text-sm leading-snug">
                 <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 案内役：緋月</span>
                 <span id="quiz-host-line" class="text-white/95">「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」</span>
@@ -246,7 +246,7 @@
           <!-- Kohane Reaction Footer -->
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70">
             <div class="flex items-center gap-2.5">
-              <img src="./assets/heroines/thumb_01.webp" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
+              <img src="./assets/heroines/thumb_01.webp?v=2" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
               <p id="quiz-reaction" class="text-xs sm:text-sm font-medium text-slate-600"></p>
             </div>
             <button id="btn-quiz-back" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 transition">
@@ -1923,7 +1923,7 @@
       ].map(([rankLbl, rh, pct]) => `
         <button type="button" onclick="openNovelForHero(${rh.id - 1})"
                 class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200/80 hover:border-rose-300 flex items-center gap-3 transition">
-          <img src="./assets/heroines/thumb_${rh.pad}.webp" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
+          <img src="./assets/heroines/thumb_${rh.pad}.webp?v=2" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${rankLbl}</span>
@@ -2149,9 +2149,9 @@
                 <span class="text-[10px] font-bold text-slate-500">${isJa ? p.catJa : p.catEn}</span>
               </div>
               <div class="flex items-center gap-2 mb-2">
-                <div class="flex -space-x-2 shrink-0">
-                  <img src="./assets/heroines/thumb_${ha.pad}.webp" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm" />
-                  <img src="./assets/heroines/thumb_${hb.pad}.webp" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm" />
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=2" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=2" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <div class="font-black text-sm text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
