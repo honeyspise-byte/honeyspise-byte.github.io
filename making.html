@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧪 AI制作ラボ＆進化アーカイブ｜Honey &amp; Spice (HSGs)</title>
+  <meta name="description" content="Google Flow動画v0→v4の進化比較、商用OK・5モデル画質比較、全10ヒロイン身長差＆Ver. 3.1外見固定ルール、note＆X連載記事アーカイブを公開中！（AI生成・全年齢向け）" />
+  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HSGs AI制作ラボ＆進化アーカイブ｜Honey &amp; Spice" />
+  <meta property="og:description" content="Flow動画進化比較・5モデル画質検証・全10ヒロイン外見固定ルールを証拠つきで紹介！" />
+  <meta property="og:url" content="https://honeyspise-byte.github.io/making.html" />
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@haneyspise" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(244, 63, 94, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(192, 132, 252, 0.14) 0%, transparent 50%),
+        linear-gradient(160deg, #fff8ef 0%, #fff1f5 48%, #f8f4ff 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 20px 50px rgba(180, 95, 120, 0.11);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Common Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/80 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold text-xs text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 px-3 py-1.5 rounded-full transition">
+          🍯 <span id="lbl-home">ポータル</span>
+        </a>
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold text-slate-600">
+          <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-rose-50 hover:text-rose-700 transition">🎬 動画</a>
+          <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📱 ライブ</a>
+          <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-xs">🧪 ラボ</a>
+          <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
+        </nav>
+      </div>
+      <div class="inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold shrink-0">
+        <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition">JP</button>
+        <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-8">
+
+    <!-- Header Banner -->
+    <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#1f2640] to-[#311b36] text-white shadow-2xl border border-white/15">
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30 mb-3">
+        🧪 HSGs AI MAKING-OF LAB &amp; ARCHIVE
+      </span>
+      <h1 id="page-title" class="text-2xl sm:text-4xl font-black tracking-tight">
+        AI制作ラボ＆進化アーカイブ
+      </h1>
+      <p id="page-sub" class="text-sm sm:text-base text-white/80 leading-relaxed mt-2 max-w-2xl">
+        「どうやってキャラをブレさせずに統一した？」「動画のプロンプトで何が変わった？」を、動くBefore/After動画と実測データでそのまま公開する実験室です。
+      </p>
+    </section>
+
+    <!-- Section 1: Google Flow Biomechanics v0 vs v4 Sync Comparison -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold tracking-widest uppercase text-rose-500">01 · MOTION EVOLUTION</span>
+          <h2 id="sec1-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+            Google Flow バイオメカニクス進化比較（v0 → v4）
+          </h2>
+          <p id="sec1-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+            同一ヒロイン・同一シーン（夜イルミ振り返り）で、基本プロンプト（v0）と物理＆視線制御を磨き込んだ改善版（v4）を同時再生で比較できます！
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="syncPlay()" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-black shadow transition cursor-pointer">
+            ▶ <span id="btn-sync-play">同時再生</span>
+          </button>
+          <button type="button" onclick="syncPause()" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+            ⏸ <span id="btn-sync-pause">一時停止</span>
+          </button>
+          <button type="button" onclick="syncReset()" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+            ↺ <span id="btn-sync-reset">最初に戻す</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-950">
+          <div class="px-4 py-2 bg-slate-800 text-white text-xs font-extrabold flex items-center justify-between">
+            <span>BEFORE · v0 Baseline</span>
+            <span class="text-slate-300">Omni 1.2 Flash</span>
+          </div>
+          <video id="cmp-v0" controls loop muted playsinline preload="none"
+                 poster="./assets/videos/poster_flow_03_kohane_night_v0.webp"
+                 src="./assets/videos/flow_03_kohane_night_v0.mp4"
+                 class="w-full max-h-[520px] object-contain bg-black"></video>
+        </div>
+        <div class="rounded-2xl overflow-hidden border-2 border-amber-400 bg-slate-950 shadow-lg">
+          <div class="px-4 py-2 bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 text-xs font-black flex items-center justify-between">
+            <span>AFTER · v4 Biomechanics</span>
+            <span>Omni 1.2 Flash</span>
+          </div>
+          <video id="cmp-v4" controls loop muted playsinline preload="none"
+                 poster="./assets/videos/poster_flow_03_kohane_night_v4.webp"
+                 src="./assets/videos/flow_03_kohane_night_v4.mp4"
+                 class="w-full max-h-[520px] object-contain bg-black"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 5 Commercial-OK SDXL Model Comparison -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="mb-4">
+        <span class="text-[11px] font-extrabold tracking-widest uppercase text-amber-600">02 · MODEL AUDIT &amp; QUALITY</span>
+        <h2 id="sec2-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+          商用OK・テイスト別5モデル画質比較（表HONEY）
+        </h2>
+        <p id="sec2-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+          Civitai公式APIでハッシュ監査し、NoobAI系・商用NGモデルを完全分離したうえで5テイストを横並び比較した検証シートです（タップで拡大）。
+        </p>
+      </div>
+
+      <div onclick="openLightbox('./assets/gallery/5models_comparison_honey.webp', document.getElementById('sec2-title').textContent)"
+           class="group relative rounded-2xl overflow-hidden border border-amber-200 bg-white cursor-zoom-in shadow-sm mb-5">
+        <img src="./assets/gallery/5models_comparison_honey.webp" alt="テイスト別5モデル比較シート" loading="lazy"
+             class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
+        <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-950/75 text-white text-xs font-bold backdrop-blur-xs">
+          🔍 <span id="zoom-lbl-1">高画質で拡大</span>
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="border-b-2 border-rose-200 text-slate-700 bg-rose-50/70">
+              <th class="py-2.5 px-3 font-black">テイスト / 役割</th>
+              <th class="py-2.5 px-3 font-black">モデル名</th>
+              <th class="py-2.5 px-3 font-black">特徴・強み</th>
+              <th class="py-2.5 px-3 font-black">規約区分</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/70">
+            <tr><td class="py-2.5 px-3 font-bold">① 万能エース</td><td class="py-2.5 px-3 font-mono text-[11px]">reedIllustrationIL v9.0</td><td class="py-2.5 px-3">Vol.01〜05標準採用。瞳・線画・肌塗りのバランス最強</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">② リアル2.5D</td><td class="py-2.5 px-3 font-mono text-[11px]">PerfectDeliberate v10</td><td class="py-2.5 px-3">立体感と陰影のリアリティ重視（比較検証）</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">③ パキパキ鮮明</td><td class="py-2.5 px-3 font-mono text-[11px]">PD-Anime v5.0_A</td><td class="py-2.5 px-3">衣装の色忠実度とコントラストが優秀</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">④ 幻想透明感</td><td class="py-2.5 px-3 font-mono text-[11px]">Illustrij EVO LVL3</td><td class="py-2.5 px-3">光の演出や透明感のある雰囲気ショットが得意</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">⑤ ガチガチ線画</td><td class="py-2.5 px-3 font-mono text-[11px]">illustrious_pencil v3.2</td><td class="py-2.5 px-3">繊細な鉛筆タッチと鮮やかな発色（比較検証）</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Ver. 3.1 Absolute Visual Consistency Specs -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="mb-4">
+        <span class="text-[11px] font-extrabold tracking-widest uppercase text-purple-600">03 · CHARACTER CONSISTENCY</span>
+        <h2 id="sec3-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+          全10ヒロイン身長差＆Ver. 3.1 外見絶対固定ルール
+        </h2>
+        <p id="sec3-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+          イラスト・サイト・4コマ・Grok動画・Google Flowすべてで「別人にならない」ための固有シルエット固定基準です。
+        </p>
+      </div>
+
+      <div onclick="openLightbox('./assets/gallery/10_heroines_lineup.webp', document.getElementById('sec3-title').textContent)"
+           class="group relative rounded-2xl overflow-hidden border border-purple-200 bg-white cursor-zoom-in shadow-sm mb-5">
+        <img src="./assets/gallery/10_heroines_lineup.webp" alt="全10ヒロイン比較一覧ポスター" loading="lazy"
+             class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
+        <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-950/75 text-white text-xs font-bold backdrop-blur-xs">
+          🔍 <span id="zoom-lbl-2">高画質で拡大</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-2xl bg-rose-50/70 border border-rose-200/70 p-3.5">
+          <div class="font-black text-rose-800 mb-1">#01 緋月 恋羽（161cm）</div>
+          <p class="text-slate-600 leading-relaxed">耳横で外向きに跳ねる外ハネサイドロック＋シンプル赤ゴムハイポニテ＋星瞳。ヘアピン類は完全NG（星ピンは#10専用）。</p>
+        </div>
+        <div class="rounded-2xl bg-sky-50/70 border border-sky-200/70 p-3.5">
+          <div class="font-black text-sky-900 mb-1">#02 氷室 紗夜（165cm）</div>
+          <p class="text-slate-600 leading-relaxed">艶黒髪ストレートロング＋姫カット。泣きぼくろは<strong>本人左目下（画面右）1個のみ</strong>に絶対固定。</p>
+        </div>
+        <div class="rounded-2xl bg-orange-50/70 border border-orange-200/70 p-3.5">
+          <div class="font-black text-orange-900 mb-1">#03 陽向 める（154cm）</div>
+          <p class="text-slate-600 leading-relaxed">ミルクティーベージュゆるふわミディアム＋片側編み込み。AIが勝手に出しがちなベレー帽は完全NG。</p>
+        </div>
+        <div class="rounded-2xl bg-pink-50/70 border border-pink-200/70 p-3.5">
+          <div class="font-black text-pink-900 mb-1">#08 紅林 ももか（151cm）</div>
+          <p class="text-slate-600 leading-relaxed">ピーチピンク肩丈コンパクトハーフツイン＋小ぶり黒リボン。毛量爆発や超ロング化をネガティブで遮断。</p>
+        </div>
+        <div class="rounded-2xl bg-slate-100/80 border border-slate-300/70 p-3.5">
+          <div class="font-black text-slate-900 mb-1">#09 黒瀬 雫（161cm）</div>
+          <p class="text-slate-600 leading-relaxed">純黒濡れ艶ジェットブラック・ミディアムボブ。照明で茶髪・オレンジに転ぶ現象を厳格チェック。</p>
+        </div>
+        <div class="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3.5">
+          <div class="font-black text-amber-900 mb-1">#10 星宮 愛莉（160cm）</div>
+          <p class="text-slate-600 leading-relaxed">シャンパンゴールドゆるカール＋前髪サイドの金星ヘアピン＋紫×金グラデの星瞳。水色瞳バグを防止。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: note & X Articles Archive -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold tracking-widest uppercase text-emerald-600">04 · ARTICLES &amp; DEVLOG</span>
+          <h2 id="sec4-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+            公式 note ＆ X記事 制作記アーカイブ
+          </h2>
+        </div>
+        <div class="flex gap-2">
+          <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black shadow transition">
+            note を開く →
+          </a>
+          <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-black transition">
+            X (@haneyspise)
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white hover:bg-emerald-50/50 border border-emerald-200/80 p-4 transition flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">#00 固定記事</span>
+            <h3 class="text-sm font-black text-slate-900 mt-2">ハニースパイス自己紹介＆全体図解</h3>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-600">noteで読む →</span>
+        </a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white hover:bg-emerald-50/50 border border-slate-200 p-4 transition flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">#01 公開中</span>
+            <h3 class="text-sm font-black text-slate-900 mt-2">10ヒロイン立ち絵＆身長差統一レポート</h3>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-600">noteで読む →</span>
+        </a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white hover:bg-emerald-50/50 border border-slate-200 p-4 transition flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">#02 公開中</span>
+            <h3 class="text-sm font-black text-slate-900 mt-2">公式ポータル＆無料ミニゲーム大進化</h3>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-600">noteで読む →</span>
+        </a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white hover:bg-emerald-50/50 border border-slate-200 p-4 transition flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">#03 公開中</span>
+            <h3 class="text-sm font-black text-slate-900 mt-2">画質改善・モデル比較＆規約API監査</h3>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-600">noteで読む →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="pt-6 border-t border-rose-200/60 text-center pb-6">
+      <p id="footer-note" class="text-xs text-slate-500 leading-relaxed">
+        ※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />
+        登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
+      </p>
+      <p class="text-xs text-slate-400 mt-2 font-medium">&copy; 2026 Honey &amp; Spice (HSGs AI Making Lab)</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex-col items-center justify-center">
+    <div class="w-full max-w-6xl flex items-center justify-between text-white mb-2.5 px-1">
+      <p id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate pr-4"></p>
+      <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold transition cursor-pointer">✕ CLOSE</button>
+    </div>
+    <div class="relative flex-1 w-full flex items-center justify-center overflow-auto">
+      <img id="lightbox-img" src="" alt="拡大プレビュー" class="max-h-[86vh] max-w-full w-auto object-contain rounded-xl shadow-2xl" />
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ja: {
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navGame: '🎮 ゲーム',
+        title: 'AI制作ラボ＆進化アーカイブ',
+        sub: '「どうやってキャラをブレさせずに統一した？」「動画のプロンプトで何が変わった？」を、動くBefore/After動画と実測データでそのまま公開する実験室です。',
+        sec1Title: 'Google Flow バイオメカニクス進化比較（v0 → v4）',
+        sec1Desc: '同一ヒロイン・同一シーン（夜イルミ振り返り）で、基本プロンプト（v0）と物理＆視線制御を磨き込んだ改善版（v4）を同時再生で比較できます！',
+        syncPlay: '同時再生', syncPause: '一時停止', syncReset: '最初に戻す',
+        sec2Title: '商用OK・テイスト別5モデル画質比較（表HONEY）',
+        sec2Desc: 'Civitai公式APIでハッシュ監査し、NoobAI系・商用NGモデルを完全分離したうえで5テイストを横並び比較した検証シートです（タップで拡大）。',
+        sec3Title: '全10ヒロイン身長差＆Ver. 3.1 外見絶対固定ルール',
+        sec3Desc: 'イラスト・サイト・4コマ・Grok動画・Google Flowすべてで「別人にならない」ための固有シルエット固定基準です。',
+        sec4Title: '公式 note ＆ X記事 制作記アーカイブ',
+        zoom: '高画質で拡大',
+        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
+      },
+      en: {
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navGame: '🎮 Games',
+        title: 'AI Making Lab & Evolution Archive',
+        sub: 'See how we keep all 10 characters consistent and upgrade video prompts — with side-by-side Before/After clips and real audit data.',
+        sec1Title: 'Google Flow Biomechanics Comparison (v0 → v4)',
+        sec1Desc: 'Compare the baseline prompt (v0) against our upgraded natural-physics prompt (v4) in synchronized playback!',
+        syncPlay: 'Sync Play', syncPause: 'Pause Both', syncReset: 'Restart',
+        sec2Title: '5 Commercial-OK SDXL Model Quality Sheet',
+        sec2Desc: 'Audited via the Civitai API to isolate NoobAI / non-commercial checkpoints and compare 5 distinct visual tastes (tap to zoom).',
+        sec3Title: 'All 10 Heroines Height & Ver. 3.1 Consistency Specs',
+        sec3Desc: 'Strict silhouette & charm-point rules shared across illustrations, site assets, 4-koma comics, Grok & Google Flow videos.',
+        sec4Title: 'Official note & X Articles Devlog Archive',
+        zoom: 'Zoom HD',
+        footer: '*All illustrations and videos are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
+      }
+    };
+
+    let lang = 'ja';
+    const v0 = document.getElementById('cmp-v0');
+    const v4 = document.getElementById('cmp-v4');
+
+    function syncPlay() { v0.play().catch(() => {}); v4.play().catch(() => {}); }
+    function syncPause() { v0.pause(); v4.pause(); }
+    function syncReset() { v0.currentTime = 0; v4.currentTime = 0; syncPlay(); }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden'); lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden'); lb.classList.remove('flex');
+    }
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox' || e.target.parentElement?.id === 'lightbox') closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    function render() {
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('lbl-home').textContent = t.home;
+      document.getElementById('nav-video').textContent = t.navVideo;
+      document.getElementById('nav-live').textContent = t.navLive;
+      document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-game').textContent = t.navGame;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('page-sub').textContent = t.sub;
+      document.getElementById('sec1-title').textContent = t.sec1Title;
+      document.getElementById('sec1-desc').textContent = t.sec1Desc;
+      document.getElementById('btn-sync-play').textContent = t.syncPlay;
+      document.getElementById('btn-sync-pause').textContent = t.syncPause;
+      document.getElementById('btn-sync-reset').textContent = t.syncReset;
+      document.getElementById('sec2-title').textContent = t.sec2Title;
+      document.getElementById('sec2-desc').textContent = t.sec2Desc;
+      document.getElementById('sec3-title').textContent = t.sec3Title;
+      document.getElementById('sec3-desc').textContent = t.sec3Desc;
+      document.getElementById('sec4-title').textContent = t.sec4Title;
+      document.getElementById('zoom-lbl-1').textContent = t.zoom;
+      document.getElementById('zoom-lbl-2').textContent = t.zoom;
+      document.getElementById('footer-note').innerHTML = t.footer;
+
+      const jaB = document.getElementById('btn-ja'), enB = document.getElementById('btn-en');
+      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+    }
+    document.getElementById('btn-ja').addEventListener('click', () => { lang = 'ja'; render(); });
+    document.getElementById('btn-en').addEventListener('click', () => { lang = 'en'; render(); });
+    render();
+  </script>
+</body>
+</html>

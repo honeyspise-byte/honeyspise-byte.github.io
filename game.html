@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HSGs ミニゲームラボ｜相性診断クイズ＆おしゃべりミニノベル — Honey &amp; Spice</title>
   <meta name="description" content="ハニースパイス（HSGs）全10ヒロインと無料で遊べるブラウザミニゲーム！10ヒロイン相性診断クイズ＆分岐おしゃべりミニノベル。（AI生成作品・全年齢向け）" />
-  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=2" />
+  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=4" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
   <meta property="og:title" content="HSGs ミニゲームラボ｜10ヒロイン相性診断＆おしゃべりノベル・14ペア劇場" />
@@ -154,12 +154,17 @@
   <!-- Sticky Top Bar: 2 clean rows on mobile (no tab clipping!), 1 row on md+ -->
   <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
     <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
-      <!-- Left: Back to Portal -->
-      <a href="./index.html" id="nav-back"
-         class="order-1 inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition whitespace-nowrap">
-        <span>←</span>
-        <span id="lbl-back">ポータルへ戻る</span>
-      </a>
+      <!-- Left: Back to Portal + New Pages -->
+      <div class="order-1 flex items-center gap-1.5">
+        <a href="./index.html" id="nav-back"
+           class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition whitespace-nowrap">
+          <span>←</span>
+          <span id="lbl-back">ポータルへ戻る</span>
+        </a>
+        <a href="./video.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
+        <a href="./live.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 ライブ</a>
+        <a href="./making.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 ラボ</a>
+      </div>
 
       <!-- Center: Mode Switcher Tabs (4 equal columns on mobile, inline on md+) -->
       <div class="order-3 md:order-2 w-full md:w-auto grid grid-cols-4 md:inline-flex items-center rounded-full bg-slate-100/95 p-1 border border-slate-200/80 text-[10px] sm:text-xs font-extrabold gap-0.5" role="tablist">
@@ -181,10 +186,15 @@
         </button>
       </div>
 
-      <!-- Right: SE Toggle & JP/EN Toggle -->
+      <!-- Right: BGM + SE Toggle & JP/EN Toggle -->
       <div class="order-2 md:order-3 flex items-center gap-1.5">
+        <button id="btn-bgm" type="button"
+                class="px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-[11px] font-extrabold transition whitespace-nowrap cursor-pointer"
+                title="まったりBGM ON/OFF">
+          🎵 <span id="lbl-bgm">BGM OFF</span>
+        </button>
         <button id="btn-se" type="button"
-                class="px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[11px] font-extrabold transition"
+                class="px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[11px] font-extrabold transition whitespace-nowrap"
                 title="効果音 ON/OFF">
           🔊 <span id="lbl-se">SE ON</span>
         </button>
@@ -235,7 +245,7 @@
 
             <!-- Kohane Host Bubble -->
             <div class="mt-5 rounded-2xl bg-black/35 border border-amber-300/30 p-3.5 flex items-center gap-3 max-w-xl">
-              <img src="./assets/heroines/thumb_01.webp?v=2" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
+              <img src="./assets/heroines/thumb_01.webp?v=4" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
               <div class="text-xs sm:text-sm leading-snug">
                 <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 案内役：緋月</span>
                 <span id="quiz-host-line" class="text-white/95">「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」</span>
@@ -258,7 +268,7 @@
           <div class="lg:col-span-5 flex items-end justify-center h-[320px] sm:h-[400px] lg:h-[540px] relative">
             <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                  style="background: radial-gradient(circle, #f43f5e 0%, transparent 72%);"></div>
-            <img src="./assets/heroines/closeup_01.webp" alt="#01 緋月 恋羽"
+            <img src="./assets/heroines/closeup_01.webp?v=4" alt="#01 緋月 恋羽"
                  class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
           </div>
         </div>
@@ -288,7 +298,7 @@
           <!-- Kohane Reaction Footer -->
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70">
             <div class="flex items-center gap-2.5">
-              <img src="./assets/heroines/thumb_01.webp?v=2" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
+              <img src="./assets/heroines/thumb_01.webp?v=4" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
               <p id="quiz-reaction" class="text-xs sm:text-sm font-medium text-slate-600"></p>
             </div>
             <button id="btn-quiz-back" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 transition">
@@ -339,6 +349,14 @@
                         class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition cursor-pointer">
                   💬 <span id="lbl-res-novel">この子とおしゃべりノベルへ</span>
                 </button>
+                <button id="btn-res-voice" type="button" onclick="toggleGameVoice(lastMatch ? lastMatch.top.id : 0)"
+                        class="hidden px-4 py-3 rounded-full bg-amber-300/95 hover:bg-amber-200 text-slate-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
+                  <span id="res-voice-icon">🔊</span> <span id="res-voice-lbl">声を聴く</span>
+                </button>
+                <button id="btn-res-motion-card" type="button" onclick="openMotionReward()"
+                        class="px-4 py-3 rounded-full bg-fuchsia-500/85 hover:bg-fuchsia-400 border border-white/25 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                  🎬 <span id="lbl-res-motion">動く恋羽カード</span>
+                </button>
                 <button id="btn-res-cafe" type="button"
                         class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
                   ☕ <span id="lbl-res-cafe">カフェ会話へ</span>
@@ -363,7 +381,7 @@
             <div class="lg:col-span-6 relative flex items-end justify-center h-[410px] sm:h-[490px] lg:h-[600px]">
               <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                    style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
-              <img id="res-main-img" src="./assets/heroines/closeup_01.webp" alt="診断結果ヒロイン"
+              <img id="res-main-img" src="./assets/heroines/closeup_01.webp?v=4" alt="診断結果ヒロイン"
                    class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
               <button id="btn-res-toggle-view" type="button"
                       class="absolute bottom-3 right-2 z-20 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/25 text-white text-xs font-extrabold backdrop-blur-md transition">
@@ -446,7 +464,7 @@
             <div class="order-1 lg:order-2 lg:col-span-6 relative flex items-end justify-center h-[350px] sm:h-[430px] lg:h-[600px]">
               <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                    style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
-              <img id="novel-main-img" src="./assets/heroines/closeup_01.webp" alt="ヒロイン立ち絵"
+              <img id="novel-main-img" src="./assets/heroines/closeup_01.webp?v=4" alt="ヒロイン立ち絵"
                    class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
             </div>
 
@@ -487,6 +505,10 @@
                      class="px-4 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition">
                     𝕏 <span id="lbl-novel-share">クリアをXでシェア</span>
                   </a>
+                  <button type="button" onclick="openMotionReward()"
+                          class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow transition cursor-pointer">
+                    🎬 <span id="lbl-novel-motion">動くご褒美カード</span>
+                  </button>
                   <button id="btn-novel-replay" type="button"
                           class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold transition">
                     🔄 <span id="lbl-novel-replay">もう一度遊ぶ</span>
@@ -569,7 +591,7 @@
           <div class="relative z-10 grid grid-cols-2 items-end gap-2 sm:gap-6 px-2.5 sm:px-8 pt-2 h-[250px] sm:h-[360px] lg:h-[430px]">
             <!-- Left Heroine -->
             <div id="pair-actor-left" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
-              <img id="pair-img-left" src="./assets/heroines/closeup_01.webp" alt="左ヒロイン"
+              <img id="pair-img-left" src="./assets/heroines/closeup_01.webp?v=4" alt="左ヒロイン"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
               <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
                 <span id="pair-med-left" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
@@ -578,7 +600,7 @@
             </div>
             <!-- Right Heroine -->
             <div id="pair-actor-right" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
-              <img id="pair-img-right" src="./assets/heroines/closeup_02.webp" alt="右ヒロイン"
+              <img id="pair-img-right" src="./assets/heroines/closeup_02.webp?v=4" alt="右ヒロイン"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
               <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
                 <span id="pair-med-right" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
@@ -669,7 +691,7 @@
                  style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
             <button id="btn-cafe-tap-art" type="button" aria-label="立ち絵をタップしておしゃべり"
                     class="relative z-10 h-full flex items-end justify-center cursor-pointer focus:outline-none">
-              <img id="cafe-main-img" src="./assets/heroines/closeup_01.webp" alt="カフェのヒロイン"
+              <img id="cafe-main-img" src="./assets/heroines/closeup_01.webp?v=4" alt="カフェのヒロイン"
                    class="hero-art max-h-full w-auto object-contain object-bottom rounded-2xl select-none" />
             </button>
             <span id="cafe-tap-badge" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] font-extrabold text-amber-200 backdrop-blur-md whitespace-nowrap">
@@ -695,10 +717,16 @@
                 </span>
                 <p id="cafe-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
               </div>
-              <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-white/10">
-                <span id="cafe-voice-hint" class="text-[10px] font-bold text-white/55">
-                  🎧 ボイス収録対応データ連動
-                </span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-white/10">
+                <div class="flex items-center gap-2">
+                  <button id="btn-cafe-voice" type="button" onclick="toggleGameVoice(HEROINES[cafeHeroIdx].id)"
+                          class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-[11px] font-black shadow transition cursor-pointer">
+                    <span id="cafe-voice-icon">🔊</span> <span id="cafe-voice-lbl">声を聴く</span>
+                  </button>
+                  <span id="cafe-voice-hint" class="text-[10px] font-bold text-white/55">
+                    🎧 ボイス収録対応データ連動
+                  </span>
+                </div>
                 <button id="btn-cafe-next-random" type="button"
                         class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 cursor-pointer">
                   ↻ <span id="lbl-cafe-another">もうひとこと</span>
@@ -735,6 +763,33 @@
     </footer>
   </main>
 
+  <!-- Motion Reward Modal (Google Flow Kohane Special Card) -->
+  <div id="motion-reward-modal" role="dialog" aria-modal="true"
+       class="hidden fixed inset-0 z-[70] bg-slate-950/88 backdrop-blur-md p-4 items-center justify-center">
+    <div class="relative w-full max-w-sm rounded-3xl overflow-hidden bg-slate-900 border border-amber-300/45 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-black/50 border-b border-white/10">
+        <div class="text-xs font-black text-amber-200">🎬 <span id="reward-modal-title">スペシャル動く恋羽カード</span></div>
+        <button type="button" onclick="closeMotionReward()"
+                class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold cursor-pointer">✕</button>
+      </div>
+      <div class="relative bg-black aspect-[9/16] max-h-[68vh] mx-auto">
+        <video id="reward-video" loop muted playsinline preload="none"
+               poster="./assets/videos/poster_flow_02_kohane_cafe_blink.webp"
+               src="./assets/videos/flow_02_kohane_cafe_blink.mp4"
+               class="w-full h-full object-contain"></video>
+      </div>
+      <div class="px-4 py-3 bg-black/60 flex items-center justify-between gap-2 border-t border-white/10">
+        <button type="button" onclick="toggleGameVoice(1)"
+                class="px-3.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black cursor-pointer">
+          🔊 恋羽の声を聴く
+        </button>
+        <a href="./live.html" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">
+          📱 ライブ待機室へ →
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" role="status" aria-live="polite"
        class="toast-leave fixed bottom-6 left-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-200">
@@ -745,6 +800,101 @@
     const PORTAL_URL = 'https://honeyspise-byte.github.io/';
     const STORAGE_KEY = 'hsgs_cleared_v1';
     const PAIR_STORAGE_KEY = 'hsgs_pairs_cleared_v1';
+    const GAME_VOICE_MAP = {
+      1: './assets/audio/voice_01.mp3',
+      2: './assets/audio/voice_02.mp3',
+      3: './assets/audio/voice_03.mp3',
+      4: './assets/audio/voice_04.mp3'
+    };
+    const gameBgmAudio = new Audio('./assets/audio/bgm_chill_72bpm.mp3');
+    gameBgmAudio.loop = true;
+    gameBgmAudio.volume = 0.38;
+    let gameBgmOn = false;
+    let gameVoiceAudio = null;
+    let gameVoiceHeroId = 0;
+
+    function stopGameVoice() {
+      if (gameVoiceAudio) {
+        try { gameVoiceAudio.pause(); gameVoiceAudio.currentTime = 0; } catch (e) {}
+        gameVoiceAudio = null;
+      }
+      gameVoiceHeroId = 0;
+      syncGameVoiceButtons();
+    }
+
+    function syncGameVoiceButtons() {
+      const isJa = currentLang === 'ja';
+      const playLbl = isJa ? '声を聴く' : 'Play Voice';
+      const stopLbl = isJa ? '停止' : 'Stop';
+
+      // Quiz Result button
+      const resBtn = document.getElementById('btn-res-voice');
+      if (resBtn) {
+        const hid = lastMatch ? lastMatch.top.id : 0;
+        if (GAME_VOICE_MAP[hid]) {
+          resBtn.classList.remove('hidden');
+          const playing = gameVoiceAudio && gameVoiceHeroId === hid && !gameVoiceAudio.paused;
+          document.getElementById('res-voice-icon').textContent = playing ? '⏹' : '🔊';
+          document.getElementById('res-voice-lbl').textContent = playing ? stopLbl : playLbl;
+        } else {
+          resBtn.classList.add('hidden');
+        }
+      }
+
+      // Cafe button
+      const cafeBtn = document.getElementById('btn-cafe-voice');
+      const cafeHint = document.getElementById('cafe-voice-hint');
+      if (cafeBtn) {
+        const hid = HEROINES[cafeHeroIdx]?.id || 0;
+        if (GAME_VOICE_MAP[hid]) {
+          cafeBtn.classList.remove('hidden');
+          if (cafeHint) cafeHint.classList.add('hidden');
+          const playing = gameVoiceAudio && gameVoiceHeroId === hid && !gameVoiceAudio.paused;
+          document.getElementById('cafe-voice-icon').textContent = playing ? '⏹' : '🔊';
+          document.getElementById('cafe-voice-lbl').textContent = playing ? stopLbl : playLbl;
+        } else {
+          cafeBtn.classList.add('hidden');
+          if (cafeHint) {
+            cafeHint.classList.remove('hidden');
+            cafeHint.textContent = isJa ? '🎧 ボイス収録準備中' : '🎧 Voice coming soon';
+          }
+        }
+      }
+    }
+
+    function toggleGameVoice(heroId) {
+      const src = GAME_VOICE_MAP[heroId];
+      if (!src) return;
+      if (gameVoiceAudio && gameVoiceHeroId === heroId && !gameVoiceAudio.paused) {
+        stopGameVoice();
+        return;
+      }
+      stopGameVoice();
+      const audio = new Audio(src);
+      gameVoiceAudio = audio;
+      gameVoiceHeroId = heroId;
+      audio.onended = () => { if (gameVoiceAudio === audio) { gameVoiceAudio = null; gameVoiceHeroId = 0; syncGameVoiceButtons(); } };
+      audio.onerror = () => { if (gameVoiceAudio === audio) { gameVoiceAudio = null; gameVoiceHeroId = 0; syncGameVoiceButtons(); } };
+      audio.play().then(syncGameVoiceButtons).catch(() => stopGameVoice());
+      syncGameVoiceButtons();
+    }
+
+    function openMotionReward() {
+      const m = document.getElementById('motion-reward-modal');
+      const v = document.getElementById('reward-video');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      v.play().catch(() => {});
+      playChime('heart');
+    }
+
+    function closeMotionReward() {
+      const m = document.getElementById('motion-reward-modal');
+      const v = document.getElementById('reward-video');
+      v.pause();
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
 
     /* =========================================================================
        HEROINES MASTER DATA (10 Heroines, bilingual JP/EN, unified medallions)
@@ -2499,7 +2649,7 @@
       document.getElementById('res-reason').textContent = isJa ? h.resReasonJa : h.resReasonEn;
 
       const img = document.getElementById('res-main-img');
-      img.src = `./assets/heroines/${resViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp`;
+      img.src = `./assets/heroines/${resViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=4`;
       img.alt = h.nameJa;
       document.getElementById('lbl-res-toggle').textContent = resViewMode === 'closeup' ? t.resToFull : t.resToClose;
 
@@ -2508,6 +2658,7 @@
         : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)! ✨\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=quiz`;
       document.getElementById('btn-res-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
       document.getElementById('btn-res-copy').onclick = () => copyText(shareText);
+      syncGameVoiceButtons();
 
       // Runner ups
       const runners = document.getElementById('res-runner-ups');
@@ -2517,7 +2668,7 @@
       ].map(([rankLbl, rh, pct]) => `
         <button type="button" onclick="openNovelForHero(${rh.id - 1})"
                 class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200/80 hover:border-rose-300 flex items-center gap-3 transition">
-          <img src="./assets/heroines/thumb_${rh.pad}.webp?v=2" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
+          <img src="./assets/heroines/thumb_${rh.pad}.webp?v=4" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${rankLbl}</span>
@@ -2554,7 +2705,7 @@
                 <span class="text-xs font-black text-slate-900">${h.no}</span>
               </div>
               <div class="rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2">
-                <img src="./assets/heroines/closeup_${h.pad}.webp" alt="${h.nameJa}" loading="lazy"
+                <img src="./assets/heroines/closeup_${h.pad}.webp?v=4" alt="${h.nameJa}" loading="lazy"
                      class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
               </div>
               <div class="font-black text-sm text-slate-900">${isJa ? h.nameJa : h.nameEn}</div>
@@ -2598,7 +2749,7 @@
       document.getElementById('novel-meter-val').textContent = `${Math.min(100, novelMeter)}%`;
 
       const img = document.getElementById('novel-main-img');
-      img.src = `./assets/heroines/${novelViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp`;
+      img.src = `./assets/heroines/${novelViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=4`;
       img.alt = h.nameJa;
       document.getElementById('lbl-novel-view').textContent = novelViewMode === 'closeup' ? t.novelViewFull : t.novelViewClose;
     }
@@ -2744,8 +2895,8 @@
               </div>
               <div class="flex items-center gap-2 mb-2">
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=2" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
-                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=2" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=4" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=4" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <div class="font-black text-[15px] sm:text-base text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
@@ -2797,12 +2948,12 @@
       document.getElementById('pair-cat-pill').textContent = isJa ? p.catJa : p.catEn;
       document.getElementById('pair-combo-title').textContent = isJa ? p.nameJa : p.nameEn;
 
-      document.getElementById('pair-img-left').src = `./assets/heroines/closeup_${ha.pad}.webp`;
+      document.getElementById('pair-img-left').src = `./assets/heroines/closeup_${ha.pad}.webp?v=4`;
       document.getElementById('pair-img-left').alt = ha.nameJa;
       document.getElementById('pair-med-left').innerHTML = emblemSvg(ha, 'pl');
       document.getElementById('pair-name-left').textContent = isJa ? ha.nameJa : ha.surnameEn;
 
-      document.getElementById('pair-img-right').src = `./assets/heroines/closeup_${hb.pad}.webp`;
+      document.getElementById('pair-img-right').src = `./assets/heroines/closeup_${hb.pad}.webp?v=4`;
       document.getElementById('pair-img-right').alt = hb.nameJa;
       document.getElementById('pair-med-right').innerHTML = emblemSvg(hb, 'pr');
       document.getElementById('pair-name-right').textContent = isJa ? hb.nameJa : hb.surnameEn;
@@ -3004,7 +3155,7 @@
           const active = idx === cafeHeroIdx;
           return `<button type="button" onclick="selectCafeHero(${idx})"
                           class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition cursor-pointer ${active ? 'bg-white text-slate-900 border-amber-300 shadow-md' : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'}">
-            <img src="./assets/heroines/thumb_${item.pad}.webp?v=2" alt="${item.nameJa}" class="w-6 h-6 rounded-full object-cover object-center" />
+            <img src="./assets/heroines/thumb_${item.pad}.webp?v=4" alt="${item.nameJa}" class="w-6 h-6 rounded-full object-cover object-center" />
             <span class="text-[11px] font-extrabold whitespace-nowrap">${isJa ? item.surnameJa : item.surnameEn}</span>
           </button>`;
         }).join('');
@@ -3012,7 +3163,7 @@
 
       const img = document.getElementById('cafe-main-img');
       if (img) {
-        img.src = `./assets/heroines/closeup_${h.pad}.webp`;
+        img.src = `./assets/heroines/closeup_${h.pad}.webp?v=4`;
         img.alt = h.nameJa;
         if (bounce) {
           img.classList.remove('cafe-bounce');
@@ -3044,6 +3195,8 @@
       }
       const txt = lineObj ? (isJa ? lineObj.ja : lineObj.en) : (isJa ? h.resMsgJa : h.resMsgEn);
       cafeTypeLine(txt);
+      if (gameVoiceHeroId && gameVoiceHeroId !== h.id) stopGameVoice();
+      else syncGameVoiceButtons();
     }
 
     function selectCafeHero(idx) {
@@ -3178,6 +3331,24 @@
     });
     document.getElementById('btn-ja').addEventListener('click', () => setLang('ja'));
     document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('btn-bgm').addEventListener('click', () => {
+      gameBgmOn = !gameBgmOn;
+      if (gameBgmOn) {
+        gameBgmAudio.play().catch(() => {});
+      } else {
+        gameBgmAudio.pause();
+      }
+      document.getElementById('lbl-bgm').textContent = gameBgmOn ? 'BGM ON' : 'BGM OFF';
+      document.getElementById('btn-bgm').firstChild.textContent = gameBgmOn ? '🎶 ' : '🎵 ';
+    });
+    document.getElementById('motion-reward-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'motion-reward-modal') closeMotionReward();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('motion-reward-modal').classList.contains('hidden')) {
+        closeMotionReward();
+      }
+    });
     document.getElementById('btn-se').addEventListener('click', () => {
       seEnabled = !seEnabled;
       document.getElementById('lbl-se').textContent = seEnabled ? 'SE ON' : 'SE OFF';

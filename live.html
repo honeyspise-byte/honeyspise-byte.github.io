@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📱 推しライブ待機室｜Honey &amp; Spice (HSGs)</title>
+  <meta name="description" content="看板娘・緋月恋羽のGoogle Flowゆる揺れライブ壁紙＋公式ボイス＋まったり72BPM BGM＋ポモドーロ作業タイマーで一緒に過ごす無料待機室！（AI生成・全年齢向け）" />
+  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HSGs 推しライブ待機室｜作業タイマー＆まったりBGM" />
+  <meta property="og:description" content="緋月恋羽のゆる揺れループ動画・公式ボイス・25分作業タイマーでリラックスタイム🍯" />
+  <meta property="og:url" content="https://honeyspise-byte.github.io/live.html" />
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@haneyspise" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(200, 16, 58, 0.28) 0%, transparent 48%),
+        linear-gradient(155deg, #1b0a16 0%, #141022 54%, #251324 100%);
+      min-height: 100vh;
+    }
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .phone-frame {
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body.immersive header,
+    body.immersive #control-panel,
+    body.immersive footer { display: none !important; }
+    body.immersive #live-grid { grid-template-columns: 1fr !important; max-width: 520px; margin: 0 auto; }
+    body.immersive #live-stage-wrap { height: calc(100vh - 32px) !important; max-height: 92vh !important; }
+    body.immersive #btn-exit-immersive { display: inline-flex !important; }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-amber-300 selection:text-slate-950">
+
+  <!-- Exit Immersive Floating Button -->
+  <button id="btn-exit-immersive" type="button" onclick="toggleImmersive(false)"
+          class="hidden fixed top-4 right-4 z-50 items-center gap-1.5 px-4 py-2 rounded-full bg-black/75 hover:bg-black border border-white/25 text-white text-xs font-extrabold backdrop-blur-md shadow-xl cursor-pointer">
+    ✕ <span id="lbl-exit-imm">UIを表示</span>
+  </button>
+
+  <!-- Common Top Bar (Dark Glass) -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/35 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="./index.html" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold text-xs text-amber-200 bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-full transition">
+          🍯 <span id="lbl-home">ポータル</span>
+        </a>
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold text-white/80">
+          <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🎬 動画</a>
+          <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-amber-300 text-slate-950 font-black">📱 ライブ</a>
+          <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🧪 ラボ</a>
+          <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
+        </nav>
+      </div>
+      <div class="inline-flex rounded-full bg-white/10 p-0.5 border border-white/15 text-[11px] font-bold shrink-0">
+        <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition">JP</button>
+        <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-white/70 hover:text-white transition">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="live-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+      <!-- Left: Vertical Live Wallpaper Stage -->
+      <div class="lg:col-span-6 flex flex-col items-center">
+        <div id="live-stage-wrap" class="phone-frame relative w-full max-w-[390px] aspect-[9/16] max-h-[76vh] rounded-[2.2rem] overflow-hidden bg-slate-950 border-4 border-white/15">
+          <video id="live-video"
+                 src="./assets/videos/flow_01_kohane_wallpaper.mp4"
+                 poster="./assets/videos/poster_flow_01_kohane_wallpaper.webp"
+                 autoplay loop muted playsinline
+                 class="w-full h-full object-cover"></video>
+
+          <!-- Subtle Top Live Clock Overlay -->
+          <div class="absolute top-4 inset-x-4 flex items-center justify-between pointer-events-none">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[10px] font-black tracking-wider text-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              LIVE LOOP
+            </span>
+            <span id="live-clock" class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-black tracking-widest text-white">00:00</span>
+          </div>
+
+          <!-- Scene Switcher Pill on Bottom -->
+          <div class="absolute bottom-4 inset-x-4 flex items-center justify-center gap-1.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full p-1 text-[11px] font-extrabold">
+            <button id="scene-0" type="button" onclick="selectScene(0)" class="flex-1 py-1.5 rounded-full bg-amber-300 text-slate-950 transition cursor-pointer">
+              🌅 夕暮れ壁紙
+            </button>
+            <button id="scene-1" type="button" onclick="selectScene(1)" class="flex-1 py-1.5 rounded-full text-white/80 hover:text-white transition cursor-pointer">
+              ☕ カフェ瞬き
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cozy Control Panel -->
+      <div id="control-panel" class="lg:col-span-6 space-y-5">
+        <div class="glass-dark rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <img src="./assets/heroines/thumb_01.webp?v=4" alt="#01 緋月 恋羽" class="w-12 h-12 rounded-full object-cover border-2 border-amber-300 shadow" />
+              <div>
+                <p class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300">#01 · HSGs LIVE LOUNGE</p>
+                <h1 id="page-title" class="text-xl sm:text-2xl font-black text-white">推しライブ待機室</h1>
+              </div>
+            </div>
+            <button type="button" onclick="toggleImmersive(true)"
+                    class="px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-xs font-extrabold transition cursor-pointer">
+              🖼️ <span id="lbl-immersive">没入モード</span>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-black/35 border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="kohane-greeting" class="text-sm font-medium leading-relaxed text-white/95"></p>
+            <button id="btn-voice" type="button" onclick="toggleVoice()"
+                    class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black shadow transition cursor-pointer">
+              <span id="voice-icon">🔊</span>
+              <span id="voice-lbl">声を聴く</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chill BGM Player -->
+        <div class="glass-dark rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[10px] font-extrabold tracking-widest uppercase text-rose-300">CHILL BGM · 72 BPM</span>
+              <h2 id="bgm-title" class="text-base font-black text-white">まったりエレピBGM</h2>
+            </div>
+            <button id="btn-bgm-toggle" type="button" onclick="toggleBgm()"
+                    class="px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 text-white text-xs font-black shadow transition cursor-pointer">
+              ▶ <span id="bgm-btn-lbl">再生</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <label class="flex items-center gap-2 text-white/85 font-bold cursor-pointer">
+              <input id="bgm-loop" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
+              <span id="lbl-loop">ループ再生</span>
+            </label>
+            <label class="flex items-center gap-2.5 flex-1 min-w-[160px] text-white/80 font-bold">
+              <span>🔉</span>
+              <input id="bgm-vol" type="range" min="0" max="1" step="0.05" value="0.45" class="accent-amber-300 flex-1" />
+              <span id="bgm-vol-pct" class="w-9 text-right text-amber-200">45%</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Pomodoro Focus Timer -->
+        <div class="glass-dark rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-300">FOCUS TIMER</span>
+              <h2 id="timer-title" class="text-base font-black text-white">恋羽といっしょに作業タイマー</h2>
+            </div>
+            <span id="timer-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/15">待機中</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button type="button" onclick="setPreset(25)" class="preset-btn py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-extrabold transition cursor-pointer" data-min="25">25分 作業</button>
+            <button type="button" onclick="setPreset(15)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="15">15分 集中</button>
+            <button type="button" onclick="setPreset(5)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="5">5分 休憩</button>
+          </div>
+
+          <div class="text-center py-3 rounded-2xl bg-black/35 border border-white/15 mb-4">
+            <div id="timer-display" class="text-5xl sm:text-6xl font-black tracking-widest text-amber-200 tabular-nums">25:00</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <button id="btn-timer-start" type="button" onclick="toggleTimer()"
+                    class="flex-1 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black shadow transition cursor-pointer">
+              ▶ <span id="lbl-timer-start">スタート</span>
+            </button>
+            <button type="button" onclick="resetTimer()"
+                    class="px-5 py-2.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white text-xs font-extrabold transition cursor-pointer">
+              ↺ <span id="lbl-timer-reset">リセット</span>
+            </button>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-white/75 font-bold cursor-pointer">
+            <input id="chk-voice-cheer" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
+            <span id="lbl-voice-cheer">終了時にチャイム＋恋羽の応援ボイスを鳴らす</span>
+          </label>
+          <div id="timer-cheer-box" class="hidden mt-3 rounded-xl bg-amber-400/20 border border-amber-300/40 px-3.5 py-2.5 text-xs font-bold text-amber-100"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-8 pt-5 border-t border-white/10 text-center pb-4">
+      <p id="footer-note" class="text-xs text-white/55 leading-relaxed">
+        ※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
+      </p>
+      <p class="text-xs text-white/40 mt-1.5">&copy; 2026 Honey &amp; Spice (HSGs Live Lounge)</p>
+    </footer>
+  </main>
+
+  <script>
+    const SCENES = [
+      { src: './assets/videos/flow_01_kohane_wallpaper.mp4', poster: './assets/videos/poster_flow_01_kohane_wallpaper.webp', ja: '🌅 夕暮れ壁紙', en: '🌅 Sunset Loop' },
+      { src: './assets/videos/flow_02_kohane_cafe_blink.mp4', poster: './assets/videos/poster_flow_02_kohane_cafe_blink.webp', ja: '☕ カフェ瞬き', en: '☕ Café Blink' }
+    ];
+
+    const COPY = {
+      ja: {
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navGame: '🎮 ゲーム',
+        title: '推しライブ待機室', immersive: '没入モード', exitImm: 'UIを表示',
+        voicePlay: '声を聴く', voiceStop: '停止',
+        bgmTitle: 'まったりエレピBGM', bgmPlay: '再生', bgmPause: '停止', loop: 'ループ再生',
+        timerTitle: '恋羽といっしょに作業タイマー',
+        presets: { 25: '25分 作業', 15: '15分 集中', 5: '5分 休憩' },
+        start: 'スタート', pause: '一時停止', reset: 'リセット',
+        statusIdle: '待機中', statusRun: '集中タイム中…', statusDone: 'おつかれさま！',
+        cheerOpt: '終了時にチャイム＋恋羽の応援ボイスを鳴らす',
+        cheerDone: '🍯「おつかれさまっ！すごく頑張ってたね。少しだけ伸びして、いちごミルク飲もっか♡」',
+        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
+      },
+      en: {
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navGame: '🎮 Games',
+        title: 'Cozy Live Lounge', immersive: 'Focus View', exitImm: 'Show UI',
+        voicePlay: 'Play Voice', voiceStop: 'Stop',
+        bgmTitle: 'Chill Electric Piano BGM', bgmPlay: 'Play', bgmPause: 'Pause', loop: 'Loop',
+        timerTitle: 'Study / Work Timer with Kohane',
+        presets: { 25: '25m Focus', 15: '15m Sprint', 5: '5m Break' },
+        start: 'Start', pause: 'Pause', reset: 'Reset',
+        statusIdle: 'Ready', statusRun: 'Focusing…', statusDone: 'All done!',
+        cheerOpt: 'Play chime & Kohane voice cheer when timer finishes',
+        cheerDone: '🍯 "Great job! You worked so hard. Stretch a little and grab some strawberry milk with me ♡"',
+        footer: '*All illustrations and videos are AI-generated works. All characters are original adult characters (ages 20–24 in lore, all-ages content).'
+      }
+    };
+
+    let lang = 'ja';
+    let sceneIdx = 0;
+    const voiceAudio = new Audio('./assets/audio/voice_01.mp3');
+    const bgmAudio = new Audio('./assets/audio/bgm_chill_72bpm.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.45;
+
+    let selectedMinutes = 25;
+    let remainingSec = 25 * 60;
+    let timerId = null;
+
+    function getGreeting() {
+      const hr = new Date().getHours();
+      if (lang === 'ja') {
+        if (hr >= 5 && hr < 11) return '「おはようっ！今日もいっしょにゆっくりスタートしよっか☀️」';
+        if (hr >= 11 && hr < 17) return '「おつかれさま〜。休憩したいときも集中したいときも、そばにいるよ☕」';
+        if (hr >= 17 && hr < 22) return '「ゆうがたもあと少しだね！まったりBGM流してがんばろっ🍯」';
+        return '「こんな時間まで起きてるの？ 無理しすぎないでね、となりで応援してるよ🌙」';
+      } else {
+        if (hr >= 5 && hr < 11) return '"Good morning! Let\'s start today cozy and steady together ☀️"';
+        if (hr >= 11 && hr < 17) return '"Take a breath anytime you need — I\'ll stay right here with you ☕"';
+        if (hr >= 17 && hr < 22) return '"Almost done for the day! Put on the chill BGM and let\'s finish strong 🍯"';
+        return '"Still awake this late? Don\'t push too hard — I\'m cheering for you right here 🌙"';
+      }
+    }
+
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('live-clock').textContent =
+        `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function selectScene(i) {
+      sceneIdx = i;
+      const s = SCENES[i];
+      const v = document.getElementById('live-video');
+      v.poster = s.poster;
+      v.src = s.src;
+      v.load();
+      v.play().catch(() => {});
+      [0, 1].forEach(idx => {
+        const b = document.getElementById(`scene-${idx}`);
+        b.className = idx === i
+          ? 'flex-1 py-1.5 rounded-full bg-amber-300 text-slate-950 transition cursor-pointer'
+          : 'flex-1 py-1.5 rounded-full text-white/80 hover:text-white transition cursor-pointer';
+      });
+    }
+
+    function toggleImmersive(on) {
+      document.body.classList.toggle('immersive', on);
+    }
+
+    function toggleVoice() {
+      if (!voiceAudio.paused) {
+        voiceAudio.pause();
+        voiceAudio.currentTime = 0;
+      } else {
+        voiceAudio.play().catch(() => {});
+      }
+      syncAudioUI();
+    }
+    voiceAudio.onended = syncAudioUI;
+
+    function toggleBgm() {
+      if (bgmAudio.paused) {
+        bgmAudio.play().catch(() => {});
+      } else {
+        bgmAudio.pause();
+      }
+      syncAudioUI();
+    }
+
+    function syncAudioUI() {
+      const t = COPY[lang];
+      const vPlaying = !voiceAudio.paused;
+      document.getElementById('voice-icon').textContent = vPlaying ? '⏹' : '🔊';
+      document.getElementById('voice-lbl').textContent = vPlaying ? t.voiceStop : t.voicePlay;
+      const bPlaying = !bgmAudio.paused;
+      document.getElementById('bgm-btn-lbl').textContent = bPlaying ? t.bgmPause : t.bgmPlay;
+      document.getElementById('btn-bgm-toggle').firstChild.textContent = bPlaying ? '⏸ ' : '▶ ';
+    }
+
+    document.getElementById('bgm-loop').addEventListener('change', (e) => { bgmAudio.loop = e.target.checked; });
+    document.getElementById('bgm-vol').addEventListener('input', (e) => {
+      bgmAudio.volume = parseFloat(e.target.value);
+      document.getElementById('bgm-vol-pct').textContent = `${Math.round(bgmAudio.volume * 100)}%`;
+    });
+
+    function playEndChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function renderTimer() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const t = COPY[lang];
+      document.getElementById('lbl-timer-start').textContent = timerId ? t.pause : t.start;
+      document.getElementById('btn-timer-start').firstChild.textContent = timerId ? '⏸ ' : '▶ ';
+    }
+
+    function setPreset(min) {
+      selectedMinutes = min;
+      resetTimer();
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const on = parseInt(b.dataset.min, 10) === min;
+        b.className = on
+          ? 'preset-btn py-2 rounded-xl bg-amber-300 text-slate-950 border border-amber-200 text-xs font-black transition cursor-pointer'
+          : 'preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer';
+      });
+    }
+
+    function toggleTimer() {
+      const t = COPY[lang];
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        document.getElementById('timer-status').textContent = t.statusIdle;
+      } else {
+        if (remainingSec <= 0) remainingSec = selectedMinutes * 60;
+        document.getElementById('timer-cheer-box').classList.add('hidden');
+        document.getElementById('timer-status').textContent = t.statusRun;
+        timerId = setInterval(() => {
+          remainingSec--;
+          if (remainingSec <= 0) {
+            remainingSec = 0;
+            clearInterval(timerId);
+            timerId = null;
+            document.getElementById('timer-status').textContent = COPY[lang].statusDone;
+            const box = document.getElementById('timer-cheer-box');
+            box.textContent = COPY[lang].cheerDone;
+            box.classList.remove('hidden');
+            if (document.getElementById('chk-voice-cheer').checked) {
+              playEndChime();
+              voiceAudio.currentTime = 0;
+              voiceAudio.play().then(syncAudioUI).catch(() => {});
+            }
+          }
+          renderTimer();
+        }, 1000);
+      }
+      renderTimer();
+    }
+
+    function resetTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      remainingSec = selectedMinutes * 60;
+      document.getElementById('timer-status').textContent = COPY[lang].statusIdle;
+      document.getElementById('timer-cheer-box').classList.add('hidden');
+      renderTimer();
+    }
+
+    function renderCopy() {
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('lbl-home').textContent = t.home;
+      document.getElementById('nav-video').textContent = t.navVideo;
+      document.getElementById('nav-live').textContent = t.navLive;
+      document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-game').textContent = t.navGame;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('lbl-immersive').textContent = t.immersive;
+      document.getElementById('lbl-exit-imm').textContent = t.exitImm;
+      document.getElementById('bgm-title').textContent = t.bgmTitle;
+      document.getElementById('lbl-loop').textContent = t.loop;
+      document.getElementById('timer-title').textContent = t.timerTitle;
+      document.getElementById('lbl-timer-reset').textContent = t.reset;
+      document.getElementById('lbl-voice-cheer').textContent = t.cheerOpt;
+      document.getElementById('footer-note').innerHTML = t.footer;
+      document.getElementById('kohane-greeting').textContent = getGreeting();
+      document.getElementById('scene-0').textContent = lang === 'ja' ? SCENES[0].ja : SCENES[0].en;
+      document.getElementById('scene-1').textContent = lang === 'ja' ? SCENES[1].ja : SCENES[1].en;
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.textContent = t.presets[parseInt(b.dataset.min, 10)];
+      });
+      const jaB = document.getElementById('btn-ja'), enB = document.getElementById('btn-en');
+      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-white/70 hover:text-white transition';
+      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-white/70 hover:text-white transition';
+      syncAudioUI();
+      renderTimer();
+    }
+
+    document.getElementById('btn-ja').addEventListener('click', () => { lang = 'ja'; renderCopy(); });
+    document.getElementById('btn-en').addEventListener('click', () => { lang = 'en'; renderCopy(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('immersive')) toggleImmersive(false);
+    });
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    setPreset(25);
+    renderCopy();
+  </script>
+</body>
+</html>

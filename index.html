@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ハニースパイス｜Honey &amp; Spice Official Portal &amp; Heroine Showcase</title>
   <meta name="description" content="看板娘の緋月（ひづき）が案内する個人AI創作ルーム「ハニースパイス（Honey &amp; Spice）」公式ポータル＆ヒロイン図鑑。TikTok、YouTube Shorts、BOOTH、Gumroad、Xへの案内と無料4コマ漫画を公開中。（AI生成作品・全年齢向け）" />
-  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=2" />
+  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=4" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
   <meta property="og:title" content="ハニースパイス｜Honey &amp; Spice 公式ポータル＆10ヒロイン図鑑" />
@@ -149,15 +149,19 @@
         <span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold tracking-wider text-rose-600 bg-rose-50 border border-rose-200/80 px-3 py-1 rounded-full">
           🍯 HONEY &amp; SPICE
         </span>
-        <span id="pc-topbar-sub" class="text-slate-600 font-medium truncate">
+        <span id="pc-topbar-sub" class="hidden xl:inline text-slate-600 font-medium truncate">
           看板娘・緋月（ひづき）が案内する個人AI創作実験室 ＆ HSGs 10ヒロイン特大ショーケース
         </span>
       </div>
       <div class="flex items-center gap-3.5 xl:gap-4 font-semibold text-slate-600 shrink-0 whitespace-nowrap">
+        <button type="button" id="nav-about" onclick="openAbout()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300/80 text-amber-900 font-extrabold shadow-xs transition cursor-pointer">🍯 ハニスパとは？</button>
         <a href="#showcase-section" id="nav-showcase" class="hover:text-rose-600 transition whitespace-nowrap">✨ ヒロイン特大図鑑</a>
         <a href="#gallery-section" id="nav-gallery" class="hover:text-rose-600 transition whitespace-nowrap">📖 無料4コマ＆ギャラリー</a>
         <a href="#pairs-section" id="nav-pairs" class="hover:text-rose-600 transition whitespace-nowrap">💞 14ペア相性マップ</a>
-        <a href="#roster-section" id="nav-roster" class="hover:text-rose-600 transition whitespace-nowrap">🎀 全10メンバー一覧</a>
+        <a href="./video.html" id="nav-video" class="hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
+        <a href="./live.html" id="nav-live" class="hover:text-rose-600 transition whitespace-nowrap">📱 ライブ</a>
+        <a href="./making.html" id="nav-making" class="hover:text-rose-600 transition whitespace-nowrap">🧪 ラボ</a>
+        <a href="#roster-section" id="nav-roster" class="hidden 2xl:inline hover:text-rose-600 transition whitespace-nowrap">🎀 全10メンバー</a>
         <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold shadow-xs hover:brightness-110 transition">🎮 ミニゲーム</a>
         <span id="pc-topbar-policy" class="hidden 2xl:inline text-[11px] text-slate-400 font-normal whitespace-nowrap">AI生成作品・オリジナル成人キャラ（全年齢）</span>
       </div>
@@ -166,11 +170,14 @@
 
   <!-- Mobile Sticky Quick-Jump Bar (1 clean row, hidden on PC) -->
   <nav aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
-    <div class="max-w-md mx-auto px-3 py-2 grid grid-cols-4 gap-1.5 text-[11px] font-extrabold text-center">
-      <a href="#showcase-section" id="mnav-showcase" class="py-1.5 rounded-full bg-rose-50 text-rose-700 whitespace-nowrap">✨ 図鑑</a>
-      <a href="#gallery-section" id="mnav-gallery" class="py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📖 4コマ</a>
-      <a href="#pairs-section" id="mnav-pairs" class="py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">💞 ペア</a>
-      <a href="./game.html" id="mnav-game" class="py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-xs">🎮 ゲーム</a>
+    <div class="max-w-md mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold text-center">
+      <button type="button" id="mnav-about" onclick="openAbout()" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 whitespace-nowrap cursor-pointer">🍯 ハニスパとは？</button>
+      <a href="./video.html" id="mnav-video" class="shrink-0 px-2.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-700 whitespace-nowrap">🎬 動画</a>
+      <a href="./live.html" id="mnav-live" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">📱 ライブ</a>
+      <a href="./making.html" id="mnav-making" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">🧪 ラボ</a>
+      <a href="#gallery-section" id="mnav-gallery" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📖 4コマ</a>
+      <a href="#pairs-section" id="mnav-pairs" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">💞 ペア</a>
+      <a href="./game.html" id="mnav-game" class="shrink-0 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-xs">🎮 ゲーム</a>
     </div>
   </nav>
 
@@ -328,6 +335,24 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </a>
+
+            <!-- 6. note (Official Articles & Making Reports) -->
+            <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer"
+               class="link-btn flex items-center gap-3.5 w-full p-3.5 rounded-2xl bg-white border border-slate-200/80 hover:border-emerald-400/60">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm font-black text-lg leading-none">
+                n
+              </div>
+              <div class="flex-1 min-w-0 text-left">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-slate-900">note</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">制作記・無料</span>
+                </div>
+                <p id="desc-note" class="text-xs text-slate-500 leading-snug mt-0.5">AI制作の裏話・検証レポート連載（#00〜#03 公開中）</p>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
           </nav>
 
           <!-- Core 4 Heroines Quick Pills (Mobile-friendly familiar summary + clicks jump to showcase!) -->
@@ -363,7 +388,7 @@
               🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
-              📚 応援アーカイブ：『週刊ハニー＆スパイス』Vol.01〜Vol.05 Christmas Special ほか順次保管中
+              📚 応援アーカイブ：Vol.05 Christmas Special 公開中 ／ Vol.01〜04 高画質リビルド再公開準備中
             </p>
           </section>
         </div>
@@ -405,6 +430,9 @@
                 <button id="btn-view-full" type="button" class="px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
                   👗 <span id="lbl-full">全身立ち絵</span>
                 </button>
+                <button id="btn-view-motion" type="button" class="px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
+                  🎬 <span id="lbl-motion">動く</span>
+                </button>
               </div>
               <button id="btn-auto-play" type="button" class="px-2.5 py-1.5 rounded-full bg-black/35 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white/85 transition" title="自動スライド切替">
                 ▶ <span id="lbl-auto">自動</span>
@@ -428,15 +456,23 @@
 
               <!-- Main Jumbo Image -->
               <img id="stage-main-img"
-                   src="./assets/heroines/closeup_01.webp"
+                   src="./assets/heroines/closeup_01.webp?v=4"
                    alt="#01 緋月 恋羽"
                    onclick="openCurrentHeroLightbox()"
                    class="hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl cursor-zoom-in select-none" />
 
+              <!-- Main Jumbo Motion Loop Video (Google Flow) -->
+              <video id="stage-main-video"
+                     autoplay loop muted playsinline preload="none"
+                     class="hidden hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl shadow-2xl border border-white/20 bg-black/40"></video>
+
+              <!-- Motion Variant Switcher (shown only when motion mode is active) -->
+              <div id="motion-variant-bar" class="hidden absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-20 flex items-center gap-1 bg-black/65 backdrop-blur-md border border-white/20 rounded-full p-1 text-[10px] font-extrabold"></div>
+
               <!-- Floating Secondary Sub-Preview Card (Shows Full Body when in Close-Up, or Close-Up when in Full Body!) -->
               <button id="btn-swap-preview" type="button"
                       class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-22 sm:h-30 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
-                <img id="stage-sub-img" src="./assets/heroines/full_01.webp" alt="全身プレビュー" class="w-full h-full object-cover object-top opacity-95 group-hover:opacity-100 transition" />
+                <img id="stage-sub-img" src="./assets/heroines/full_01.webp?v=4" alt="全身プレビュー" class="w-full h-full object-cover object-top opacity-95 group-hover:opacity-100 transition" />
                 <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-xs">
                   👗 全身へ切替
                 </span>
@@ -484,9 +520,19 @@
 
               <!-- Visual-Novel Style Catchphrase Bubble -->
               <div class="rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 p-3.5 sm:p-4 mb-3.5 shadow-lg">
-                <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">
-                  <span>💬</span>
-                  <span id="stage-voice-label">CHARACTER VOICE / セリフ</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                    <span>💬</span>
+                    <span id="stage-voice-label">CHARACTER VOICE / セリフ</span>
+                  </div>
+                  <button id="btn-play-voice" type="button" onclick="toggleHeroVoice()"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-300/95 hover:bg-amber-200 text-slate-950 text-[10px] font-black shadow-sm transition cursor-pointer">
+                    <span id="voice-btn-icon">🔊</span>
+                    <span id="voice-btn-label">声を聴く</span>
+                  </button>
+                  <span id="voice-coming-badge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-white/65">
+                    収録準備中
+                  </span>
                 </div>
                 <p id="stage-catchphrase" class="text-sm sm:text-[15px] font-bold leading-relaxed text-white">
                   「おかえり。今日はもう、帰さないよ？」
@@ -511,7 +557,7 @@
 
               <!-- Kohane's Mascot Diary Note ("ちゃん呼び" compliant!) -->
               <div class="rounded-2xl bg-gradient-to-r from-rose-950/75 to-amber-950/60 border border-amber-300/30 px-3.5 py-2.5 flex items-start gap-2.5">
-                <img src="./assets/heroines/thumb_01.webp?v=2" alt="緋月メモ" class="w-8 h-8 rounded-full object-cover border border-amber-300/80 shrink-0 mt-0.5" />
+                <img src="./assets/heroines/thumb_01.webp?v=4" alt="緋月メモ" class="w-8 h-8 rounded-full object-cover border border-amber-300/80 shrink-0 mt-0.5" />
                 <div class="text-xs leading-relaxed">
                   <span id="lbl-kohane-memo" class="font-extrabold text-amber-300 block text-[11px]">🍯 看板娘・緋月のひとこと紹介</span>
                   <span id="stage-diary" class="text-white/95">今日のわたし、ちょっと独占欲つよめかも…？ みんな、ちゃんと見ててね🍯</span>
@@ -670,6 +716,72 @@
           </article>
         </div>
       </div>
+
+      <!-- Second Row: Full 10-Heroine Lineup Poster + New Pages Hub (Video / Live / Making) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <article class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span id="lineup-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/80">
+              🎀 最新ラインナップ
+            </span>
+            <span class="text-[11px] text-slate-400 font-semibold">Ver. 3.1 Specs</span>
+          </div>
+          <h3 id="lineup-title" class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+            全10ヒロイン身長差＆三面図比較ポスター
+          </h3>
+          <p id="lineup-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+            151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです✨
+          </p>
+          <div onclick="openLightbox('./assets/gallery/10_heroines_lineup.webp', document.getElementById('lineup-title').textContent)"
+               class="group relative rounded-2xl overflow-hidden border border-purple-100 bg-white cursor-zoom-in shadow-sm">
+            <img src="./assets/gallery/10_heroines_lineup.webp" alt="HSGs 全10ヒロイン比較一覧ポスター" loading="lazy"
+                 class="w-full h-auto block group-hover:scale-[1.015] transition duration-300" />
+            <span id="lineup-zoom-lbl" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-xs">
+              🔍 拡大して見る
+            </span>
+          </div>
+        </article>
+
+        <article class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 border border-amber-200/70">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300/70">
+              NEW PAGES · FLOW &amp; AI LAB
+            </span>
+            <h3 id="pages-hub-title" class="text-base sm:text-lg font-black text-slate-900 mt-2">
+              🎬 動くハニスパ＆制作の裏側ルーム
+            </h3>
+            <p id="pages-hub-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
+              Google Flow動画やGrok 5秒ダンス、作業用ライブ待機室、進化比較アーカイブまで3つの特設ページがオープンしました！
+            </p>
+          </div>
+          <div class="space-y-2.5">
+            <a href="./video.html" class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200/80">
+              <span class="w-10 h-10 rounded-xl bg-rose-500 text-white text-lg flex items-center justify-center shrink-0">🎬</span>
+              <div class="min-w-0 flex-1">
+                <div id="hub-video-title" class="text-sm font-black text-slate-900">ショート動画＆MVシアター</div>
+                <div id="hub-video-desc" class="text-[11px] text-slate-500">Flow壁紙・瞬き・ダンス・Grok 5秒メドレー</div>
+              </div>
+              <span class="text-rose-500 font-bold">→</span>
+            </a>
+            <a href="./live.html" class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80">
+              <span class="w-10 h-10 rounded-xl bg-amber-500 text-white text-lg flex items-center justify-center shrink-0">📱</span>
+              <div class="min-w-0 flex-1">
+                <div id="hub-live-title" class="text-sm font-black text-slate-900">推しライブ待機室</div>
+                <div id="hub-live-desc" class="text-[11px] text-slate-500">ゆる揺れ壁紙・まったりBGM・25分作業タイマー</div>
+              </div>
+              <span class="text-amber-600 font-bold">→</span>
+            </a>
+            <a href="./making.html" class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200/80">
+              <span class="w-10 h-10 rounded-xl bg-slate-900 text-white text-lg flex items-center justify-center shrink-0">🧪</span>
+              <div class="min-w-0 flex-1">
+                <div id="hub-making-title" class="text-sm font-black text-slate-900">AI制作ラボ＆進化アーカイブ</div>
+                <div id="hub-making-desc" class="text-[11px] text-slate-500">v0→v4動画比較・5モデル比較・外見固定ルール</div>
+              </div>
+              <span class="text-sky-600 font-bold">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- =======================================================================
@@ -734,13 +846,38 @@
         ※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />
         登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
       </p>
+      <button type="button" id="footer-about" onclick="openAbout()" class="mt-3 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition cursor-pointer">🍯 ハニスパとは？（プロジェクト紹介）</button>
       <p class="text-xs text-slate-400 mt-2 font-medium">&copy; 2026 Honey &amp; Spice (HSGs Creative Room)</p>
     </footer>
   </main>
 
+  <!-- About (Project Intro) Modal -->
+  <div id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title"
+       class="hidden fixed inset-0 z-[55] bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 items-center justify-center">
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FFFDF8] border border-amber-200/80 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#FFFDF8]/95 backdrop-blur border-b border-amber-200/70">
+        <h2 id="about-title" class="text-base sm:text-lg font-black text-slate-900">🍯 ハニスパとは？</h2>
+        <button type="button" id="btn-about-close" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition cursor-pointer">✕ <span id="about-close-lbl">閉じる</span></button>
+      </div>
+      <div class="p-4 sm:p-6 space-y-4">
+        <button type="button" id="about-img-btn" class="group relative block w-full rounded-2xl overflow-hidden border border-amber-200 bg-white shadow-sm cursor-zoom-in">
+          <img id="about-img" data-src="./assets/gallery/hsgs_project_intro.webp?v=4" alt="ハニースパイス プロジェクト紹介スライド" class="w-full h-auto block" />
+          <span id="about-zoom-lbl" class="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold">🔍 拡大して見る</span>
+        </button>
+        <p id="about-lead" class="text-[13px] sm:text-sm text-slate-700 leading-relaxed font-medium"></p>
+        <div id="about-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <p id="about-note" class="text-xs text-slate-500 leading-relaxed bg-amber-50/70 border border-amber-200/60 rounded-xl px-3 py-2"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="./game.html" id="about-cta-game" class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 text-xs font-black shadow-sm">🎮 無料ミニゲームであそぶ</a>
+          <button type="button" id="about-cta-close" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition cursor-pointer">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Full-Screen Image Lightbox Modal -->
   <div id="lightbox" role="dialog" aria-modal="true"
-       class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex-col items-center justify-center">
+       class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex-col items-center justify-center">
     <div class="w-full max-w-5xl flex items-center justify-between text-white mb-2.5 px-1">
       <p id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate pr-4"></p>
       <button id="btn-lightbox-close" type="button"
@@ -776,8 +913,8 @@
         catchphraseEn: '"Welcome back. I\'m not letting you go home today, okay?"',
         jobJa: 'フリーランス・クリエイティブディレクター＆HSGs広報リーダー',
         jobEn: 'Freelance Creative Director & HSGs Mascot Guide',
-        charmJa: '161cm / 金髪×毛先ピンクのハイポニテ / 星が宿るルビーの瞳',
-        charmEn: '161cm / Blonde-to-pink high ponytail / Starry ruby-red eyes',
+        charmJa: '161cm / 金髪×毛先ピンクの赤ゴムハイポニテ＋耳横の外ハネ（ヘアピンなし） / 星ハイライト入りルビー瞳',
+        charmEn: '161cm / Red-tie blonde-to-pink high ponytail + outward-flaring cheek sidelocks (no hairpins) / Starry ruby eyes',
         favJa: 'いちごミルク ／ 苺サンド＆辛い柿の種',
         favEn: 'Strawberry milk / Cream strawberry sandwich & spicy crackers',
         diaryJa: '今日のわたし、ちょっと独占欲つよめかも…？ みんな、ちゃんと見ててね🍯',
@@ -797,8 +934,8 @@
         catchphraseEn: '"Hey... I\'ll take off my honor-student mask, just for you."',
         jobJa: '大手出版社・文芸編集部の若手エース編集者',
         jobEn: 'Ace Literary Editor at a Major Publishing House',
-        charmJa: '165cm / 艶黒髪ロング姫カット / サファイアの瞳と左目下の泣きぼくろ',
-        charmEn: '165cm / Glossy jet-black hime-cut / Sapphire eyes & beauty mark',
+        charmJa: '165cm / 艶黒髪ストレートロング＋姫カット / サファイア蒼瞳と本人左目下の泣きぼくろ1個',
+        charmEn: '165cm / Straight glossy jet-black hime-cut / Sapphire eyes & single beauty mark under left eye',
         favJa: '深煎りブラックコーヒー ／ 高カカオチョコ＆濃厚チーズケーキ',
         favEn: 'Dark roast coffee / 72% cacao chocolate & secret cheesecake',
         diaryJa: '紗夜ちゃん、眼鏡かけてるときの顔も、外したときの顔も、どっちも好きなんだよね🌙',
@@ -818,8 +955,8 @@
         catchphraseEn: '"Hey Senpai, just for today... will you spoil me a little?"',
         jobJa: '都内大学4年生（教育系専攻）兼・人気カフェ看板アルバイト',
         jobEn: 'University Senior (Education Major) & Cozy Cafe Girl',
-        charmJa: '154cm / ミルクティーベージュ片側編み込み / 琥珀色の瞳',
-        charmEn: '154cm / Fluffy milk-tea hair with side braid / Warm amber eyes',
+        charmJa: '154cm / ミルクティーベージュゆるふわミディアム＋片側編み込み（素頭・帽子なし） / ハニーアンバーの瞳',
+        charmEn: '154cm / Fluffy milk-tea medium waves with side braid (no hat) / Warm honey-amber eyes',
         favJa: 'ハニーレモンティー ／ 自家製ハチミツトースト',
         favEn: 'Honey lemon tea / Homemade honey butter toast',
         diaryJa: 'めるちゃん、日なたでうたた寝してた☀️ 起こすのちょっと迷っちゃった',
@@ -839,8 +976,8 @@
         catchphraseEn: '"Hey, not just in photos... keep looking at me forever, okay?"',
         jobJa: '美容・ファッション誌で活躍する専業モデル兼インフルエンサー',
         jobEn: 'Beauty & Fashion Model / Lifestyle Influencer',
-        charmJa: '163cm / 桜ピンクブラウンゆる巻きウェーブ / ローズピンクの瞳',
-        charmEn: '163cm / Wavy sakura-pink hair / Sparkling rose-pink eyes',
+        charmJa: '163cm / 桜ピンクブラウンゆる巻きロング＋透けバング / ローズピンク瞳＆華奢シルバーピアス',
+        charmEn: '163cm / Wavy sakura-pink long hair + airy bangs / Rose-pink eyes & dainty silver earrings',
         favJa: 'ローズティー・豆乳ラテ ／ いちごのマカロン',
         favEn: 'Rose tea & soy banana latte / Strawberry macarons',
         diaryJa: 'ゆあちゃんに『今日のわたしどう？』って聞かれて、答えに困った🌸 どっちみち可愛いのに',
@@ -860,8 +997,8 @@
         catchphraseEn: '"I might melt if you touch me... want to find out?"',
         jobJa: '美術大学4年生（日本画・テキスタイル専攻）兼・ボタニカル作家',
         jobEn: 'Art University Senior (Japanese Painting & Textiles)',
-        charmJa: '158cm / プラチナシルバー銀白ロング＋細三つ編み / 氷晶ブルーの瞳',
-        charmEn: '158cm / Platinum silver long hair / Crystal ice-blue eyes',
+        charmJa: '158cm / プラチナシルバー超ロングストレート＋細三つ編み / 氷晶アイスブルー瞳＆白銀まつ毛',
+        charmEn: '158cm / Platinum-silver straight ultra-long hair + thin braid / Ice-blue eyes & silver lashes',
         favJa: 'カモミールハーブティー ／ 白いスノーボールクッキー',
         favEn: 'Chamomile herb tea / White snowball cookies',
         diaryJa: '紬ちゃん、いつもふわふわしてるのに、ときどきドキッとするくらい大胆なこと言うんだよね…❄️',
@@ -881,8 +1018,8 @@
         catchphraseEn: '"I-It\'s not like I dressed up for you... hey, look properly!"',
         jobJa: '女性専用パーソナルジムの人気トレーナー兼・フットサルコーチ',
         jobEn: 'Personal Gym Fitness Trainer & Futsal Coach',
-        charmJa: '162cm / オレンジブラウン外ハネショートボブ / エメラルドの瞳',
-        charmEn: '162cm / Orange-brown short bob / Vibrant emerald-green eyes',
+        charmJa: '162cm / オレンジブラウン外ハネショートボブ（小麦肌） / 鮮やかなエメラルドグリーン瞳',
+        charmEn: '162cm / Tanned sporty orange-brown outward-flip short bob / Vibrant emerald eyes',
         favJa: 'ブラッドオレンジジュース ／ 焼き芋＆柑橘系グミ',
         favEn: '100% blood orange juice / Roasted sweet potato & citrus gummies',
         diaryJa: '琥珀ちゃん、頼れるのに二人きりだと急にそわそわするの、知ってる人いる？🍊',
@@ -902,8 +1039,8 @@
         catchphraseEn: '"I\'m only a proper lady by day... Tonight, I belong to you."',
         jobJa: '旧家出身の大学院生（西洋美術史）兼・ギャラリーキュレーター見習い',
         jobEn: 'Art History Grad Student & Gallery Curator Apprentice',
-        charmJa: '167cm / 深紫ブラックのハーフアップウェーブ / アメジストの瞳',
-        charmEn: '167cm / Dark violet-black half-up waves / Amethyst purple eyes',
+        charmJa: '167cm / 深紫ブラック艶ロングのハーフアップ（ワイン色リボン） / アメジスト瞳＆真珠ピアス',
+        charmEn: '167cm / Violet-black half-up waves (wine satin ribbon) / Amethyst eyes & pearl earrings',
         favJa: '高級アールグレイ ／ 老舗パティスリーのトリュフ＆カヌレ',
         favEn: 'Earl Grey tea / Artisan truffle chocolates & canelés',
         diaryJa: '玲奈ちゃんって完璧に見えるけど、地図アプリとにらめっこしてる姿がかわいいんだよね💜',
@@ -923,8 +1060,8 @@
         catchphraseEn: '"Hehe, your face is bright red! Wanna take a closer look?"',
         jobJa: '音楽＆ダンス専門学校生（20歳）兼・SNS発アパレルディレクター',
         jobEn: 'Music & Dance Student / Indie Street-Fashion Director',
-        charmJa: '151cm / ピーチピンクの黒リボンハーフツイン / ルビーローズの瞳',
-        charmEn: '151cm / Peach-pink half twin-tails with black ribbons / Ruby-rose eyes',
+        charmJa: '151cm / ピーチピンク肩丈コンパクトハーフツイン（小ぶり黒リボン） / ルビーローズの瞳',
+        charmEn: '151cm / Compact shoulder-length peach-pink half twin-tails (small black ribbons) / Ruby-rose eyes',
         favJa: 'ピーチソーダ・タピオカ ／ いちご飴＆カラフルグミ',
         favEn: 'Peach soda & boba milk tea / Candied strawberries & gummies',
         diaryJa: 'ももかちゃんにまたからかわれた〜！ でも帰り際、ちょっと寂しそうだったんだよね🍑',
@@ -944,8 +1081,8 @@
         catchphraseEn: '"All we can hear is the rain... Stay here until morning tonight?"',
         jobJa: '隠れ家ブックカフェ＆バーのオーナーバリスタ兼・調香師',
         jobEn: 'Hideaway Book-Cafe Barista & Indie Perfumer',
-        charmJa: '161cm / 濡れ艶ジェットブラックボブ / スモーキーブルーグレーの瞳',
-        charmEn: '161cm / Sleek jet-black medium bob / Misty blue-gray eyes',
+        charmJa: '161cm / 純黒濡れ艶ジェットブラックのミディアムボブ（片流し前髪） / スモーキーブルーグレー瞳',
+        charmEn: '161cm / Pure jet-black wet-gloss medium bob / Smoky blue-gray eyes',
         favJa: '水出しブラックコーヒー ／ 黒糖の和菓子＆ビター生チョコ',
         favEn: 'Cold-brew black coffee / Brown-sugar sweets & dark nama chocolate',
         diaryJa: '雫ちゃん、雨の音を聞くと少しだけ表情がゆるむんだって☔ 穏やかな時間、いいよね',
@@ -965,8 +1102,8 @@
         catchphraseEn: '"Things I can\'t say on stage... I\'ll tell you all of them right now♡"',
         jobJa: 'デビュー5年目の国民的トップソロアイドル',
         jobEn: '5th-Year Chart-Topping National Solo Idol',
-        charmJa: '160cm / シャンパンゴールドゆるカール＋星ピン / 紫×金の星瞳',
-        charmEn: '160cm / Champagne-gold curls with star clip / Starry violet-gold eyes',
+        charmJa: '160cm / シャンパンゴールドゆるカールロング＋金星ヘアピン / 紫×金グラデの星瞳',
+        charmEn: '160cm / Champagne-gold loose curls + gold star hairpin / Starry violet-gold eyes',
         favJa: 'はちみつレモン・スムージー ／ 星形クッキー＆いちご大福',
         favEn: 'Honey lemon & fruit smoothie / Star cookies & strawberry daifuku',
         diaryJa: '愛莉ちゃん、ステージではキラキラのアイドル。でも舞台裏ではちょっと甘えんぼさん⭐',
@@ -1101,9 +1238,30 @@
         navShowcase: '✨ ヒロイン特大図鑑',
         navGallery: '📖 無料4コマ＆ギャラリー',
         navPairs: '💞 14ペア相性マップ',
-        navRoster: '🎀 全10メンバー一覧',
+        navVideo: '🎬 動画',
+        navLive: '📱 ライブ',
+        navMaking: '🧪 ラボ',
+        navRoster: '🎀 全10メンバー',
         navGame: '🎮 ミニゲーム',
+        navAbout: '🍯 ハニスパとは？',
+        mnavAbout: '🍯 ハニスパとは？',
+        footerAbout: '🍯 ハニスパとは？（プロジェクト紹介）',
+        aboutTitle: '🍯 ハニスパとは？',
+        aboutClose: '閉じる',
+        aboutZoom: '🔍 拡大して見る',
+        aboutCtaGame: '🎮 無料ミニゲームであそぶ',
+        aboutLead: '『ハニースパイス（Honey & Spice）』は、1人のクリエイターが「役割別のAIチーム（1人×15部屋）」を指揮して、キャラ・動画・ゲーム・本を同時に作る個人創作プロジェクトです。看板娘・緋月が案内する、売り気ゼロの楽しい創作部屋です🍯',
+        aboutItems: [
+          ['🎨', 'イラスト＆50P写真集', '身長差や私服まで統一した10人の高画質イラストと、日・英2言語のデジタル写真集シリーズ。'],
+          ['🎬', 'ショート動画＆ダンスMV', '1枚のイラストからキャラが歌って踊る・喋る動画を、SNSで無料公開中。'],
+          ['🎮', '公式サイト＆無料ミニゲーム', 'キャラ図鑑や、ブラウザですぐ遊べる相性診断・ノベル・ペア劇場・カフェ会話。'],
+          ['✍️', 'AI制作の裏話レポート', '開発の失敗談やAI活用ノウハウを、X記事やnoteで連載。']
+        ],
+        aboutNote: '※掲載作品はすべてAI生成です。登場キャラクターはすべてオリジナルの成人キャラクター設定（全年齢向け）です。',
         mnavShowcase: '✨ 図鑑',
+        mnavVideo: '🎬 動画',
+        mnavLive: '📱 ライブ',
+        mnavMaking: '🧪 ラボ',
         mnavGallery: '📖 4コマ',
         mnavPairs: '💞 ペア',
         mnavGame: '🎮 ゲーム',
@@ -1120,16 +1278,33 @@
         descBooth: '応援アーカイブ・デジタル写真集保管庫（週刊ハニー＆スパイス）',
         descGumroad: '海外向け応援アーカイブ（英語版 Weekly Honey & Spice）',
         descX: '看板娘・緋月の日常つぶやき、4コマ、AI制作メモ',
+        descNote: 'AI制作の裏話・検証レポート連載（#00〜#03 公開中）',
         girlsHeading: 'ハニスパガールズ（HSGs）',
         girlsSub: '全10人を見る →',
         roleHizuki: '看板娘・甘々×ヤンデレ',
         roleHimuro: 'クール優等生×甘え',
         roleHinata: '陽だまり後輩×小悪魔',
         roleSakuraba: '王道モデル×あざと系',
-        archiveNote: '📚 応援アーカイブ：『週刊ハニー＆スパイス』Vol.01〜Vol.05 Christmas Special ほか順次保管中',
+        archiveNote: '📚 応援アーカイブ：Vol.05 Christmas Special 公開中 ／ Vol.01〜04 高画質リビルド再公開準備中',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: '特大アップ',
         lblFull: '全身立ち絵',
+        lblMotion: '動く',
+        voicePlay: '声を聴く',
+        voiceStop: '停止',
+        voiceSoon: '収録準備中',
+        lineupBadge: '🎀 最新ラインナップ',
+        lineupTitle: '全10ヒロイン身長差＆三面図比較ポスター',
+        lineupDesc: '151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです✨',
+        lineupZoom: '🔍 拡大して見る',
+        pagesHubTitle: '🎬 動くハニスパ＆制作の裏側ルーム',
+        pagesHubDesc: 'Google Flow動画やGrok 5秒ダンス、作業用ライブ待機室、進化比較アーカイブまで3つの特設ページがオープンしました！',
+        hubVideoTitle: 'ショート動画＆MVシアター',
+        hubVideoDesc: 'Flow壁紙・瞬き・ダンス・Grok 5秒メドレー',
+        hubLiveTitle: '推しライブ待機室',
+        hubLiveDesc: 'ゆる揺れ壁紙・まったりBGM・25分作業タイマー',
+        hubMakingTitle: 'AI制作ラボ＆進化アーカイブ',
+        hubMakingDesc: 'v0→v4動画比較・5モデル比較・外見固定ルール',
         lblAutoOn: '停止',
         lblAutoOff: '自動',
         subToFull: '👗 全身へ切替',
@@ -1180,9 +1355,30 @@
         navShowcase: '✨ Heroine Showcase',
         navGallery: '📖 Free 4-Koma & Art',
         navPairs: '💞 14 Pair Map',
-        navRoster: '🎀 All 10 Members',
+        navVideo: '🎬 Videos',
+        navLive: '📱 Live',
+        navMaking: '🧪 Lab',
+        navRoster: '🎀 All 10',
         navGame: '🎮 Mini Games',
+        navAbout: '🍯 About',
+        mnavAbout: '🍯 About',
+        footerAbout: '🍯 About the Project',
+        aboutTitle: '🍯 About Honey & Spice',
+        aboutClose: 'Close',
+        aboutZoom: '🔍 Tap to zoom',
+        aboutCtaGame: '🎮 Play Free Mini-Games',
+        aboutLead: 'Honey & Spice is an indie creative project where one creator directs a role-based AI team (1 person × 15 rooms) to make characters, videos, games and books at the same time. Guided by our mascot Kohane, it is a cozy, no-hard-sell creative room 🍯',
+        aboutItems: [
+          ['🎨', 'Illustrations & 50-page Artbooks', 'High-quality art of 10 heroines with consistent heights and outfits, released as JP/EN digital artbooks.'],
+          ['🎬', 'Short Videos & Dance MVs', 'Characters sing, dance and talk from a single illustration — shared free on social media.'],
+          ['🎮', 'Official Site & Free Mini-Games', 'A character gallery plus browser games: quiz, visual novel, pair theater and café chat.'],
+          ['✍️', 'Behind-the-Scenes AI Reports', 'Failures and AI know-how, serialized in X Articles and note.']
+        ],
+        aboutNote: '*All works are AI-generated. All characters are original adult characters (all-ages content).',
         mnavShowcase: '✨ Cast',
+        mnavVideo: '🎬 Videos',
+        mnavLive: '📱 Live',
+        mnavMaking: '🧪 Lab',
         mnavGallery: '📖 Comic',
         mnavPairs: '💞 Pairs',
         mnavGame: '🎮 Play',
@@ -1199,16 +1395,33 @@
         descBooth: 'Support Archive: JP Digital Artbooks (Weekly Honey & Spice)',
         descGumroad: 'Support Archive: Digital Artbooks (Weekly Honey & Spice)',
         descX: 'Mascot Hizuki daily notes, 4-koma comics & AI tips',
+        descNote: 'Behind-the-scenes AI dev logs & reports (#00–#03 live)',
         girlsHeading: 'Honey & Spice Girls (HSGs)',
         girlsSub: 'Meet All 10 →',
         roleHizuki: 'Mascot · Sweet & Devoted',
         roleHimuro: 'Cool Honor Student',
         roleHinata: 'Sunny Junior',
         roleSakuraba: 'Classic Model',
-        archiveNote: '📚 Support Archive: Weekly Honey & Spice Vol.01–Vol.05 Christmas Special & more',
+        archiveNote: '📚 Support Archive: Vol.05 Christmas Special live / Vol.01–04 HD rebuild preparing for re-release',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: 'Close-Up',
         lblFull: 'Full Body',
+        lblMotion: 'Motion',
+        voicePlay: 'Play Voice',
+        voiceStop: 'Stop',
+        voiceSoon: 'Voice Soon',
+        lineupBadge: '🎀 Latest Lineup',
+        lineupTitle: 'All 10 Heroines Height & Turnaround Poster',
+        lineupDesc: 'From 151cm Momoka to 167cm Reina — hairstyles, silhouettes and eyes unified across every medium under Ver. 3.1 specs✨',
+        lineupZoom: '🔍 Tap to zoom',
+        pagesHubTitle: '🎬 Motion Theater & Making-Of Rooms',
+        pagesHubDesc: 'Explore 3 new special pages: Google Flow & Grok video theater, cozy live wallpaper lounge, and AI making-of archive!',
+        hubVideoTitle: 'Short Video & MV Theater',
+        hubVideoDesc: 'Flow wallpapers, blinks, dance & Grok 5s medleys',
+        hubLiveTitle: 'Cozy Live Lounge',
+        hubLiveDesc: 'Looped wallpaper, chill BGM & 25-min study timer',
+        hubMakingTitle: 'AI Making Lab & Archive',
+        hubMakingDesc: 'v0→v4 motion diff, 5-model sheet & Ver. 3.1 specs',
         lblAutoOn: 'Pause',
         lblAutoOff: 'Auto',
         subToFull: '👗 Full Body',
@@ -1258,7 +1471,94 @@
 
     let currentLang = 'ja';
     let currentHeroIdx = 0;
-    let currentViewMode = 'closeup'; // 'closeup' | 'full'
+    let currentViewMode = 'closeup'; // 'closeup' | 'full' | 'motion'
+    let currentMotionIdx = 0;
+    let activeVoiceAudio = null;
+    let activeVoiceHeroId = 0;
+
+    const VOICE_MAP = {
+      1: './assets/audio/voice_01.mp3',
+      2: './assets/audio/voice_02.mp3',
+      3: './assets/audio/voice_03.mp3',
+      4: './assets/audio/voice_04.mp3'
+    };
+
+    const MOTION_MAP = {
+      1: [
+        {
+          labelJa: '☕ カフェ瞬き',
+          labelEn: '☕ Café Blink',
+          src: './assets/videos/flow_02_kohane_cafe_blink.mp4',
+          poster: './assets/videos/poster_flow_02_kohane_cafe_blink.webp'
+        },
+        {
+          labelJa: '🌅 固定壁紙',
+          labelEn: '🌅 Wallpaper',
+          src: './assets/videos/flow_01_kohane_wallpaper.mp4',
+          poster: './assets/videos/poster_flow_01_kohane_wallpaper.webp'
+        }
+      ]
+    };
+
+    function stopHeroVoice() {
+      if (activeVoiceAudio) {
+        try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; } catch (e) {}
+        activeVoiceAudio = null;
+      }
+      activeVoiceHeroId = 0;
+      updateVoiceButtonUI();
+    }
+
+    function updateVoiceButtonUI() {
+      const h = HEROINES[currentHeroIdx];
+      const t = COPY[currentLang];
+      const btn = document.getElementById('btn-play-voice');
+      const badge = document.getElementById('voice-coming-badge');
+      const icon = document.getElementById('voice-btn-icon');
+      const lbl = document.getElementById('voice-btn-label');
+      if (!btn || !badge) return;
+      if (VOICE_MAP[h.id]) {
+        btn.classList.remove('hidden');
+        badge.classList.add('hidden');
+        const playing = activeVoiceAudio && activeVoiceHeroId === h.id && !activeVoiceAudio.paused;
+        icon.textContent = playing ? '⏹' : '🔊';
+        lbl.textContent = playing ? t.voiceStop : t.voicePlay;
+        btn.className = playing
+          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-[10px] font-black shadow-sm transition cursor-pointer'
+          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-300/95 hover:bg-amber-200 text-slate-950 text-[10px] font-black shadow-sm transition cursor-pointer';
+      } else {
+        btn.classList.add('hidden');
+        badge.classList.remove('hidden');
+        badge.textContent = t.voiceSoon;
+      }
+    }
+
+    function toggleHeroVoice() {
+      const h = HEROINES[currentHeroIdx];
+      const src = VOICE_MAP[h.id];
+      if (!src) return;
+      if (activeVoiceAudio && activeVoiceHeroId === h.id && !activeVoiceAudio.paused) {
+        stopHeroVoice();
+        return;
+      }
+      stopHeroVoice();
+      const audio = new Audio(src);
+      activeVoiceAudio = audio;
+      activeVoiceHeroId = h.id;
+      audio.onended = () => {
+        if (activeVoiceAudio === audio) { activeVoiceAudio = null; activeVoiceHeroId = 0; updateVoiceButtonUI(); }
+      };
+      audio.onerror = () => {
+        if (activeVoiceAudio === audio) { activeVoiceAudio = null; activeVoiceHeroId = 0; updateVoiceButtonUI(); }
+      };
+      audio.play().then(updateVoiceButtonUI).catch(() => stopHeroVoice());
+      updateVoiceButtonUI();
+    }
+
+    function setMotionVariant(idx) {
+      currentMotionIdx = idx;
+      updateStage(false);
+    }
     const FAV_HERO_KEY = 'hsgs_fav_hero_v1';
     const FEATURED_PAIR_NUMS = [1, 3, 4];
 
@@ -1353,39 +1653,84 @@
       const isJa = currentLang === 'ja';
       applyThemeColors(h.colors);
 
-      const mainImg = document.getElementById('stage-main-img');
-      const subImg = document.getElementById('stage-sub-img');
-      const closeupSrc = `./assets/heroines/closeup_${h.pad}.webp`;
-      const fullSrc = `./assets/heroines/full_${h.pad}.webp`;
-      const targetMainSrc = currentViewMode === 'closeup' ? closeupSrc : fullSrc;
-      const targetSubSrc = currentViewMode === 'closeup' ? fullSrc : closeupSrc;
+      const motions = MOTION_MAP[h.id] || [];
+      const hasMotion = motions.length > 0;
+      if (currentViewMode === 'motion' && !hasMotion) {
+        currentViewMode = 'closeup';
+      }
+      if (activeVoiceHeroId && activeVoiceHeroId !== h.id) {
+        stopHeroVoice();
+      }
 
-      if (animate) {
-        mainImg.classList.add('switching');
-        setTimeout(() => {
+      const mainImg = document.getElementById('stage-main-img');
+      const mainVideo = document.getElementById('stage-main-video');
+      const varBar = document.getElementById('motion-variant-bar');
+      const subImg = document.getElementById('stage-sub-img');
+      const closeupSrc = `./assets/heroines/closeup_${h.pad}.webp?v=4`;
+      const fullSrc = `./assets/heroines/full_${h.pad}.webp?v=4`;
+      const targetMainSrc = currentViewMode === 'full' ? fullSrc : closeupSrc;
+      const targetSubSrc = currentViewMode === 'full' ? closeupSrc : fullSrc;
+
+      if (currentViewMode === 'motion' && hasMotion) {
+        const mv = motions[currentMotionIdx % motions.length];
+        mainImg.classList.add('hidden');
+        mainVideo.classList.remove('hidden');
+        if (mainVideo.dataset.activeSrc !== mv.src) {
+          mainVideo.dataset.activeSrc = mv.src;
+          mainVideo.poster = mv.poster;
+          mainVideo.src = mv.src;
+          mainVideo.load();
+        }
+        mainVideo.play().catch(() => {});
+        varBar.classList.remove('hidden');
+        varBar.innerHTML = motions.map((m, i) => {
+          const on = i === (currentMotionIdx % motions.length);
+          return `<button type="button" onclick="setMotionVariant(${i})" class="px-2.5 py-1 rounded-full transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950' : 'text-white/80 hover:text-white'}">${isJa ? m.labelJa : m.labelEn}</button>`;
+        }).join('') + `<a href="./video.html" class="px-2 py-1 text-amber-200 hover:text-white whitespace-nowrap">${isJa ? 'もっと見る→' : 'More→'}</a>`;
+      } else {
+        mainVideo.pause();
+        mainVideo.classList.add('hidden');
+        varBar.classList.add('hidden');
+        mainImg.classList.remove('hidden');
+        if (animate) {
+          mainImg.classList.add('switching');
+          setTimeout(() => {
+            mainImg.src = targetMainSrc;
+            mainImg.alt = `${h.no} ${isJa ? h.nameJa : h.nameEn}`;
+            mainImg.onload = () => mainImg.classList.remove('switching');
+            setTimeout(() => mainImg.classList.remove('switching'), 120);
+          }, 120);
+        } else {
           mainImg.src = targetMainSrc;
           mainImg.alt = `${h.no} ${isJa ? h.nameJa : h.nameEn}`;
-          mainImg.onload = () => mainImg.classList.remove('switching');
-          setTimeout(() => mainImg.classList.remove('switching'), 120);
-        }, 120);
-      } else {
-        mainImg.src = targetMainSrc;
-        mainImg.alt = `${h.no} ${isJa ? h.nameJa : h.nameEn}`;
+        }
       }
 
       subImg.src = targetSubSrc;
-      document.getElementById('stage-sub-label').textContent = currentViewMode === 'closeup' ? t.subToFull : t.subToClose;
+      document.getElementById('stage-sub-label').textContent = currentViewMode === 'full' ? t.subToClose : t.subToFull;
 
       // View mode button active styling
       const btnClose = document.getElementById('btn-view-closeup');
       const btnFull = document.getElementById('btn-view-full');
-      if (currentViewMode === 'closeup') {
-        btnClose.className = 'px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition';
-        btnFull.className = 'px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition';
-      } else {
-        btnFull.className = 'px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition';
-        btnClose.className = 'px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition';
+      const btnMotion = document.getElementById('btn-view-motion');
+      const actCls = 'px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition';
+      const idleCls = 'px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition';
+      btnClose.className = currentViewMode === 'closeup' ? actCls : idleCls;
+      btnFull.className = currentViewMode === 'full' ? actCls : idleCls;
+      if (btnMotion) {
+        if (hasMotion) {
+          btnMotion.disabled = false;
+          btnMotion.title = isJa ? 'Google Flow 動くループを表示' : 'Play Google Flow motion loop';
+          btnMotion.className = currentViewMode === 'motion'
+            ? 'px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 shadow-sm transition font-black'
+            : idleCls;
+        } else {
+          btnMotion.disabled = true;
+          btnMotion.title = isJa ? '順次公開予定' : 'Coming soon';
+          btnMotion.className = 'px-2.5 sm:px-3 py-1 rounded-full text-white/35 cursor-not-allowed transition';
+        }
       }
+      updateVoiceButtonUI();
 
       // Text & Medallion
       document.getElementById('stage-watermark-no').textContent = h.no;
@@ -1422,7 +1767,7 @@
           const otherId = p.a === h.id ? p.b : p.a;
           const other = HEROINES.find(x => x.id === otherId);
           return `<button type="button" onclick="focusHeroPairs(${h.id})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/12 hover:bg-white/25 border border-white/20 text-[11px] font-bold text-white/95 transition cursor-pointer">
-            <img src="./assets/heroines/thumb_${other.pad}.webp?v=2" alt="${other.nameJa}" class="w-4 h-4 rounded-full object-cover" />
+            <img src="./assets/heroines/thumb_${other.pad}.webp?v=4" alt="${other.nameJa}" class="w-4 h-4 rounded-full object-cover" />
             <span>× ${isJa ? other.surnameJa : other.surnameEn}</span>
           </button>`;
         }).join('');
@@ -1484,8 +1829,8 @@
               </div>
               <div class="flex items-center gap-2.5 mb-2.5">
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=2" alt="${ha.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
-                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=2" alt="${hb.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=4" alt="${ha.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=4" alt="${hb.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">${isJa ? p.nameJa : p.nameEn}</h3>
@@ -1523,7 +1868,7 @@
                   onclick="selectHeroine(${idx}, true)"
                   class="dock-thumb ${isActive ? 'active' : ''} ${hiddenByFilter ? 'opacity-30' : 'opacity-95 hover:opacity-100'} shrink-0 w-[66px] lg:w-auto rounded-2xl p-1.5 bg-white/10 border ${isActive ? 'border-amber-300 bg-white/20' : 'border-white/15'} flex flex-col items-center text-center cursor-pointer">
             <div class="relative w-12 h-12 sm:w-13 sm:h-13 rounded-xl overflow-hidden bg-slate-900 mb-1">
-              <img src="./assets/heroines/thumb_${h.pad}.webp?v=2" alt="${h.nameJa}" class="w-full h-full object-cover" />
+              <img src="./assets/heroines/thumb_${h.pad}.webp?v=4" alt="${h.nameJa}" class="w-full h-full object-cover" />
               <span class="absolute top-0.5 left-0.5 text-[9px] font-black px-1 rounded bg-black/75 text-white">${h.no}</span>
             </div>
             <span class="text-[11px] font-extrabold text-white truncate w-full">${isJa ? h.surnameJa : h.surnameEn}</span>
@@ -1547,7 +1892,7 @@
                 <div class="w-6 h-6 shrink-0">${emblemSvg(h, 'rost')}</div>
               </div>
               <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2.5">
-                <img src="./assets/heroines/closeup_${h.pad}.webp" alt="${h.nameJa}" loading="lazy"
+                <img src="./assets/heroines/closeup_${h.pad}.webp?v=4" alt="${h.nameJa}" loading="lazy"
                      class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
               </div>
               <div class="font-extrabold text-sm text-slate-900 leading-snug">${isJa ? h.nameJa : h.nameEn}</div>
@@ -1616,8 +1961,8 @@
       const h = HEROINES[currentHeroIdx];
       const isJa = currentLang === 'ja';
       const src = currentViewMode === 'closeup'
-        ? `./assets/heroines/closeup_${h.pad}.webp`
-        : `./assets/heroines/full_${h.pad}.webp`;
+        ? `./assets/heroines/closeup_${h.pad}.webp?v=4`
+        : `./assets/heroines/full_${h.pad}.webp?v=4`;
       const caption = `${h.no} ${isJa ? h.nameJa : h.nameEn} — ${isJa ? h.catchphraseJa : h.catchphraseEn}`;
       openLightbox(src, caption);
     }
@@ -1628,6 +1973,43 @@
       lb.classList.remove('flex');
     }
 
+    /* About (Project Intro) Modal */
+    function renderAbout() {
+      const t = COPY[currentLang];
+      document.getElementById('about-title').textContent = t.aboutTitle;
+      document.getElementById('about-close-lbl').textContent = t.aboutClose;
+      document.getElementById('about-cta-close').textContent = t.aboutClose;
+      document.getElementById('about-zoom-lbl').textContent = t.aboutZoom;
+      document.getElementById('about-cta-game').textContent = t.aboutCtaGame;
+      document.getElementById('about-lead').textContent = t.aboutLead;
+      document.getElementById('about-note').textContent = t.aboutNote;
+      document.getElementById('about-items').innerHTML = t.aboutItems.map(([ic, ti, de]) => `
+        <div class="flex items-start gap-2.5 rounded-2xl bg-white border border-amber-100 px-3 py-2.5">
+          <span class="w-9 h-9 shrink-0 rounded-xl bg-amber-50 flex items-center justify-center text-lg">${ic}</span>
+          <div class="min-w-0">
+            <div class="text-[13px] font-black text-slate-900">${ti}</div>
+            <p class="text-xs text-slate-600 leading-relaxed mt-0.5">${de}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    function openAbout() {
+      const m = document.getElementById('about-modal');
+      const img = document.getElementById('about-img');
+      if (!img.getAttribute('src')) img.src = img.dataset.src;
+      renderAbout();
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAbout() {
+      const m = document.getElementById('about-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
     /* Language Toggle */
     function setLang(lang) {
       currentLang = lang;
@@ -1636,12 +2018,21 @@
 
       const textBindings = [
         ['pc-topbar-sub', 'pcTopbarSub'],
+        ['nav-about', 'navAbout'],
+        ['mnav-about', 'mnavAbout'],
+        ['footer-about', 'footerAbout'],
         ['nav-showcase', 'navShowcase'],
         ['nav-gallery', 'navGallery'],
         ['nav-pairs', 'navPairs'],
+        ['nav-video', 'navVideo'],
+        ['nav-live', 'navLive'],
+        ['nav-making', 'navMaking'],
         ['nav-roster', 'navRoster'],
         ['nav-game', 'navGame'],
         ['mnav-showcase', 'mnavShowcase'],
+        ['mnav-video', 'mnavVideo'],
+        ['mnav-live', 'mnavLive'],
+        ['mnav-making', 'mnavMaking'],
         ['mnav-gallery', 'mnavGallery'],
         ['mnav-pairs', 'mnavPairs'],
         ['mnav-game', 'mnavGame'],
@@ -1658,6 +2049,7 @@
         ['desc-booth', 'descBooth'],
         ['desc-gumroad', 'descGumroad'],
         ['desc-x', 'descX'],
+        ['desc-note', 'descNote'],
         ['girls-heading', 'girlsHeading'],
         ['girls-sub', 'girlsSub'],
         ['role-hizuki', 'roleHizuki'],
@@ -1668,6 +2060,19 @@
         ['stage-kicker', 'stageKicker'],
         ['lbl-closeup', 'lblCloseup'],
         ['lbl-full', 'lblFull'],
+        ['lbl-motion', 'lblMotion'],
+        ['lineup-badge', 'lineupBadge'],
+        ['lineup-title', 'lineupTitle'],
+        ['lineup-desc', 'lineupDesc'],
+        ['lineup-zoom-lbl', 'lineupZoom'],
+        ['pages-hub-title', 'pagesHubTitle'],
+        ['pages-hub-desc', 'pagesHubDesc'],
+        ['hub-video-title', 'hubVideoTitle'],
+        ['hub-video-desc', 'hubVideoDesc'],
+        ['hub-live-title', 'hubLiveTitle'],
+        ['hub-live-desc', 'hubLiveDesc'],
+        ['hub-making-title', 'hubMakingTitle'],
+        ['hub-making-desc', 'hubMakingDesc'],
         ['stage-voice-label', 'voiceLabel'],
         ['lbl-spec-job', 'lblJob'],
         ['lbl-spec-charm', 'lblCharm'],
@@ -1707,6 +2112,7 @@
 
       document.getElementById('lbl-auto').textContent = autoPlayTimer ? t.lblAutoOn : t.lblAutoOff;
       document.getElementById('footer-note').innerHTML = t.footerNote;
+      renderAbout();
 
       const btnJa = document.getElementById('btn-ja');
       const btnEn = document.getElementById('btn-en');
@@ -1762,6 +2168,9 @@
 
     document.getElementById('btn-view-closeup').addEventListener('click', () => setViewMode('closeup'));
     document.getElementById('btn-view-full').addEventListener('click', () => setViewMode('full'));
+    document.getElementById('btn-view-motion').addEventListener('click', () => {
+      if (MOTION_MAP[HEROINES[currentHeroIdx].id]) setViewMode('motion');
+    });
     document.getElementById('btn-swap-preview').addEventListener('click', () => {
       setViewMode(currentViewMode === 'closeup' ? 'full' : 'closeup');
     });
@@ -1793,6 +2202,12 @@
       });
     });
 
+    document.getElementById('btn-about-close').addEventListener('click', closeAbout);
+    document.getElementById('about-cta-close').addEventListener('click', closeAbout);
+    document.getElementById('about-modal').addEventListener('click', (e) => { if (e.target.id === 'about-modal') closeAbout(); });
+    document.getElementById('about-img-btn').addEventListener('click', () => {
+      openLightbox('./assets/gallery/hsgs_project_intro.webp?v=4', COPY[currentLang].aboutTitle);
+    });
     document.getElementById('btn-lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('lightbox').addEventListener('click', (e) => {
       if (e.target.id === 'lightbox' || e.target.parentElement.id === 'lightbox') closeLightbox();
@@ -1800,6 +2215,10 @@
     document.addEventListener('keydown', (e) => {
       const lbOpen = !document.getElementById('lightbox').classList.contains('hidden');
       if (lbOpen && e.key === 'Escape') { closeLightbox(); return; }
+      if (!document.getElementById('about-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeAbout();
+        return;
+      }
       if (!lbOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
         selectHeroine(currentHeroIdx + (e.key === 'ArrowRight' ? 1 : -1), true);
@@ -1812,6 +2231,8 @@
       currentHeroIdx = initFavId - 1;
     }
     updateStage(false);
+    renderAbout();
+    if (location.hash === '#about' || new URLSearchParams(location.search).get('about') === '1') openAbout();
   </script>
 </body>
 </html>
