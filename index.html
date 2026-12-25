@@ -164,6 +164,16 @@
     </div>
   </div>
 
+  <!-- Mobile Sticky Quick-Jump Bar (1 clean row, hidden on PC) -->
+  <nav aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
+    <div class="max-w-md mx-auto px-3 py-2 grid grid-cols-4 gap-1.5 text-[11px] font-extrabold text-center">
+      <a href="#showcase-section" id="mnav-showcase" class="py-1.5 rounded-full bg-rose-50 text-rose-700 whitespace-nowrap">✨ 図鑑</a>
+      <a href="#gallery-section" id="mnav-gallery" class="py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📖 4コマ</a>
+      <a href="#pairs-section" id="mnav-pairs" class="py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">💞 ペア</a>
+      <a href="./game.html" id="mnav-game" class="py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-xs">🎮 ゲーム</a>
+    </div>
+  </nav>
+
   <!-- Main Container: Mobile = max-w-md (448px) clean single column | PC (lg+) = max-w-[1480px] Luxury 12-col Wide Split -->
   <main class="max-w-md lg:max-w-[1480px] mx-auto px-4 sm:px-5 lg:px-8 py-6 sm:py-9 lg:py-8">
 
@@ -349,8 +359,8 @@
               </button>
             </div>
             <a href="./game.html" id="mobile-game-pill"
-               class="mt-3 flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:brightness-110 text-white text-xs font-extrabold shadow-sm transition">
-              🎮 無料で遊ぶ：相性診断＆ミニノベル
+               class="mt-3 flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-300 via-rose-400 to-pink-400 hover:brightness-105 text-slate-950 text-xs font-black shadow-sm transition">
+              🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
               📚 応援アーカイブ：『週刊ハニー＆スパイス』Vol.01〜Vol.05 Christmas Special ほか順次保管中
@@ -377,7 +387,7 @@
           <!-- Stage Top Controls Bar -->
           <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-7 pt-4 sm:pt-5">
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-amber-200">
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-amber-200">
                 <span class="w-2 h-2 rounded-full bg-amber-400 voice-dot"></span>
                 <span id="stage-kicker">HSGs HEROINE SPOTLIGHT</span>
               </span>
@@ -411,7 +421,7 @@
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end px-4 sm:px-6 lg:px-7 pt-3 lg:pt-2 gap-4 lg:gap-5">
 
             <!-- Heroine Portrait Display (First on Mobile inside stage for visual impact, Right 7 cols on PC) -->
-            <div class="order-1 lg:order-2 lg:col-span-7 relative flex items-end justify-center h-[430px] sm:h-[510px] lg:h-[630px] xl:h-[680px]">
+            <div class="order-1 lg:order-2 lg:col-span-7 relative flex items-end justify-center h-[360px] sm:h-[460px] lg:h-[620px] xl:h-[670px]">
               <!-- Ambient Glow Orb Behind Character -->
               <div class="absolute inset-x-8 bottom-6 top-10 rounded-full blur-3xl opacity-45 pointer-events-none"
                    style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
@@ -425,7 +435,7 @@
 
               <!-- Floating Secondary Sub-Preview Card (Shows Full Body when in Close-Up, or Close-Up when in Full Body!) -->
               <button id="btn-swap-preview" type="button"
-                      class="group absolute bottom-3 right-1 sm:right-3 z-20 w-20 h-28 sm:w-24 sm:h-32 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
+                      class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-22 sm:h-30 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
                 <img id="stage-sub-img" src="./assets/heroines/full_01.webp" alt="全身プレビュー" class="w-full h-full object-cover object-top opacity-95 group-hover:opacity-100 transition" />
                 <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-xs">
                   👗 全身へ切替
@@ -508,13 +518,17 @@
                 </div>
               </div>
 
-              <!-- Quick Actions: Play Heroine Mini-Novel & Jump to Her Pairs -->
-              <div class="mt-3 flex flex-wrap items-center gap-2">
+              <!-- Quick Actions: Clean Primary CTA + Favorite Toggle + Related Pair Chips -->
+              <div class="mt-3.5 flex flex-wrap items-center gap-2">
                 <a id="stage-novel-link" href="./game.html?mode=novel&hero=1"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 hover:brightness-110 text-slate-950 text-xs font-black shadow-md transition">
-                  💬 <span id="lbl-stage-novel">この子のミニノベルであそぶ</span>
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow-md transition">
+                  💬 <span id="lbl-stage-novel">ミニノベルであそぶ</span>
                 </a>
-                <div id="stage-pair-chips" class="flex flex-wrap items-center gap-1.5"></div>
+                <button id="btn-stage-fav" type="button"
+                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-xs transition cursor-pointer">
+                  🤍 <span id="lbl-stage-fav">推しにする</span>
+                </button>
+                <div id="stage-pair-chips" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-0.5"></div>
               </div>
             </div>
           </div>
@@ -634,18 +648,22 @@
                   </p>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-2.5 sm:pl-[62px]">
+              <div class="grid grid-cols-2 gap-2.5 sm:pl-[62px]">
                 <a href="./game.html?mode=quiz" id="lab-cta-quiz"
-                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 hover:brightness-110 text-slate-950 text-xs font-black shadow-md transition">
-                  💘 10ヒロイン相性診断
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow-md transition">
+                  💘 相性診断
                 </a>
                 <a href="./game.html?mode=novel" id="lab-cta-novel"
-                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold shadow-md transition">
-                  💬 おしゃべりノベル
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/14 hover:bg-white/24 border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                  💬 ミニノベル
                 </a>
                 <a href="./game.html?mode=pair" id="lab-cta-pair"
-                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white text-xs font-extrabold shadow-md transition">
-                  🎀 14ペア掛け合い劇場
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/14 hover:bg-white/24 border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                  🎀 14ペア劇場
+                </a>
+                <a href="./game.html?mode=cafe" id="lab-cta-cafe"
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/14 hover:bg-white/24 border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                  ☕ カフェ会話
                 </a>
               </div>
             </div>
@@ -655,31 +673,39 @@
     </section>
 
     <!-- =======================================================================
-         ALL 14 CUTE PAIR COMPATIBILITY & 4-KOMA PREVIEW MAP
+         ALL 14 CUTE PAIR COMPATIBILITY & 4-KOMA PREVIEW MAP (Compact 3 + Expand!)
          ======================================================================= -->
-    <section id="pairs-section" class="mt-8 lg:mt-12">
-      <div class="glass-card rounded-3xl p-5 sm:p-6 lg:p-7">
+    <section id="pairs-section" class="mt-10 lg:mt-14">
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
           <div>
-            <span class="text-[11px] font-extrabold tracking-widest uppercase text-fuchsia-600">CUTE PAIR MAP &amp; 4-KOMA PREVIEWS</span>
-            <h2 id="pairs-heading" class="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">
-              💞 可愛いペア相性＆4コマ予告マップ（全14ペア）
+            <span class="text-[11px] font-extrabold tracking-widest uppercase text-rose-400">CUTE PAIR MAP &amp; 4-KOMA PREVIEWS</span>
+            <h2 id="pairs-heading" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+              💞 可愛いペア相性マップ
             </h2>
-            <p id="pairs-sub" class="text-xs sm:text-sm text-slate-500 mt-1">
-              推しのヒロインをタップして仲良しコンビを絞り込めます！各カードからそのまま掛け合い劇場であそべます🎀
+            <p id="pairs-sub" class="text-[13px] sm:text-sm text-slate-500 mt-1 leading-relaxed">
+              おすすめ3ペアをピックアップ中！ヒロインで絞り込むか、全14ペアをひらいてみてね🎀
             </p>
           </div>
           <a href="./game.html?mode=pair" id="pairs-play-all"
-             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-500 hover:brightness-110 text-white text-xs font-black shadow-md transition">
+             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-400 hover:brightness-105 text-white text-xs font-extrabold shadow-sm transition">
             🎭 全14ペア劇場へ
           </a>
         </div>
 
-        <!-- Heroine Filter Bar -->
-        <div id="portal-pair-filter" class="flex flex-wrap gap-1.5 mb-5"></div>
+        <!-- Heroine Filter Bar (1-row swipe on mobile, wrap on PC) -->
+        <div id="portal-pair-filter" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-4"></div>
 
         <!-- Pair Cards Grid -->
-        <div id="portal-pairs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+        <div id="portal-pairs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Expand / Collapse Button -->
+        <div id="portal-pairs-toggle-wrap" class="mt-5 text-center">
+          <button id="btn-pairs-toggle" type="button"
+                  class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[13px] sm:text-xs font-extrabold shadow-xs transition cursor-pointer">
+            ✨ ほかの11ペアをすべて見る（全14組）
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1077,7 +1103,11 @@
         navPairs: '💞 14ペア相性マップ',
         navRoster: '🎀 全10メンバー一覧',
         navGame: '🎮 ミニゲーム',
-        mobileGamePill: '🎮 無料で遊ぶ：相性診断＆ミニノベル',
+        mnavShowcase: '✨ 図鑑',
+        mnavGallery: '📖 4コマ',
+        mnavPairs: '💞 ペア',
+        mnavGame: '🎮 ゲーム',
+        mobileGamePill: '🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）',
         pcTopbarPolicy: 'AI生成作品・オリジナル成人キャラ（全年齢）',
         unitBadge: 'キャラユニット：HSGs',
         brandTitle: 'ハニースパイス',
@@ -1109,7 +1139,11 @@
         lblCharm: '✨ チャーム：',
         lblFav: '☕ 好物：',
         lblKohaneMemo: '🍯 看板娘・緋月のひとこと紹介',
-        lblStageNovel: 'この子のミニノベルであそぶ',
+        lblStageNovel: 'ミニノベルであそぶ',
+        lblStageFavAdd: '推しにする',
+        lblStageFavOn: '推し中',
+        favAddedToast: '推しに設定しました💖 次回から最初に出るよ！',
+        favRemovedToast: '推し設定を解除しました',
         dockTitle: '🎀 メンバーをタップして特大ビジュアル切替（全10名）',
         galKicker: 'FREE CREATIVE GALLERY',
         galHeading: '🍯 SNSで無料公開中！日常4コマ＆イラストギャラリー',
@@ -1124,14 +1158,17 @@
         worldZoomLbl: '🔍 高画質で拡大',
         labBadge: '● NOW PLAYABLE! · HSGs INTERACTIVE LAB',
         labTitle: '緋月＆全10ヒロインと無料で遊べるミニゲーム公開中！',
-        labDesc: 'ブラウザでそのまま遊べる「10ヒロイン相性診断クイズ」＆分岐会話「おしゃべりミニノベル」がプレイできます！全10個のクリアエンブレムを集めよう🍯✨',
-        labCtaQuiz: '💘 10ヒロイン相性診断',
-        labCtaNovel: '💬 おしゃべりノベル',
-        labCtaPair: '🎀 14ペア掛け合い劇場',
-        pairsHeading: '💞 可愛いペア相性＆4コマ予告マップ（全14ペア）',
-        pairsSub: '推しのヒロインをタップして仲良しコンビを絞り込めます！各カードからそのまま掛け合い劇場であそべます🎀',
+        labDesc: '相性診断・10人ミニノベル・14ペア劇場・タップ会話カフェの4モードが無料で遊べます！エンブレム＆スタンプを集めよう🍯✨',
+        labCtaQuiz: '💘 相性診断',
+        labCtaNovel: '💬 ミニノベル',
+        labCtaPair: '🎀 14ペア劇場',
+        labCtaCafe: '☕ カフェ会話',
+        pairsHeading: '💞 可愛いペア相性マップ',
+        pairsSub: 'おすすめ3ペアをピックアップ中！ヒロインで絞り込むか、全14ペアをひらいてみてね🎀',
         pairsPlayAll: '🎭 全14ペア劇場へ',
-        pairCardPlay: '🎭 掛け合い劇場であそぶ →',
+        pairsExpand: '✨ ほかの11ペアをすべて見る（全14組）',
+        pairsCollapse: '▲ おすすめ3ペアにたたむ',
+        pairCardPlay: '🎭 劇場で見る →',
         rosterNovelCta: '💬 ノベル',
         rosterHeading: '🎀 ハニスパガールズ（HSGs）全10メンバー図鑑',
         rosterHint: 'カードをクリックすると上の特大ステージに切り替わります✨',
@@ -1145,7 +1182,11 @@
         navPairs: '💞 14 Pair Map',
         navRoster: '🎀 All 10 Members',
         navGame: '🎮 Mini Games',
-        mobileGamePill: '🎮 Play Free: Quiz & Mini Visual Novel',
+        mnavShowcase: '✨ Cast',
+        mnavGallery: '📖 Comic',
+        mnavPairs: '💞 Pairs',
+        mnavGame: '🎮 Play',
+        mobileGamePill: '🎮 Free Mini-Games: Quiz, Novel, Pairs & Café',
         pcTopbarPolicy: 'AI-Generated Works · Original Adult Characters (All Ages)',
         unitBadge: 'Unit: HSGs',
         brandTitle: 'Honey & Spice',
@@ -1177,7 +1218,11 @@
         lblCharm: '✨ Charm:',
         lblFav: '☕ Favorites:',
         lblKohaneMemo: '🍯 Mascot Hizuki\'s Note',
-        lblStageNovel: 'Play Her Mini-Novel',
+        lblStageNovel: 'Play Mini-Novel',
+        lblStageFavAdd: 'Favorite',
+        lblStageFavOn: 'Favorited',
+        favAddedToast: 'Saved as your fave 💖 She\'ll greet you first!',
+        favRemovedToast: 'Favorite cleared',
         dockTitle: '🎀 Tap a heroine to switch the Jumbo Showcase (All 10)',
         galKicker: 'FREE CREATIVE GALLERY',
         galHeading: '🍯 Free on SNS! Everyday 4-Koma Comic & Art Gallery',
@@ -1192,14 +1237,17 @@
         worldZoomLbl: '🔍 Zoom HD',
         labBadge: '● NOW PLAYABLE! · HSGs INTERACTIVE LAB',
         labTitle: 'Free Browser Mini-Games With All 10 HSGs Heroines!',
-        labDesc: 'Play the "10-Heroine Compatibility Quiz" and the branching "Mini Visual Novel" right in your browser — collect all 10 cleared emblems! 🍯✨',
-        labCtaQuiz: '💘 Compatibility Quiz',
-        labCtaNovel: '💬 Mini Visual Novel',
-        labCtaPair: '🎀 14-Pair Theater',
-        pairsHeading: '💞 Cute Pair Compatibility & 4-Koma Map (All 14)',
-        pairsSub: 'Filter by heroine to discover her best duos — jump straight into the dual-portrait Pair Theater! 🎀',
-        pairsPlayAll: '🎭 Open Pair Theater',
-        pairCardPlay: '🎭 Watch Skit →',
+        labDesc: 'Enjoy 4 free browser modes: Compatibility Quiz, 10-Heroine Visual Novel, 14-Pair Theater, and Tap Café Chat! 🍯✨',
+        labCtaQuiz: '💘 Quiz',
+        labCtaNovel: '💬 Mini-Novel',
+        labCtaPair: '🎀 Pair Theater',
+        labCtaCafe: '☕ Café Chat',
+        pairsHeading: '💞 Cute Pair Map',
+        pairsSub: 'Showing 3 featured duos — filter by heroine or expand all 14 pairs! 🎀',
+        pairsPlayAll: '🎭 Pair Theater',
+        pairsExpand: '✨ View all 14 cute pairs',
+        pairsCollapse: '▲ Collapse to featured 3',
+        pairCardPlay: '🎭 Watch →',
         rosterNovelCta: '💬 Novel',
         rosterHeading: '🎀 Honey & Spice Girls (HSGs) — Full 10-Heroine Roster',
         rosterHint: 'Click any heroine card to spotlight her on the Jumbo Stage above✨',
@@ -1211,8 +1259,83 @@
     let currentLang = 'ja';
     let currentHeroIdx = 0;
     let currentViewMode = 'closeup'; // 'closeup' | 'full'
+    const FAV_HERO_KEY = 'hsgs_fav_hero_v1';
+    const FEATURED_PAIR_NUMS = [1, 3, 4];
+
+    function getTimeGreeting(isJa) {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 11) {
+        return {
+          label: isJa ? '☀️ おはようメモ' : '☀️ Morning Note',
+          text: isJa
+            ? 'おはようっ！ 今日いちばん最初の「おはよう」、私がもらっちゃったね♡'
+            : 'Good morning! Looks like I got your very first greeting today ♡'
+        };
+      }
+      if (hr >= 11 && hr < 17) {
+        return {
+          label: isJa ? '☕ ひるやすみメモ' : '☕ Afternoon Note',
+          text: isJa
+            ? 'おつかれさま〜！ いちごミルク飲みながら、ちょっとだけ休憩してく？'
+            : 'Hey there! Take a cozy break with me and some strawberry milk?'
+        };
+      }
+      if (hr >= 17 && hr < 22) {
+        return {
+          label: isJa ? '🌆 ゆうがたメモ' : '🌆 Evening Note',
+          text: isJa
+            ? '今日もおつかれさま！ 残りの時間、ゆるっと私とおしゃべりしよっ🍯'
+            : 'Great work today! Spend a relaxing evening chatting with me 🍯'
+        };
+      }
+      return {
+        label: isJa ? '🌙 よふかしメモ' : '🌙 Late-Night Note',
+        text: isJa
+          ? 'こんな時間まで起きてるの？ 私も通知待ってたからおあいこだね♡'
+          : 'Still awake this late? I was waiting for you too, so we\'re even ♡'
+      };
+    }
+
+    function loadFavHeroId() {
+      try {
+        const v = parseInt(localStorage.getItem(FAV_HERO_KEY) || '0', 10);
+        return (v >= 1 && v <= 10) ? v : 0;
+      } catch (e) { return 0; }
+    }
+
+    function toggleFavHero() {
+      const h = HEROINES[currentHeroIdx];
+      const cur = loadFavHeroId();
+      const t = COPY[currentLang];
+      try {
+        if (cur === h.id) {
+          localStorage.removeItem(FAV_HERO_KEY);
+          showToast(t.favRemovedToast);
+        } else {
+          localStorage.setItem(FAV_HERO_KEY, String(h.id));
+          showToast(t.favAddedToast);
+        }
+      } catch (e) {}
+      updateFavButton();
+    }
+
+    function updateFavButton() {
+      const btn = document.getElementById('btn-stage-fav');
+      if (!btn) return;
+      const h = HEROINES[currentHeroIdx];
+      const isFav = loadFavHeroId() === h.id;
+      const t = COPY[currentLang];
+      btn.innerHTML = isFav
+        ? `💖 <span id="lbl-stage-fav">${t.lblStageFavOn}</span>`
+        : `🤍 <span id="lbl-stage-fav">${t.lblStageFavAdd}</span>`;
+      btn.className = isFav
+        ? 'inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-rose-500/90 hover:bg-rose-500 border border-rose-200/80 text-white text-xs font-black shadow-md transition cursor-pointer'
+        : 'inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-xs transition cursor-pointer';
+    }
+
     let activeCohort = 'all';
     let pairFilterHero = 0; // 0 = all 14
+    let pairsExpanded = false;
     let autoPlayTimer = null;
     let toastTimer = null;
 
@@ -1279,11 +1402,20 @@
       document.getElementById('stage-job').textContent = isJa ? h.jobJa : h.jobEn;
       document.getElementById('stage-charm').textContent = isJa ? h.charmJa : h.charmEn;
       document.getElementById('stage-fav').textContent = isJa ? h.favJa : h.favEn;
-      document.getElementById('stage-diary').textContent = isJa ? h.diaryJa : h.diaryEn;
+      const memoEl = document.getElementById('lbl-kohane-memo');
+      if (h.id === 1) {
+        const tg = getTimeGreeting(isJa);
+        if (memoEl) memoEl.textContent = `🍯 ${tg.label}`;
+        document.getElementById('stage-diary').textContent = tg.text;
+      } else {
+        if (memoEl) memoEl.textContent = t.lblKohaneMemo;
+        document.getElementById('stage-diary').textContent = isJa ? h.diaryJa : h.diaryEn;
+      }
       document.getElementById('stage-novel-link').href = `./game.html?mode=novel&hero=${h.id}`;
+      updateFavButton();
 
-      // Related Pair Chips for active heroine
-      const relPairs = PAIRS.filter(p => p.a === h.id || p.b === h.id);
+      // Related Pair Chips for active heroine (up to 3 clean chips)
+      const relPairs = PAIRS.filter(p => p.a === h.id || p.b === h.id).slice(0, 3);
       const chipsEl = document.getElementById('stage-pair-chips');
       if (chipsEl) {
         chipsEl.innerHTML = relPairs.map(p => {
@@ -1318,49 +1450,60 @@
       const t = COPY[currentLang];
       const fBar = document.getElementById('portal-pair-filter');
       const grid = document.getElementById('portal-pairs-grid');
+      const toggleWrap = document.getElementById('portal-pairs-toggle-wrap');
+      const toggleBtn = document.getElementById('btn-pairs-toggle');
       if (!fBar || !grid) return;
 
-      const allBtn = `<button type="button" onclick="setPortalPairFilter(0)" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${pairFilterHero === 0 ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-rose-50'}">ALL 14</button>`;
+      const allBtn = `<button type="button" onclick="setPortalPairFilter(0)" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pairFilterHero === 0 ? 'bg-rose-500 text-white shadow-xs' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">${isJa ? 'おすすめ / 全14' : 'Featured / 14'}</button>`;
       const hBtns = HEROINES.map(h => {
         const on = pairFilterHero === h.id;
-        return `<button type="button" onclick="setPortalPairFilter(${h.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${on ? 'bg-rose-500 text-white border-rose-500 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
+        return `<button type="button" onclick="setPortalPairFilter(${h.id})" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-600 border-rose-100 hover:border-rose-300 hover:bg-rose-50/60'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
       }).join('');
       fBar.innerHTML = allBtn + hBtns;
 
-      const list = PAIRS.filter(p => pairFilterHero === 0 || p.a === pairFilterHero || p.b === pairFilterHero);
+      let list;
+      if (pairFilterHero === 0) {
+        list = pairsExpanded ? PAIRS : PAIRS.filter(p => FEATURED_PAIR_NUMS.includes(p.num));
+        if (toggleWrap) toggleWrap.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.textContent = pairsExpanded ? t.pairsCollapse : t.pairsExpand;
+      } else {
+        list = PAIRS.filter(p => p.a === pairFilterHero || p.b === pairFilterHero);
+        if (toggleWrap) toggleWrap.classList.add('hidden');
+      }
+
       grid.innerHTML = list.map(p => {
         const ha = HEROINES.find(x => x.id === p.a);
         const hb = HEROINES.find(x => x.id === p.b);
         return `
-          <article style="background: linear-gradient(135deg, ${ha.colors.main}10 0%, #ffffff 52%, ${hb.colors.main}10 100%); border-top: 3px solid ${ha.colors.main};"
-                   class="rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+          <article style="background: linear-gradient(155deg, #ffffff 0%, ${ha.colors.main}0d 100%); border-top: 3px solid ${ha.colors.main};"
+                   class="rounded-2xl p-4 sm:p-5 border border-rose-100/90 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-900 text-white">PAIR ${String(p.num).padStart(2, '0')}</span>
-                <span class="text-[10px] font-bold text-slate-500">${isJa ? p.catJa : p.catEn}</span>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70">PAIR ${String(p.num).padStart(2, '0')}</span>
+                <span class="text-[11px] font-semibold text-slate-400">${isJa ? p.catJa : p.catEn}</span>
               </div>
-              <div class="flex items-center gap-2.5 mb-2">
+              <div class="flex items-center gap-2.5 mb-2.5">
                 <div class="flex items-center gap-1.5 shrink-0">
                   <img src="./assets/heroines/thumb_${ha.pad}.webp?v=2" alt="${ha.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                   <img src="./assets/heroines/thumb_${hb.pad}.webp?v=2" alt="${hb.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
-                  <h3 class="font-black text-sm text-slate-900 leading-snug">${isJa ? p.nameJa : p.nameEn}</h3>
-                  <p class="text-[11px] font-bold text-rose-500">${isJa ? `${ha.no} ${ha.surnameJa} × ${hb.no} ${hb.surnameJa}` : `${ha.no} ${ha.surnameEn} × ${hb.no} ${hb.surnameEn}`}</p>
+                  <h3 class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">${isJa ? p.nameJa : p.nameEn}</h3>
+                  <p class="text-xs font-bold text-rose-400">${isJa ? `${ha.no} ${ha.surnameJa} × ${hb.no} ${hb.surnameJa}` : `${ha.no} ${ha.surnameEn} × ${hb.no} ${hb.surnameEn}`}</p>
                 </div>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed mb-2">${isJa ? p.dynJa : p.dynEn}</p>
-              <p class="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-xl px-2.5 py-1.5 leading-snug">
+              <p class="text-[13px] sm:text-xs text-slate-600 leading-relaxed mb-2.5">${isJa ? p.dynJa : p.dynEn}</p>
+              <p class="text-xs text-amber-800/95 bg-amber-50/80 border border-amber-200/60 rounded-xl px-3 py-2 leading-relaxed">
                 📖 ${isJa ? p.komaJa : p.komaEn}
               </p>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60">
-              <div class="flex items-center gap-1">
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-rose-100/80">
+              <div class="flex items-center gap-1.5">
                 <span class="w-5 h-5 inline-block">${emblemSvg(ha, 'pp')}</span>
                 <span class="w-5 h-5 inline-block">${emblemSvg(hb, 'pp')}</span>
               </div>
               <a href="./game.html?mode=pair&pair=${p.num}"
-                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-extrabold shadow-xs transition">
+                 class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
                 ${t.pairCardPlay}
               </a>
             </div>
@@ -1411,9 +1554,9 @@
               <div class="text-[10px] font-bold text-rose-500 uppercase tracking-wider">${isJa ? h.nameEn : h.nameJa}</div>
               <div class="text-[11px] text-slate-500 mt-1.5 line-clamp-2">${isJa ? h.archetypeJa : h.archetypeEn}</div>
             </button>
-            <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" onclick="focusHeroPairs(${h.id})" class="text-[10px] font-bold text-fuchsia-600 hover:underline cursor-pointer">💞 ${isJa ? 'ペア' : 'Pairs'}</button>
-              <a href="./game.html?mode=novel&hero=${h.id}" class="text-[10px] font-extrabold text-rose-600 hover:bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200 transition">${t.rosterNovelCta} →</a>
+            <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+              <button type="button" onclick="focusHeroPairs(${h.id})" class="text-[11px] font-bold text-rose-500 hover:bg-rose-50 py-1.5 px-2.5 rounded-full transition cursor-pointer whitespace-nowrap">💞 ${isJa ? 'ペア' : 'Pairs'}</button>
+              <a href="./game.html?mode=novel&hero=${h.id}" class="text-[11px] font-extrabold text-slate-700 hover:text-rose-600 hover:bg-rose-50 py-1.5 px-2.5 rounded-full border border-rose-200/80 transition whitespace-nowrap">${t.rosterNovelCta} →</a>
             </div>
           </div>
         `;
@@ -1498,6 +1641,10 @@
         ['nav-pairs', 'navPairs'],
         ['nav-roster', 'navRoster'],
         ['nav-game', 'navGame'],
+        ['mnav-showcase', 'mnavShowcase'],
+        ['mnav-gallery', 'mnavGallery'],
+        ['mnav-pairs', 'mnavPairs'],
+        ['mnav-game', 'mnavGame'],
         ['mobile-game-pill', 'mobileGamePill'],
         ['pc-topbar-policy', 'pcTopbarPolicy'],
         ['unit-badge', 'unitBadge'],
@@ -1545,6 +1692,7 @@
         ['lab-cta-quiz', 'labCtaQuiz'],
         ['lab-cta-novel', 'labCtaNovel'],
         ['lab-cta-pair', 'labCtaPair'],
+        ['lab-cta-cafe', 'labCtaCafe'],
         ['pairs-heading', 'pairsHeading'],
         ['pairs-sub', 'pairsSub'],
         ['pairs-play-all', 'pairsPlayAll'],
@@ -1619,6 +1767,11 @@
     });
     document.getElementById('btn-auto-play').addEventListener('click', () => toggleAutoPlay());
     document.getElementById('btn-stage-zoom').addEventListener('click', openCurrentHeroLightbox);
+    document.getElementById('btn-stage-fav').addEventListener('click', toggleFavHero);
+    document.getElementById('btn-pairs-toggle').addEventListener('click', () => {
+      pairsExpanded = !pairsExpanded;
+      renderPairsSection();
+    });
     document.getElementById('btn-hero-prev').addEventListener('click', () => selectHeroine(currentHeroIdx - 1, true));
     document.getElementById('btn-hero-next').addEventListener('click', () => selectHeroine(currentHeroIdx + 1, true));
 
@@ -1653,7 +1806,11 @@
       }
     });
 
-    /* Initial Render */
+    /* Initial Render (Loads favorite heroine if saved!) */
+    const initFavId = loadFavHeroId();
+    if (initFavId >= 1 && initFavId <= HEROINES.length) {
+      currentHeroIdx = initFavId - 1;
+    }
     updateStage(false);
   </script>
 </body>

@@ -132,40 +132,57 @@
       z-index: 10;
     }
 
+    @keyframes cafeBounce {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.035) translateY(-8px); }
+      68% { transform: scale(0.99) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .cafe-bounce {
+      animation: cafeBounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .toast-enter { opacity: 1; transform: translate(-50%, 0); }
     .toast-leave { opacity: 0; transform: translate(-50%, 10px); pointer-events: none; }
   </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
 
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/80 backdrop-blur-md">
-    <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+  <!-- Sticky Top Bar: 2 clean rows on mobile (no tab clipping!), 1 row on md+ -->
+  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
+    <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <!-- Left: Back to Portal -->
       <a href="./index.html" id="nav-back"
-         class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition">
+         class="order-1 inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition whitespace-nowrap">
         <span>←</span>
         <span id="lbl-back">ポータルへ戻る</span>
       </a>
 
-      <!-- Center: Mode Switcher Tabs -->
-      <div class="inline-flex items-center rounded-full bg-slate-100/95 p-1 border border-slate-200/80 text-xs font-extrabold" role="tablist">
+      <!-- Center: Mode Switcher Tabs (4 equal columns on mobile, inline on md+) -->
+      <div class="order-3 md:order-2 w-full md:w-auto grid grid-cols-4 md:inline-flex items-center rounded-full bg-slate-100/95 p-1 border border-slate-200/80 text-[10px] sm:text-xs font-extrabold gap-0.5" role="tablist">
         <button id="tab-quiz" type="button" role="tab"
-                class="px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition">
-          💘 <span id="lbl-tab-quiz">相性診断クイズ</span>
+                class="px-1.5 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition whitespace-nowrap text-center">
+          💘 <span id="lbl-tab-quiz">相性診断</span>
         </button>
         <button id="tab-novel" type="button" role="tab"
-                class="px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition">
-          💬 <span id="lbl-tab-novel">おしゃべりミニノベル</span>
+                class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
+          💬 <span id="lbl-tab-novel">ミニノベル</span>
         </button>
         <button id="tab-pair" type="button" role="tab"
-                class="px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition">
-          🎀 <span id="lbl-tab-pair">ペア掛け合い劇場</span>
+                class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
+          🎀 <span id="lbl-tab-pair">ペア劇場</span>
+        </button>
+        <button id="tab-cafe" type="button" role="tab"
+                class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
+          ☕ <span id="lbl-tab-cafe">カフェ会話</span>
         </button>
       </div>
 
       <!-- Right: SE Toggle & JP/EN Toggle -->
-      <div class="flex items-center gap-1.5">
+      <div class="order-2 md:order-3 flex items-center gap-1.5">
         <button id="btn-se" type="button"
                 class="px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[11px] font-extrabold transition"
                 title="効果音 ON/OFF">
@@ -179,7 +196,18 @@
     </div>
   </header>
 
-  <main class="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
+  <main class="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+    <!-- Compact Progress Mini-Bar -->
+    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 mb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-rose-200/70 shadow-xs text-[11px] font-extrabold text-slate-700">
+        <span class="text-rose-500">🏆</span>
+        <span id="mini-prog-novel">💬 ノベル 0/10</span>
+        <span class="text-slate-300">|</span>
+        <span id="mini-prog-pair">🎀 ペア 0/14</span>
+        <span id="mini-prog-crown" class="hidden px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">👑 ALL CLEAR!</span>
+      </div>
+    </div>
 
     <!-- =====================================================================
          MODE 1: 10-HEROINE COMPATIBILITY QUIZ
@@ -305,23 +333,27 @@
                 <span id="res-reason"></span>
               </div>
 
-              <!-- Action Buttons -->
-              <div class="flex flex-wrap gap-2.5">
+              <!-- Action Buttons (1 primary CTA + clean glass sub actions) -->
+              <div class="flex flex-wrap gap-2">
                 <button id="btn-res-novel" type="button"
-                        class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                        class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition cursor-pointer">
                   💬 <span id="lbl-res-novel">この子とおしゃべりノベルへ</span>
                 </button>
+                <button id="btn-res-cafe" type="button"
+                        class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                  ☕ <span id="lbl-res-cafe">カフェ会話へ</span>
+                </button>
                 <a id="btn-res-xshare" href="#" target="_blank" rel="noopener noreferrer"
-                   class="px-4 py-3 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
+                   class="px-4 py-3 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/20 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
                   <span>𝕏</span>
                   <span id="lbl-res-share">結果をXでシェア</span>
                 </a>
                 <button id="btn-res-copy" type="button"
-                        class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition">
-                  📋 <span id="lbl-res-copy">結果をコピー</span>
+                        class="px-3.5 py-3 rounded-full bg-white/12 hover:bg-white/22 border border-white/15 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                  📋 <span id="lbl-res-copy">コピー</span>
                 </button>
                 <button id="btn-res-retry" type="button"
-                        class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-bold text-xs sm:text-sm transition">
+                        class="px-3.5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-bold text-xs sm:text-sm transition cursor-pointer">
                   🔄 <span id="lbl-res-retry">もう一度診断</span>
                 </button>
               </div>
@@ -499,8 +531,8 @@
           </div>
         </div>
 
-        <!-- Heroine Filter Chips -->
-        <div id="pair-hero-filter" class="flex flex-wrap gap-1.5 mb-5"></div>
+        <!-- Heroine Filter Chips (1-row swipe on mobile) -->
+        <div id="pair-hero-filter" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-4"></div>
 
         <!-- 14 Pair Cards Grid -->
         <div id="pair-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
@@ -533,24 +565,24 @@
             <h2 id="pair-combo-title" class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow"></h2>
           </div>
 
-          <!-- Dual Portrait Area -->
-          <div class="relative z-10 grid grid-cols-2 items-end gap-2 sm:gap-6 px-3 sm:px-8 pt-2 h-[290px] sm:h-[380px] lg:h-[440px]">
+          <!-- Dual Portrait Area (Compact & collision-free on 375px mobile!) -->
+          <div class="relative z-10 grid grid-cols-2 items-end gap-2 sm:gap-6 px-2.5 sm:px-8 pt-2 h-[250px] sm:h-[360px] lg:h-[430px]">
             <!-- Left Heroine -->
-            <div id="pair-actor-left" class="pair-actor listening relative flex items-end justify-center h-full">
+            <div id="pair-actor-left" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
               <img id="pair-img-left" src="./assets/heroines/closeup_01.webp" alt="左ヒロイン"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
-              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md whitespace-nowrap">
-                <span id="pair-med-left" class="w-5 h-5 shrink-0 block"></span>
-                <span id="pair-name-left" class="text-[11px] font-extrabold text-white"></span>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
+                <span id="pair-med-left" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
+                <span id="pair-name-left" class="text-[10px] sm:text-[11px] font-extrabold text-white truncate"></span>
               </div>
             </div>
             <!-- Right Heroine -->
-            <div id="pair-actor-right" class="pair-actor listening relative flex items-end justify-center h-full">
+            <div id="pair-actor-right" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
               <img id="pair-img-right" src="./assets/heroines/closeup_02.webp" alt="右ヒロイン"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl" />
-              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md whitespace-nowrap">
-                <span id="pair-med-right" class="w-5 h-5 shrink-0 block"></span>
-                <span id="pair-name-right" class="text-[11px] font-extrabold text-white"></span>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
+                <span id="pair-med-right" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
+                <span id="pair-name-right" class="text-[10px] sm:text-[11px] font-extrabold text-white truncate"></span>
               </div>
             </div>
           </div>
@@ -600,6 +632,93 @@
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE 4: CAFE TAP CHAT (ALL 10 HEROINES, TIME-OF-DAY & REACTIONS)
+         ===================================================================== -->
+    <section id="section-cafe" class="hidden animate-fade-up">
+      <div class="stage-panel rounded-3xl overflow-hidden text-white relative border border-white/15">
+        <div class="honeycomb-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+
+        <!-- Top Heroine Switch Strip -->
+        <div class="relative z-20 px-4 sm:px-6 pt-4 pb-3 border-b border-white/12 bg-black/25 backdrop-blur-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <span class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300">HSGs COZY CAFÉ CHAT</span>
+              <h1 id="cafe-title" class="text-base sm:text-lg font-black text-white leading-tight">
+                ☕ カフェでおしゃべり（立ち絵をタップしてね）
+              </h1>
+            </div>
+            <span id="cafe-time-pill" class="px-3 py-1 rounded-full bg-white/12 border border-white/20 text-[11px] font-extrabold text-amber-200">
+              ☀️ いまの挨拶
+            </span>
+          </div>
+          <div id="cafe-hero-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Main Dual-Column Cozy Layout -->
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end gap-4 sm:gap-5 px-4 sm:px-8 pt-3 sm:pt-4 pb-6 lg:pb-0">
+          <!-- Portrait (Clickable for Random Reaction!) -->
+          <div class="lg:col-span-6 relative flex items-end justify-center h-[300px] sm:h-[410px] lg:h-[540px]">
+            <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
+                 style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
+            <button id="btn-cafe-tap-art" type="button" aria-label="立ち絵をタップしておしゃべり"
+                    class="relative z-10 h-full flex items-end justify-center cursor-pointer focus:outline-none">
+              <img id="cafe-main-img" src="./assets/heroines/closeup_01.webp" alt="カフェのヒロイン"
+                   class="hero-art max-h-full w-auto object-contain object-bottom rounded-2xl select-none" />
+            </button>
+            <span id="cafe-tap-badge" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] font-extrabold text-amber-200 backdrop-blur-md whitespace-nowrap">
+              ✨ タップでおしゃべり
+            </span>
+          </div>
+
+          <!-- Dialogue & Clean Reaction Chips -->
+          <div class="lg:col-span-6 lg:pb-8 flex flex-col justify-end">
+            <div class="flex items-center gap-3 mb-3">
+              <div id="cafe-medallion" class="w-12 h-12 shrink-0 drop-shadow-lg"></div>
+              <div>
+                <span id="cafe-hero-no" class="text-xs font-black text-amber-300">#01 · Vol.01</span>
+                <h2 id="cafe-hero-name" class="text-2xl sm:text-3xl font-black text-white leading-tight">緋月 恋羽</h2>
+              </div>
+            </div>
+
+            <!-- Speech Card -->
+            <div class="novel-box rounded-2xl p-4 sm:p-5 min-h-[120px] flex flex-col justify-between mb-4">
+              <div>
+                <span id="cafe-mood-tag" class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-2">
+                  ☀️ いまの挨拶
+                </span>
+                <p id="cafe-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-white/10">
+                <span id="cafe-voice-hint" class="text-[10px] font-bold text-white/55">
+                  🎧 ボイス収録対応データ連動
+                </span>
+                <button id="btn-cafe-next-random" type="button"
+                        class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 cursor-pointer">
+                  ↻ <span id="lbl-cafe-another">もうひとこと</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Reaction Chips (6 neat buttons) -->
+            <div id="cafe-chip-grid" class="grid grid-cols-3 gap-2 mb-4"></div>
+
+            <!-- Link to Full Mini-Novel -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-cafe-to-novel" type="button"
+                      class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow-lg transition cursor-pointer">
+                💬 <span id="lbl-cafe-to-novel">この子のミニノベルへ →</span>
+              </button>
+              <button id="btn-cafe-to-pairs" type="button"
+                      class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition cursor-pointer">
+                🎀 <span id="lbl-cafe-to-pairs">この子のペアを見る</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1586,9 +1705,10 @@
     const COPY = {
       ja: {
         back: 'ポータルへ戻る',
-        tabQuiz: '相性診断クイズ',
-        tabNovel: 'おしゃべりミニノベル',
-        tabPair: 'ペア掛け合い劇場',
+        tabQuiz: '相性診断',
+        tabNovel: 'ミニノベル',
+        tabPair: 'ペア劇場',
+        tabCafe: 'カフェ会話',
         quizKicker: '🍯 HSGs INTERACTIVE LAB · FREE MINI GAME',
         quizTitle: '運命の推しが見つかる！<br />10ヒロイン相性診断クイズ',
         quizIntroDesc: 'ちょっとした休日の過ごし方や好きなドリンクから、全10人のハニスパガールズ（HSGs）の中であなたにぴったりの相性No.1ヒロインを診断します✨ 結果をそのままおしゃべりノベルやXシェアでも楽しめます！',
@@ -1600,6 +1720,7 @@
         resKicker: '🎉 YOUR PERFECT MATCH',
         resReasonLbl: '✨ あなたとの相性ポイント',
         resNovel: 'この子とおしゃべりノベルへ',
+        resCafe: 'カフェ会話へ',
         resShare: '結果をXでシェア',
         resCopy: '結果をコピー',
         resRetry: 'もう一度診断',
@@ -1631,6 +1752,12 @@
         pairNext: '次のペアへ',
         pairReplay: 'もう一度見る',
         pairOthers: '一覧へもどる',
+        cafeTitle: '☕ カフェでおしゃべり（立ち絵をタップしてね）',
+        cafeTapBadge: '✨ タップでおしゃべり',
+        cafeVoiceHint: '🎧 ボイス収録対応データ連動',
+        cafeAnother: 'もうひとこと',
+        cafeToNovel: 'この子のミニノベルへ →',
+        cafeToPairs: 'この子のペアを見る',
         footerNote: '※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。',
         copiedToast: 'シェア用テキストをコピーしました！',
         matchWord: '相性',
@@ -1638,9 +1765,10 @@
       },
       en: {
         back: 'Back to Portal',
-        tabQuiz: 'Heroine Quiz',
-        tabNovel: 'Mini Visual Novel',
-        tabPair: 'Pair Theater',
+        tabQuiz: 'Quiz',
+        tabNovel: 'Novel',
+        tabPair: 'Pairs',
+        tabCafe: 'Café Chat',
         quizKicker: '🍯 HSGs INTERACTIVE LAB · FREE MINI GAME',
         quizTitle: 'Find Your HSGs Match!<br />10-Heroine Compatibility Quiz',
         quizIntroDesc: 'Answer 6 fun questions about your ideal weekend, café order, and charm preferences to discover your #1 match among all 10 Honey & Spice Girls ✨ Jump right into her mini-novel afterward!',
@@ -1652,6 +1780,7 @@
         resKicker: '🎉 YOUR PERFECT MATCH',
         resReasonLbl: '✨ Why You Two Click',
         resNovel: 'Chat in Her Mini-Novel',
+        resCafe: 'Café Chat',
         resShare: 'Share on X',
         resCopy: 'Copy Result',
         resRetry: 'Retake Quiz',
@@ -1683,6 +1812,12 @@
         pairNext: 'Next Pair',
         pairReplay: 'Replay',
         pairOthers: 'Back to List',
+        cafeTitle: '☕ Cozy Café Chat (Tap her portrait!)',
+        cafeTapBadge: '✨ Tap to chat',
+        cafeVoiceHint: '🎧 Voice-script ready data',
+        cafeAnother: 'Another line',
+        cafeToNovel: 'Her Mini-Novel →',
+        cafeToPairs: 'See Her Pairs',
         footerNote: '*All illustrations are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).',
         copiedToast: 'Share text copied!',
         matchWord: 'Match',
@@ -1716,6 +1851,433 @@
     let pairTypeTimer = null;
     let pairFullText = '';
 
+    let cafeHeroIdx = 0;
+    let cafeMoodKey = 'greeting';
+    let cafeTypeTimer = null;
+    let cafeFullText = '';
+    const CAFE_DIALOGUES = {
+  "1": {
+    "greetings": {
+      "morning": {
+        "ja": "おはようっ！ ちゃんと起きれた？ 今日いちばん最初の「おはよう」、私がもらっちゃったね♡",
+        "en": "Good morning! Did you wake up okay? Looks like I got your very first 'good morning' today ♡"
+      },
+      "afternoon": {
+        "ja": "おつかれさま〜！ いちごミルク買ってきちゃった。ちょっとだけ休憩して、私のお話し聞いてく？",
+        "en": "Hey there! I grabbed some strawberry milk. Take a tiny break and chat with me for a bit?"
+      },
+      "evening": {
+        "ja": "もう夕方だね。今日の予定、ぜんぶ終わった？ ……じゃあ残りの時間、ぜーんぶ私にくれるよね？",
+        "en": "It's evening already. Done with everything today? ...Then you're saving the rest of your night for me, right?"
+      },
+      "midnight": {
+        "ja": "こんな時間まで起きてるの？ ……私もキミの通知ずっと待ってたから、おあいこだね。おやすみする前に、もうちょっとだけ話そ？",
+        "en": "Still up this late? ...I was waiting for your notification too, so we're even. Chat a little more before bed?"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "えへへ、呼んだ？ 私のハイポニテ、今日の外はねバッチリでしょ？",
+        "en": "Hehe, did you call? My high ponytail flick is totally on point today, right?"
+      },
+      "shy": {
+        "ja": "も、もうっ、急に触るなんて反則〜！ 顔に出ちゃうから、じっと見ないでよ…",
+        "en": "H-Hey, surprising me like that isn't fair! It shows right on my face, so don't stare..."
+      },
+      "sleepy": {
+        "ja": "んぅ……ちょっとだけ、肩借りていい？ おでこ、ぽんって乗せるだけだから……",
+        "en": "Mmh... can I borrow your shoulder for just a second? I'll only rest my forehead on it..."
+      },
+      "favorite_food": {
+        "ja": "クリームたっぷりの苺サンドと、辛い柿の種！ 甘い→辛いの無限ループが最強なの〜！",
+        "en": "Creamy strawberry sandwiches and spicy rice crackers! Sweet-to-spicy is the ultimate combo!"
+      },
+      "special_gap": {
+        "ja": "……ねぇ、ほんとはね。ひとりの静かな時間、ちょっとだけ苦手なんだ。だからキミが来てくれると、ほっとする。",
+        "en": "...Hey, to be honest, I'm not great with quiet alone time. So whenever you show up, my heart feels so safe."
+      }
+    }
+  },
+  "2": {
+    "greetings": {
+      "morning": {
+        "ja": "おはようございます。今日はスケジュール通りに動きましょう……あ、白湯でよければ一杯いれますよ。",
+        "en": "Good morning. Let's keep today running smoothly... Oh, would you like a cup of warm water?"
+      },
+      "afternoon": {
+        "ja": "休憩ですか？ ちょうど原稿に区切りがついたところです。……隣、空いていますよ。",
+        "en": "Taking a break? I just finished editing a chapter. ...The seat beside me is open."
+      },
+      "evening": {
+        "ja": "定時は過ぎましたね。……たまには優等生の仮面を外して、あなたと寄り道くらいなら合理的かと。",
+        "en": "Work hours are over. ...Taking off my honor-student mask for a little detour with you seems reasonable."
+      },
+      "midnight": {
+        "ja": "まだ起きているのですか。……仕方ありませんね。私も紅茶を淹れるので、もう少しだけ付き合ってください。",
+        "en": "Still awake? ...I suppose it can't be helped. I'm brewing tea, so stay with me a little longer."
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "どうかしましたか？ 眼鏡の位置が少しずれていましたか……直さないと。",
+        "en": "Is something the matter? Was my glasses frame slightly crooked... I should adjust it."
+      },
+      "shy": {
+        "ja": "っ……！ 泣きぼくろをじっと見るのはやめてください。合理的ではありません……っ。",
+        "en": "Ah...! Please stop staring at the beauty mark under my eye. That is entirely illogical..."
+      },
+      "sleepy": {
+        "ja": "……少し、目が疲れました。眼鏡を外しますので……その、しばらく隣にいてください。",
+        "en": "...My eyes are a little tired. I'm taking off my glasses... so please stay right here for a while."
+      },
+      "favorite_food": {
+        "ja": "普段は高カカオのチョコですが……二人きりの時なら、濃厚なチーズケーキを半分こしてもいいですよ。",
+        "en": "I usually stick to 72% cacao chocolate... but if it's just us, I'd share a rich cheesecake."
+      },
+      "special_gap": {
+        "ja": "……実はホラー映画が苦手なんです。誰にも言わないでくださいね。もし観るなら……手、貸してくれますか？",
+        "en": "...Actually, I'm terrible with horror movies. Keep that a secret. If we watch one... will you hold my hand?"
+      }
+    }
+  },
+  "3": {
+    "greetings": {
+      "morning": {
+        "ja": "ふわぁ〜、先輩っおはよう！ める、窓開けて伸びしたらすっごく元気出てきたよっ☀️",
+        "en": "Yawn~ Good morning, Senpai! I opened the window and did a big stretch, so I'm wide awake now! ☀️"
+      },
+      "afternoon": {
+        "ja": "先輩おつかれさま〜！ いまバイトでハニーレモンティー淹れたの。よかったらひと口どーぞ♡",
+        "en": "Nice work today, Senpai! I just brewed fresh honey lemon tea at the café. Wanna take a sip? ♡"
+      },
+      "evening": {
+        "ja": "あ、もう帰り時間？ えへへ、めるの予定はまだ空いてるよ〜？ ……先輩、まだ帰らないでよ〜",
+        "en": "Oh, heading home already? Hehe, Meru's schedule is still wide open... Don't leave just yet, Senpai~"
+      },
+      "midnight": {
+        "ja": "先輩まだ起きてたの？ 夜更かし仲間だぁ！ ……たまごスープ半分こして、お話しよっ。",
+        "en": "Still awake, Senpai? Night-owl buddies! ...Let's split a warm egg soup and chat a little."
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "えへへ、なーに先輩？ 編み込みのリボン、曲がってない？ 見て見て〜",
+        "en": "Hehe, what is it, Senpai? Is my braided ribbon straight? Take a look!"
+      },
+      "shy": {
+        "ja": "ひゃあっ！ そんなふうに褒められたら照れちゃうよぉ〜……顔、熱くなってきたぁ…",
+        "en": "Eek! If you compliment me like that I'll blush so hard... My cheeks are getting warm..."
+      },
+      "sleepy": {
+        "ja": "ふぁ……先輩、なんだかぽかぽかする……。あと5分だけ、二度寝付き合ってぇ…",
+        "en": "Fwaah... Senpai, it feels so warm right here... Stay for a five-minute nap with me..."
+      },
+      "favorite_food": {
+        "ja": "焼きたての自家製ハチミツトースト！ バターがじゅわ〜って溶けたとこ、先輩に一番最初に食べさせたいの！",
+        "en": "Fresh homemade honey toast! I want to give you the very first bite where the butter melts!"
+      },
+      "special_gap": {
+        "ja": "……ねえ先輩。めるってね、甘えるばっかりじゃないんだよ？ たまには先輩のこと、ぎゅって甘やかしてあげたいな。",
+        "en": "...Hey, Senpai. Meru doesn't only like being spoiled, you know? Sometimes I want to spoil you right back."
+      }
+    }
+  },
+  "4": {
+    "greetings": {
+      "morning": {
+        "ja": "ふぁ……おはよぉ。朝のゆあはまだオフモードだから、完璧メイク完成するまで内緒ね？",
+        "en": "Yawn... morning. Early-morning Yua is totally off-duty, so keep it secret till my makeup's done, okay?"
+      },
+      "afternoon": {
+        "ja": "ねぇ、今日のメイクとコーデどう？ ……ちゃんと『世界一可愛い』って言ってくれたら、ご褒美にカフェおごってあげる♪",
+        "en": "Hey, how's my outfit and makeup today? ...Call me the cutest, and I'll treat you to a café drink ♪"
+      },
+      "evening": {
+        "ja": "撮影おわりっ！ ふぅ〜、一番にあなたに会いたくなっちゃった。今からテラスでお茶しない？",
+        "en": "All done shooting! Whew, you're the first person I wanted to see. Terrace tea together right now?"
+      },
+      "midnight": {
+        "ja": "ん〜、もう20時過ぎだからフルーツタルトは我慢……。かわりに、ゆあに甘い言葉ちょうだい？",
+        "en": "Hmm, it's past 8pm so no fruit tart for me... Give me some sweet words instead, okay?"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "あ、気づいた？ このシルバーのネックレス、今日の服にぴったりでしょ？",
+        "en": "Oh, you noticed? This silver necklace matches today's outfit perfectly, right?"
+      },
+      "shy": {
+        "ja": "ちょっとぉ、そんな真っ直ぐ言われたらモデルでも照れるんだからねっ…！ ずるいよ…",
+        "en": "Hey now, even a model gets shy when you say it that straight...! That's not fair..."
+      },
+      "sleepy": {
+        "ja": "んぅ……もう眠くなっちゃった……。ねぇ、今だけ隣、貸して？ 離れないでね……",
+        "en": "Mmh... getting so sleepy now... Hey, lend me your side for a bit? Don't go anywhere..."
+      },
+      "favorite_food": {
+        "ja": "いちごのマカロンと豆乳バナナラテ！ ……あ、夜の20時以降は絶対ガマンしてるんだから誘惑しないでね？",
+        "en": "Strawberry macarons and soy banana latte! ...Oh, but no tempting me after 8pm, deal?"
+      },
+      "special_gap": {
+        "ja": "……ほんとはね、他の子のことばっかり見られたら、すごくヤキモチ妬いちゃうの。ゆあのこと、一番にしてくれる？",
+        "en": "...Honestly, I get super jealous if you look at anyone else too much. Will you keep Yua at #1?"
+      }
+    }
+  },
+  "5": {
+    "greetings": {
+      "morning": {
+        "ja": "おはよう……窓辺の鉢植え、ちょうど霧吹きしたところ。朝の空気、透き通っていて綺麗だね。",
+        "en": "Good morning... I just misted the plants by the window. The morning air is so clear and pretty today."
+      },
+      "afternoon": {
+        "ja": "アトリエ、静かで落ち着くよ。スケッチの休憩に、カモミールティーいれよっか。",
+        "en": "The studio is so quiet and peaceful. Should I brew some chamomile tea for our sketching break?"
+      },
+      "evening": {
+        "ja": "もう夕暮れだね……影が長くなってきた。ねぇ、今だけ私のこと、近くで見つめてみない？",
+        "en": "Dusk is already here... the shadows are stretching long. Hey, want to look at me a little closer?"
+      },
+      "midnight": {
+        "ja": "静かな夜って、本音が聞こえちゃう気がするね。……私も、今ちょっとだけ大胆な気分かも。",
+        "en": "On quiet nights, it feels like you can hear true feelings... Maybe I'm feeling a little bold tonight."
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "……ん？ 私の髪についてる白いリボン、気に入ってくれたの？",
+        "en": "...Hmm? Did you like the white ribbon tied in my braid?"
+      },
+      "shy": {
+        "ja": "……耳、見ないで。私、顔に出ない代わりに……耳の先だけ赤くなっちゃうから。",
+        "en": "...Don't look at my ears. My face stays calm, so... only the tips of my ears turn bright red."
+      },
+      "sleepy": {
+        "ja": "ん……前髪、気になるね。眠くなると、ついあなたの目、じーっと見ちゃうの……",
+        "en": "Mmm... my bangs keep tickling. When I get sleepy, I end up staring right into your eyes..."
+      },
+      "favorite_food": {
+        "ja": "白いスノーボールクッキーと、和三盆の干菓子。……琥珀ちゃんがくれるフルーツゼリーも、実はすごく好きなんだ。",
+        "en": "Snowball cookies and delicate wasanbon sweets... Actually, I love the fruit jellies Kohaku-chan brings too."
+      },
+      "special_gap": {
+        "ja": "……これ、あなたのために編んだマフラー。不器用じゃないつもりだから……冬の間、ずっと巻いててくれる？",
+        "en": "...I knitted this scarf just for you. I hope it turned out neat... will you wear it all winter?"
+      }
+    }
+  },
+  "6": {
+    "greetings": {
+      "morning": {
+        "ja": "おっす！ 朝ラン5km終わってきたとこ！ アンタもしゃきっと起きろよ、ストレッチ付き合ってやるから！",
+        "en": "Morning! Just crushed my 5km run! Shake yourself awake and I'll lead you through a quick stretch!"
+      },
+      "afternoon": {
+        "ja": "おつかれ〜！ ブラッドオレンジジュース飲むか？ 水分補給は大事だぞ、ほらっ。",
+        "en": "Hey, good work! Want some blood orange juice? Staying hydrated is key, catch!"
+      },
+      "evening": {
+        "ja": "今日のトレーニング、よく頑張ったな。……その、帰る前に少しだけ歩いてくか？ 風が気持ちいいし。",
+        "en": "You worked hard today. ...Uh, wanna walk together for a bit before heading home? The breeze feels nice."
+      },
+      "midnight": {
+        "ja": "うおっ、まだ起きてんのか！ ……べ、別に少女漫画なんて読んでないぞ！ 筋トレの本だよ、たぶん！",
+        "en": "Whoa, still up?! ...I-I'm definitely NOT reading romance manga! It's a fitness book, probably!"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "ん？ このリストバンドか？ 気合い入れる時の相棒みたいなもんだな！",
+        "en": "Hmm? This wristband? It's like my lucky partner for getting pumped up!"
+      },
+      "shy": {
+        "ja": "か、可愛いとか急に言うなっ！ ……耳まで赤くなってるだろ、あんまり見ないでくれ…！",
+        "en": "D-Don't just call me cute out of nowhere! ...My ears are bright red, stop staring...!"
+      },
+      "sleepy": {
+        "ja": "……ふぅ。なんか今日、眠いな……ソファ借りるぞ。起こさなくていいから、そばにいてくれ…",
+        "en": "...Whew. Kinda wiped out today... borrowing the sofa. No need to wake me, just stay nearby..."
+      },
+      "favorite_food": {
+        "ja": "茹で鶏サラダに焼き芋、あと柑橘系グミな！ ……あ、ちゃんと甘いものも好きだぞ？ 意外か？",
+        "en": "Chicken salad, roasted sweet potatoes, and citrus gummies! ...Hey, I like sweets too, okay? Surprised?"
+      },
+      "special_gap": {
+        "ja": "……実はさ、リボン結びが壊滅的に下手なんだ。もし今度、結ぶ時があったら……アンタ、手伝ってくれるか？",
+        "en": "...Honestly, I'm hopelessly bad at tying ribbons. If I ever need to tie one... will you help me out?"
+      }
+    }
+  },
+  "7": {
+    "greetings": {
+      "morning": {
+        "ja": "ごきげんよう。今朝は香り高いアールグレイを淹れましたの。……よろしければ、ご一緒にいかが？",
+        "en": "Good morning. I steeped a fragrant Earl Grey tea just now. ...Care to join me?"
+      },
+      "afternoon": {
+        "ja": "あら、いらしてくださったのね。ちょうど新しい展覧会の資料を眺めていたところですわ。",
+        "en": "Oh, how lovely that you came. I was just reviewing notes for our next gallery exhibition."
+      },
+      "evening": {
+        "ja": "お嬢様でいるのは昼間だけ……夜のわたくしは、少しだけわがままになりますわよ？",
+        "en": "I'm only a proper lady by day... In the evening, I become just a little selfish, you know?"
+      },
+      "midnight": {
+        "ja": "ふふ、こんな時間まで起きているだなんて……では二人だけの秘密のお茶会にいたしましょう？",
+        "en": "Hehe, still awake at this hour... Then shall we hold a secret tea party just for the two of us?"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "あら、このロケットペンダントが気になりますの？ 中身は……まだ秘密ですわ。",
+        "en": "Oh, curious about this locket pendant? What's inside is... still a secret for now."
+      },
+      "shy": {
+        "ja": "っ……！ そ、そんなふうに見つめられますと、わたくしでも紅茶をこぼしてしまいますわ……",
+        "en": "Oh...! I-If you gaze at me like that, even I might spill my tea..."
+      },
+      "sleepy": {
+        "ja": "……んぅ。少し、眠くなってしまいました。……ねぇ、こっち来て。今夜だけ、敬語はおやすみね。",
+        "en": "...Mmh. I'm getting a little sleepy. ...Hey, come closer. Just tonight, let's skip the formalities."
+      },
+      "favorite_food": {
+        "ja": "トリュフチョコにカヌレ……それと、実は屋台のたこ焼きにも憧れておりますの。上手く食べられるか不安ですけれど。",
+        "en": "Truffle chocolates and canelés... Oh, and I secretly dream of trying street-stall takoyaki cleanly."
+      },
+      "special_gap": {
+        "ja": "……白状いたしますわ。わたくし、地図アプリを見るのが大の苦手でして……今度お出かけする時は、エスコートしてくださる？",
+        "en": "...I must confess, map apps completely baffle me... Next time we go out, will you escort me?"
+      }
+    }
+  },
+  "8": {
+    "greetings": {
+      "morning": {
+        "ja": "おはよ〜っ！ ももか、SNSのコメント全部チェックしてから起きたよっ。キミの『おはよ』も一番にちょーだい♪",
+        "en": "Morning! I checked all my SNS comments before getting up. Gimme your 'morning' first too ♪"
+      },
+      "afternoon": {
+        "ja": "つまんなーい！ ねぇねぇ、今から原宿行こ？ ……あ、断ったらあとでめちゃくちゃからかうからねっ。",
+        "en": "I'm boored! Hey, wanna head to Harajuku right now? ...Say no and I'll tease you nonstop later!"
+      },
+      "evening": {
+        "ja": "おつかれ〜！ ふふ、なんか顔赤くない？ ……もしかして、ももかのこと待っててくれたの？",
+        "en": "Hey, good work! Hehe, is your face turning red? ...Were you waiting just for Momoka?"
+      },
+      "midnight": {
+        "ja": "……ねぇ、起きてる？ 別に寂しくなんかないけど……たまには、誰かの声聞きながら寝たい気分なの。",
+        "en": "...Hey, still awake? It's not like I'm lonely or anything... I just feel like falling asleep to your voice."
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "じゃーん！ スマホの黒しっぽストラップ、可愛いでしょ？ おそろいにしよっか？",
+        "en": "Ta-da! Isn't my little black devil-tail phone strap cute? Wanna get matching ones?"
+      },
+      "shy": {
+        "ja": "うっさい！ 見んな！ ……ももかをからかい返すなんて、百年早いんだからねっ…！",
+        "en": "Sh-Shut up! Don't look! ...You're a hundred years too early to tease Momoka back...!"
+      },
+      "sleepy": {
+        "ja": "んぅ……もうダメ、眠い……袖、ぎゅってしてもいい？ ちゃんと、離さないでね……",
+        "en": "Mmh... can't stay awake... can I hold onto your sleeve? Don't let go, okay..."
+      },
+      "favorite_food": {
+        "ja": "ピーチソーダといちご飴！ ……あと、ちょっと寂しい夜は激辛韓国ラーメン食べちゃうんだよね〜。",
+        "en": "Peach soda and candied strawberries! ...Plus spicy Korean noodles on nights when I'm feeling lonely~"
+      },
+      "special_gap": {
+        "ja": "……あのね、強がったあと返事ないと、実はめちゃくちゃ落ち込むの。だからキミだけは、ちゃんとももかを見ててよ？",
+        "en": "...You know, if you go quiet after I act tough, I actually get super down. So promise you'll always stay with me?"
+      }
+    }
+  },
+  "9": {
+    "greetings": {
+      "morning": {
+        "ja": "……おはよう。私には少し眩しい朝だけど、あなたが来てくれるなら悪くないね。",
+        "en": "...Good morning. Mornings are a bit too bright for me, though having you here makes it nice."
+      },
+      "afternoon": {
+        "ja": "いらっしゃい。ちょうど水出し珈琲が落ちたところ。……静かな席、空けておいたよ。",
+        "en": "Welcome in. The cold-brew coffee just finished dripping. ...I saved the quietest seat for you."
+      },
+      "evening": {
+        "ja": "そろそろレコードを替える時間ね。今夜のリクエストはある？ ……あなたの好きな曲、知りたいな。",
+        "en": "Time to flip the record. Any requests tonight? ...I'd love to know your favorite song."
+      },
+      "midnight": {
+        "ja": "お店はもう閉めたよ。……お気に入りのあなただけ、特別。今夜はもう少し、ここにいて？",
+        "en": "The shop's closed for the night. ...Just for my favorite person. Won't you stay a little longer?"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "……雨の香りのアロマ、調合してみたの。ちょっとだけ、嗅いでみる？",
+        "en": "...I blended a rain-scented aroma oil. Care to try a little sniff?"
+      },
+      "shy": {
+        "ja": "……そんなふうに言われると、少しだけ困るね。……ちゃんと、照れてるから。",
+        "en": "...Saying something like that leaves me a little flustered. ...I really am blushing, you know."
+      },
+      "sleepy": {
+        "ja": "ん……レコード、終わっちゃったかな。少しだけ、肩にもたれさせて……静かだね。",
+        "en": "Mmh... did the record stop? Let me lean on your shoulder for just a moment... it's so peaceful."
+      },
+      "favorite_food": {
+        "ja": "深煎りのブラックコーヒーに、黒糖の和菓子とビターな生チョコ。……甘い時間って、静かな方が際立つよね。",
+        "en": "Dark roast coffee, brown-sugar sweets, and bitter nama chocolate. ...Sweetness stands out more in the quiet."
+      },
+      "special_gap": {
+        "ja": "……笑うまでに少し時間がかかるって、よく言われるんだ。でもあなたの前だと……不思議と、すぐほどけちゃう。",
+        "en": "...People say I take a while to smile. Yet around you... my heart softens almost instantly."
+      }
+    }
+  },
+  "10": {
+    "greetings": {
+      "morning": {
+        "ja": "おはようっ！ 発声練習と白湯、バッチリだよ♪ 今日もキミに一番星、お届けしちゃうね⭐",
+        "en": "Good morning! Vocal warm-ups and warm water — all set ♪ Ready to deliver your #1 star today! ⭐"
+      },
+      "afternoon": {
+        "ja": "おつかれさま〜！ フルーツスムージー、差し入れだよ。……オフの時間の愛莉も、好きでいてくれる？",
+        "en": "Great work today! Here's a fruit smoothie treat. ...Do you like off-duty Airi too?"
+      },
+      "evening": {
+        "ja": "ステージおわりっ！ ふぅ〜……みんなありがとう！ ……えへへ、今はキミだけの愛莉に戻っていい？",
+        "en": "Stage wrap! Whew... thank you, everyone! ...Hehe, can I be Airi just for you right now?"
+      },
+      "midnight": {
+        "ja": "今日ははちみつレモン飲んで、ゆっくりしよ？ ステージの上じゃ言えないこと……今なら耳元で教えてあげる♡",
+        "en": "Let's unwind with some honey lemon tonight? Things I can't say on stage... I'll whisper them just to you ♡"
+      }
+    },
+    "reactions": {
+      "normal": {
+        "ja": "えへへ、この金色の星ピン、ステージでもオフの日でもお守りなんだ⭐",
+        "en": "Hehe, this little gold star hairpin is my good-luck charm on stage and off ⭐"
+      },
+      "shy": {
+        "ja": "わあっ、そんなに近くで褒められたら……アイドルスマイル崩れちゃうよぉ…！ もうっ…",
+        "en": "Whoa, praising me from that close... you're gonna break my idol smile! Jeez..."
+      },
+      "sleepy": {
+        "ja": "んぅ……ちょっと疲れちゃったかも。……まだ帰りたくないな。もうちょっとだけ、そばにいて？",
+        "en": "Mmh... maybe I'm a little worn out. ...I don't wanna go home yet. Stay right beside me a bit longer?"
+      },
+      "favorite_food": {
+        "ja": "星形のクッキーと、オフの日限定の高級いちご大福！ ……あ、辛いものだけはちょっと苦手なんだ〜。",
+        "en": "Star-shaped cookies and fancy strawberry daifuku on days off! ...Oh, spicy food is my weakness though~"
+      },
+      "special_gap": {
+        "ja": "……完璧な笑顔のあとって、ひとりに戻ると少しだけ寂しくなるんだ。だからキミの隣が、いちばん安心する場所だよ。",
+        "en": "...After keeping up a perfect smile all day, being alone feels a tiny bit lonely. Your side is where I feel safest."
+      }
+    }
+  }
+};
+
     function loadCleared() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -1733,6 +2295,17 @@
       const n = loadCleared().length;
       const el = document.getElementById('lbl-cleared-count');
       if (el) el.textContent = currentLang === 'ja' ? `クリア：${n} / 10` : `Cleared: ${n} / 10`;
+      updateMiniProgressBar();
+    }
+    function updateMiniProgressBar() {
+      const nN = loadCleared().length;
+      const nP = loadPairsCleared().length;
+      const elN = document.getElementById('mini-prog-novel');
+      const elP = document.getElementById('mini-prog-pair');
+      const elC = document.getElementById('mini-prog-crown');
+      if (elN) elN.textContent = currentLang === 'ja' ? `💬 ノベル ${nN}/10` : `💬 Novel ${nN}/10`;
+      if (elP) elP.textContent = currentLang === 'ja' ? `🎀 ペア ${nP}/14` : `🎀 Pairs ${nP}/14`;
+      if (elC) elC.classList.toggle('hidden', !(nN >= 10 && nP >= 14));
     }
     function loadPairsCleared() {
       try {
@@ -1751,6 +2324,7 @@
       const n = loadPairsCleared().length;
       const el = document.getElementById('lbl-pair-cleared-count');
       if (el) el.textContent = currentLang === 'ja' ? `クリア：${n} / 14` : `Cleared: ${n} / 14`;
+      updateMiniProgressBar();
     }
 
     function applyTheme(c) {
@@ -1796,17 +2370,21 @@
       const secQ = document.getElementById('section-quiz');
       const secN = document.getElementById('section-novel');
       const secP = document.getElementById('section-pair');
+      const secC = document.getElementById('section-cafe');
       const tabQ = document.getElementById('tab-quiz');
       const tabN = document.getElementById('tab-novel');
       const tabP = document.getElementById('tab-pair');
-      const activeCls = 'px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition';
-      const idleCls = 'px-3 sm:px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition';
+      const tabC = document.getElementById('tab-cafe');
+      const activeCls = 'px-1.5 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition whitespace-nowrap text-center';
+      const idleCls = 'px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center';
       secQ.classList.toggle('hidden', mode !== 'quiz');
       secN.classList.toggle('hidden', mode !== 'novel');
       secP.classList.toggle('hidden', mode !== 'pair');
+      secC.classList.toggle('hidden', mode !== 'cafe');
       tabQ.className = mode === 'quiz' ? activeCls : idleCls;
       tabN.className = mode === 'novel' ? activeCls : idleCls;
       tabP.className = mode === 'pair' ? activeCls : idleCls;
+      tabC.className = mode === 'cafe' ? activeCls : idleCls;
       if (mode === 'quiz') {
         if (lastMatch && !document.getElementById('quiz-result').classList.contains('hidden')) {
           applyTheme(lastMatch.top.colors);
@@ -1817,6 +2395,8 @@
         renderNovelSelector();
       } else if (mode === 'pair') {
         renderPairSelector();
+      } else if (mode === 'cafe') {
+        renderCafeView(false);
       }
       playChime('tap');
     }
@@ -2139,10 +2719,10 @@
 
       // Filter chips
       const fWrap = document.getElementById('pair-hero-filter');
-      const allBtn = `<button type="button" onclick="setPairFilter(0)" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${pairFilterHero === 0 ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-rose-50'}">ALL 14</button>`;
+      const allBtn = `<button type="button" onclick="setPairFilter(0)" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pairFilterHero === 0 ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-rose-50'}">ALL 14</button>`;
       const hBtns = HEROINES.map(h => {
         const on = pairFilterHero === h.id;
-        return `<button type="button" onclick="setPairFilter(${h.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition border ${on ? 'bg-rose-500 text-white border-rose-500 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
+        return `<button type="button" onclick="setPairFilter(${h.id})" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition border ${on ? 'bg-rose-500 text-white border-rose-500 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
       }).join('');
       fWrap.innerHTML = allBtn + hBtns;
 
@@ -2156,11 +2736,11 @@
           <button type="button" onclick="openPairByNum(${p.num})"
                   style="background: linear-gradient(135deg, ${ha.colors.main}12 0%, #ffffff 50%, ${hb.colors.main}12 100%); border-top: 3px solid ${ha.colors.main};"
                   class="group relative text-left rounded-2xl p-4 border ${isDone ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/80'} hover:shadow-md transition flex flex-col justify-between gap-2.5 cursor-pointer">
-            ${isDone ? `<span class="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-xs">🏆 ${t.clearedBadge}</span>` : ''}
+            ${isDone ? `<span class="absolute top-3 right-3 text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-xs">🏆 ${t.clearedBadge}</span>` : ''}
             <div>
               <div class="flex items-center gap-1.5 mb-2">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-900 text-white">PAIR ${String(p.num).padStart(2, '0')}</span>
-                <span class="text-[10px] font-bold text-slate-500">${isJa ? p.catJa : p.catEn}</span>
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-900 text-white">PAIR ${String(p.num).padStart(2, '0')}</span>
+                <span class="text-[11px] font-bold text-slate-500">${isJa ? p.catJa : p.catEn}</span>
               </div>
               <div class="flex items-center gap-2 mb-2">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -2168,12 +2748,12 @@
                   <img src="./assets/heroines/thumb_${hb.pad}.webp?v=2" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
-                  <div class="font-black text-sm text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
-                  <div class="text-[11px] font-semibold text-slate-500 truncate">${isJa ? `${ha.surnameJa} × ${hb.surnameJa}` : `${ha.surnameEn} × ${hb.surnameEn}`}</div>
+                  <div class="font-black text-[15px] sm:text-base text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
+                  <div class="text-xs font-semibold text-slate-500 truncate">${isJa ? `${ha.surnameJa} × ${hb.surnameJa}` : `${ha.surnameEn} × ${hb.surnameEn}`}</div>
                 </div>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 text-[11px] font-extrabold text-rose-600">
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 text-xs font-extrabold text-rose-600">
               <span class="flex items-center gap-1">
                 <span class="w-4 h-4 inline-block">${emblemSvg(ha, 'pc')}</span>
                 <span class="w-4 h-4 inline-block">${emblemSvg(hb, 'pc')}</span>
@@ -2369,6 +2949,124 @@
     }
 
     /* =========================================================================
+       MODE 4: COZY CAFE TAP CHAT FUNCTIONS
+       ========================================================================= */
+    function getCafeTimeSlot() {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 11) return { key: 'morning', icon: '☀️', ja: '朝のあいさつ', en: 'Morning' };
+      if (hr >= 11 && hr < 17) return { key: 'afternoon', icon: '☕', ja: '昼のあいさつ', en: 'Afternoon' };
+      if (hr >= 17 && hr < 22) return { key: 'evening', icon: '🌆', ja: '夕方のあいさつ', en: 'Evening' };
+      return { key: 'midnight', icon: '🌙', ja: '夜のあいさつ', en: 'Late Night' };
+    }
+
+    function getCafeMoodMeta(isJa) {
+      const ts = getCafeTimeSlot();
+      return [
+        { key: 'greeting', label: `${ts.icon} ${isJa ? 'いまの挨拶' : ts.en}` },
+        { key: 'normal', label: isJa ? '✨ おしゃべり' : '✨ Chat' },
+        { key: 'shy', label: isJa ? '😊 照れ' : '😊 Shy' },
+        { key: 'sleepy', label: isJa ? '💤 眠い' : '💤 Sleepy' },
+        { key: 'favorite_food', label: isJa ? '☕ 好物' : '☕ Treats' },
+        { key: 'special_gap', label: isJa ? '💖 ギャップ' : '💖 Secret' }
+      ];
+    }
+
+    function cafeTypeLine(text) {
+      if (cafeTypeTimer) clearInterval(cafeTypeTimer);
+      cafeFullText = text;
+      const el = document.getElementById('cafe-dialogue-text');
+      if (!el) return;
+      el.textContent = '';
+      let i = 0;
+      cafeTypeTimer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(cafeTypeTimer);
+          cafeTypeTimer = null;
+        }
+      }, 16);
+    }
+
+    function renderCafeView(bounce = false) {
+      const h = HEROINES[cafeHeroIdx];
+      const isJa = currentLang === 'ja';
+      const ts = getCafeTimeSlot();
+      const bank = (typeof CAFE_DIALOGUES !== 'undefined' && CAFE_DIALOGUES[h.id]) ? CAFE_DIALOGUES[h.id] : null;
+      applyTheme(h.colors);
+
+      const tPill = document.getElementById('cafe-time-pill');
+      if (tPill) tPill.textContent = `${ts.icon} ${isJa ? ts.ja : ts.en}`;
+
+      const strip = document.getElementById('cafe-hero-strip');
+      if (strip) {
+        strip.innerHTML = HEROINES.map((item, idx) => {
+          const active = idx === cafeHeroIdx;
+          return `<button type="button" onclick="selectCafeHero(${idx})"
+                          class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition cursor-pointer ${active ? 'bg-white text-slate-900 border-amber-300 shadow-md' : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'}">
+            <img src="./assets/heroines/thumb_${item.pad}.webp?v=2" alt="${item.nameJa}" class="w-6 h-6 rounded-full object-cover object-center" />
+            <span class="text-[11px] font-extrabold whitespace-nowrap">${isJa ? item.surnameJa : item.surnameEn}</span>
+          </button>`;
+        }).join('');
+      }
+
+      const img = document.getElementById('cafe-main-img');
+      if (img) {
+        img.src = `./assets/heroines/closeup_${h.pad}.webp`;
+        img.alt = h.nameJa;
+        if (bounce) {
+          img.classList.remove('cafe-bounce');
+          void img.offsetWidth;
+          img.classList.add('cafe-bounce');
+        }
+      }
+      document.getElementById('cafe-medallion').innerHTML = emblemSvg(h, 'cafe');
+      document.getElementById('cafe-hero-no').textContent = `${h.no} · ${h.vol}`;
+      document.getElementById('cafe-hero-name').textContent = isJa ? h.nameJa : h.nameEn;
+
+      const meta = getCafeMoodMeta(isJa);
+      const chipGrid = document.getElementById('cafe-chip-grid');
+      if (chipGrid) {
+        chipGrid.innerHTML = meta.map(m => {
+          const on = cafeMoodKey === m.key;
+          return `<button type="button" onclick="setCafeMood('${m.key}')"
+                          class="px-2 py-2 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 border-amber-200 shadow-sm' : 'bg-white/10 text-white/90 border-white/15 hover:bg-white/20'}">
+            ${m.label}
+          </button>`;
+        }).join('');
+      }
+
+      const curMeta = meta.find(m => m.key === cafeMoodKey) || meta[0];
+      document.getElementById('cafe-mood-tag').textContent = curMeta.label;
+      let lineObj = null;
+      if (bank) {
+        lineObj = cafeMoodKey === 'greeting' ? (bank.greetings[ts.key] || bank.greetings.morning) : bank.reactions[cafeMoodKey];
+      }
+      const txt = lineObj ? (isJa ? lineObj.ja : lineObj.en) : (isJa ? h.resMsgJa : h.resMsgEn);
+      cafeTypeLine(txt);
+    }
+
+    function selectCafeHero(idx) {
+      cafeHeroIdx = (idx + HEROINES.length) % HEROINES.length;
+      cafeMoodKey = 'greeting';
+      renderCafeView(true);
+      playChime('tap');
+    }
+
+    function setCafeMood(moodKey) {
+      cafeMoodKey = moodKey;
+      renderCafeView(true);
+      playChime(moodKey === 'special_gap' || moodKey === 'shy' ? 'heart' : 'choice');
+    }
+
+    function triggerCafeRandom() {
+      const pool = ['greeting', 'normal', 'shy', 'sleepy', 'favorite_food', 'special_gap'].filter(k => k !== cafeMoodKey);
+      cafeMoodKey = pool[Math.floor(Math.random() * pool.length)];
+      renderCafeView(true);
+      playChime('heart');
+    }
+
+    /* =========================================================================
        LANGUAGE SWITCH
        ========================================================================= */
     function setLang(lang) {
@@ -2380,6 +3078,7 @@
       document.getElementById('lbl-tab-quiz').textContent = t.tabQuiz;
       document.getElementById('lbl-tab-novel').textContent = t.tabNovel;
       document.getElementById('lbl-tab-pair').textContent = t.tabPair;
+      document.getElementById('lbl-tab-cafe').textContent = t.tabCafe;
       document.getElementById('quiz-kicker').textContent = t.quizKicker;
       document.getElementById('quiz-title').innerHTML = t.quizTitle;
       document.getElementById('quiz-intro-desc').textContent = t.quizIntroDesc;
@@ -2391,6 +3090,7 @@
       document.getElementById('res-kicker').textContent = t.resKicker;
       document.getElementById('lbl-res-reason').textContent = t.resReasonLbl;
       document.getElementById('lbl-res-novel').textContent = t.resNovel;
+      document.getElementById('lbl-res-cafe').textContent = t.resCafe;
       document.getElementById('lbl-res-share').textContent = t.resShare;
       document.getElementById('lbl-res-copy').textContent = t.resCopy;
       document.getElementById('lbl-res-retry').textContent = t.resRetry;
@@ -2415,6 +3115,12 @@
       document.getElementById('lbl-pair-next').textContent = t.pairNext;
       document.getElementById('lbl-pair-replay').textContent = t.pairReplay;
       document.getElementById('lbl-pair-others').textContent = t.pairOthers;
+      document.getElementById('cafe-title').textContent = t.cafeTitle;
+      document.getElementById('cafe-tap-badge').textContent = t.cafeTapBadge;
+      document.getElementById('cafe-voice-hint').textContent = t.cafeVoiceHint;
+      document.getElementById('lbl-cafe-another').textContent = t.cafeAnother;
+      document.getElementById('lbl-cafe-to-novel').textContent = t.cafeToNovel;
+      document.getElementById('lbl-cafe-to-pairs').textContent = t.cafeToPairs;
       document.getElementById('footer-note').innerHTML = t.footerNote;
 
       const btnJa = document.getElementById('btn-ja');
@@ -2450,6 +3156,10 @@
         }
       }
       updatePairClearedCount();
+      if (!document.getElementById('section-cafe').classList.contains('hidden')) {
+        renderCafeView(false);
+      }
+      updateMiniProgressBar();
     }
 
     /* =========================================================================
@@ -2458,6 +3168,14 @@
     document.getElementById('tab-quiz').addEventListener('click', () => switchMode('quiz'));
     document.getElementById('tab-novel').addEventListener('click', () => switchMode('novel'));
     document.getElementById('tab-pair').addEventListener('click', () => switchMode('pair'));
+    document.getElementById('tab-cafe').addEventListener('click', () => switchMode('cafe'));
+    document.getElementById('btn-cafe-tap-art').addEventListener('click', triggerCafeRandom);
+    document.getElementById('btn-cafe-next-random').addEventListener('click', triggerCafeRandom);
+    document.getElementById('btn-cafe-to-novel').addEventListener('click', () => openNovelForHero(cafeHeroIdx));
+    document.getElementById('btn-cafe-to-pairs').addEventListener('click', () => {
+      pairFilterHero = HEROINES[cafeHeroIdx].id;
+      switchMode('pair');
+    });
     document.getElementById('btn-ja').addEventListener('click', () => setLang('ja'));
     document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
     document.getElementById('btn-se').addEventListener('click', () => {
@@ -2474,6 +3192,13 @@
     document.getElementById('btn-res-retry').addEventListener('click', startQuiz);
     document.getElementById('btn-res-novel').addEventListener('click', () => {
       if (lastMatch) openNovelForHero(lastMatch.top.id - 1);
+    });
+    document.getElementById('btn-res-cafe').addEventListener('click', () => {
+      if (lastMatch) {
+        cafeHeroIdx = lastMatch.top.id - 1;
+        cafeMoodKey = 'greeting';
+        switchMode('cafe');
+      }
     });
     document.getElementById('btn-res-toggle-view').addEventListener('click', () => {
       resViewMode = resViewMode === 'closeup' ? 'full' : 'closeup';
@@ -2544,9 +3269,15 @@
       if (!isNaN(initPair) && initPair >= 1 && initPair <= 14) {
         openPairByNum(initPair);
       }
+    } else if (initMode === 'cafe') {
+      if (!isNaN(initHero) && initHero >= 1 && initHero <= 10) {
+        cafeHeroIdx = initHero - 1;
+      }
+      switchMode('cafe');
     } else {
       switchMode('quiz');
     }
+    updateMiniProgressBar();
   </script>
 </body>
 </html>
