@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎬 ショート動画＆MVシアター｜Honey &amp; Spice (HSGs)</title>
   <meta name="description" content="ハニースパイス（HSGs）のGoogle Flowシネマ・瞬き・ダンス動画、Grok 5秒高速メドレー、ビフォーアフター動画を無料公開中！（AI生成作品・全年齢向け）" />
-  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=4" />
+  <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=5" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
   <meta property="og:title" content="HSGs ショート動画＆MVシアター｜Honey &amp; Spice" />
@@ -70,7 +70,7 @@
           <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-3">
             🎬 HSGs OFFICIAL VIDEO THEATER
           </span>
-          <h1 id="page-title" class="text-2xl sm:text-4xl font-black tracking-tight">
+          <h1 id="page-title" class="text-[21px] sm:text-4xl font-black tracking-tight">
             ショート動画＆MVシアター
           </h1>
           <p id="page-sub" class="text-sm sm:text-base text-white/80 leading-relaxed mt-2 max-w-2xl">
@@ -99,7 +99,7 @@
       <h2 id="vertical-heading" class="text-lg sm:text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
         <span>📱</span><span>縦型 9:16 ショート動画</span>
       </h2>
-      <div id="vertical-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="vertical-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1140px] mx-auto"></div>
     </section>
 
     <!-- Wide 16:9 Videos Section -->
@@ -289,10 +289,10 @@
       const isWide = v.orient === 'wide';
       return `
         <article class="glass-card rounded-3xl overflow-hidden flex flex-col border border-rose-100/90 hover:shadow-xl transition">
-          <div class="relative bg-slate-950 ${isWide ? 'aspect-video' : 'aspect-[9/16] max-h-[540px]'} flex items-center justify-center overflow-hidden">
+          <div class="relative bg-slate-900 ${isWide ? 'aspect-video w-full' : 'aspect-[9/16] w-full'} flex items-center justify-center overflow-hidden">
             <video controls loop playsinline preload="none" ${v.mutedNote ? 'muted' : ''}
                    poster="${v.poster}" src="${v.src}"
-                   class="w-full h-full object-contain"></video>
+                   class="w-full h-full object-cover block"></video>
           </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
             <div>
