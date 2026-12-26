@@ -153,15 +153,25 @@
           看板娘・緋月（ひづき）が案内する個人AI創作実験室 ＆ HSGs 10ヒロイン特大ショーケース
         </span>
       </div>
-      <div class="flex items-center gap-3.5 xl:gap-4 font-semibold text-slate-600 shrink-0 whitespace-nowrap">
+      <div class="flex items-center gap-2.5 font-semibold text-slate-600 shrink-0 whitespace-nowrap">
         <button type="button" id="nav-about" onclick="openAbout()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300/80 text-amber-900 font-extrabold shadow-xs transition cursor-pointer">🍯 ハニスパとは？</button>
-        <a href="#showcase-section" id="nav-showcase" class="hover:text-rose-600 transition whitespace-nowrap">✨ ヒロイン特大図鑑</a>
-        <a href="#gallery-section" id="nav-gallery" class="hover:text-rose-600 transition whitespace-nowrap">📖 無料4コマ＆ギャラリー</a>
-        <a href="#pairs-section" id="nav-pairs" class="hover:text-rose-600 transition whitespace-nowrap">💞 14ペア相性マップ</a>
-        <a href="./video.html" id="nav-video" class="hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
-        <a href="./live.html" id="nav-live" class="hover:text-rose-600 transition whitespace-nowrap">📱 ライブ</a>
-        <a href="./making.html" id="nav-making" class="hover:text-rose-600 transition whitespace-nowrap">🧪 ラボ</a>
-        <a href="#roster-section" id="nav-roster" class="hidden 2xl:inline hover:text-rose-600 transition whitespace-nowrap">🎀 全10メンバー</a>
+        <button type="button" id="nav-workflow" onclick="openWorkflow()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 font-extrabold shadow-xs transition cursor-pointer">🗺️ ワークフロー</button>
+        <div class="relative shrink-0" id="pc-menu-wrap">
+          <button type="button" id="btn-pc-menu" onclick="togglePcMenu()" aria-expanded="false" aria-controls="pc-menu-dropdown"
+                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-rose-50 border border-rose-200/80 text-slate-700 font-extrabold shadow-xs transition cursor-pointer">
+            📂 <span id="nav-menu-lbl">メニュー</span> <span aria-hidden="true" class="text-[10px]">▾</span>
+          </button>
+          <div id="pc-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white/95 backdrop-blur-xl border border-rose-200/80 shadow-xl p-2 z-50 text-xs font-bold text-slate-700">
+            <a href="#showcase-section" id="nav-showcase" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">✨ ヒロイン特大図鑑</a>
+            <a href="#gallery-section" id="nav-gallery" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">📖 無料4コマ＆ギャラリー</a>
+            <a href="#pairs-section" id="nav-pairs" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">💞 14ペア相性マップ</a>
+            <a href="#roster-section" id="nav-roster" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">🎀 全10メンバー</a>
+            <div class="my-1.5 border-t border-rose-100"></div>
+            <a href="./video.html" id="nav-video" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">🎬 動画シアター</a>
+            <a href="./live.html" id="nav-live" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">📱 推しライブ待機室</a>
+            <a href="./making.html" id="nav-making" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition">🧪 AI制作ラボ</a>
+          </div>
+        </div>
         <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold shadow-xs hover:brightness-110 transition">🎮 ミニゲーム</a>
         <span id="pc-topbar-policy" class="hidden 2xl:inline text-[11px] text-slate-400 font-normal whitespace-nowrap">AI生成作品・オリジナル成人キャラ（全年齢）</span>
       </div>
@@ -172,6 +182,7 @@
   <nav aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
     <div class="max-w-md mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold text-center">
       <button type="button" id="mnav-about" onclick="openAbout()" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 whitespace-nowrap cursor-pointer">🍯 ハニスパとは？</button>
+      <button type="button" id="mnav-workflow" onclick="openWorkflow()" class="shrink-0 px-2.5 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-800 whitespace-nowrap cursor-pointer">🗺️ ワークフロー</button>
       <a href="./video.html" id="mnav-video" class="shrink-0 px-2.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-700 whitespace-nowrap">🎬 動画</a>
       <a href="./live.html" id="mnav-live" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">📱 ライブ</a>
       <a href="./making.html" id="mnav-making" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">🧪 ラボ</a>
@@ -895,6 +906,36 @@
     </div>
   </div>
 
+  <!-- Workflow & Roadmap Modal -->
+  <div id="workflow-modal" role="dialog" aria-modal="true" aria-labelledby="workflow-title"
+       class="hidden fixed inset-0 z-[56] bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 items-center justify-center">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FFFDF8] border border-purple-200/80 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#FFFDF8]/95 backdrop-blur border-b border-purple-200/70">
+        <h2 id="workflow-title" class="text-base sm:text-lg font-black text-slate-900">🗺️ ハニスパ ワークフロー</h2>
+        <button type="button" id="btn-workflow-close" class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition cursor-pointer">✕ <span id="workflow-close-lbl">閉じる</span></button>
+      </div>
+      <div class="p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="workflow-img-lang-lbl" class="text-[11px] font-bold text-slate-500">図の言語を切替</span>
+          <div class="inline-flex rounded-full bg-purple-50 p-1 border border-purple-200/80 text-[11px] font-extrabold shrink-0">
+            <button type="button" id="btn-wf-img-ja" onclick="setWorkflowImgLang('ja')" class="whitespace-nowrap px-3 py-1 rounded-full transition cursor-pointer">日本語</button>
+            <button type="button" id="btn-wf-img-en" onclick="setWorkflowImgLang('en')" class="whitespace-nowrap px-3 py-1 rounded-full transition cursor-pointer">English</button>
+          </div>
+        </div>
+        <button type="button" id="workflow-img-btn" class="group relative block w-full rounded-2xl overflow-hidden border border-purple-200/80 bg-white shadow-sm cursor-zoom-in">
+          <img id="workflow-img" data-src="./assets/gallery/hsgs_workflow_roadmap_ja.webp" alt="ハニースパイス ワークフロー＆ロードマップ" class="w-full h-auto block" />
+          <span id="workflow-zoom-lbl" class="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold">🔍 拡大して見る</span>
+        </button>
+        <p id="workflow-lead" class="text-[13px] sm:text-sm text-slate-700 leading-relaxed font-medium"></p>
+        <div id="workflow-steps" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <p id="workflow-note" class="text-xs text-slate-500 leading-relaxed bg-purple-50/70 border border-purple-200/60 rounded-xl px-3 py-2"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="workflow-cta-close" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition cursor-pointer">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Full-Screen Image Lightbox Modal -->
   <div id="lightbox" role="dialog" aria-modal="true"
        class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex-col items-center justify-center">
@@ -1258,13 +1299,29 @@
         navShowcase: '✨ ヒロイン特大図鑑',
         navGallery: '📖 無料4コマ＆ギャラリー',
         navPairs: '💞 14ペア相性マップ',
-        navVideo: '🎬 動画',
-        navLive: '📱 ライブ',
-        navMaking: '🧪 ラボ',
+        navVideo: '🎬 動画シアター',
+        navLive: '📱 推しライブ待機室',
+        navMaking: '🧪 AI制作ラボ',
         navRoster: '🎀 全10メンバー',
         navGame: '🎮 ミニゲーム',
         navAbout: '🍯 ハニスパとは？',
         mnavAbout: '🍯 ハニスパとは？',
+        navWorkflow: '🗺️ ワークフロー',
+        mnavWorkflow: '🗺️ ワークフロー',
+        navMenuLbl: 'メニュー',
+        workflowTitle: '🗺️ ハニスパ ワークフロー（これまで＆これから）',
+        workflowClose: '閉じる',
+        workflowZoom: '🔍 拡大して見る',
+        workflowImgLangLbl: '図の言語を切替',
+        workflowLead: '『ハニースパイス』がこれまで作ってきた流れと、これからの展開を1枚にまとめました！',
+        workflowSteps: [
+          ['✅ 01', '設計・10人統一', '全10人の設定・身長差（151〜167cm）・外見ルールを統一して土台を完成。'],
+          ['✅ 02', '出版・SNS無料発信', '第1〜7号（特別号含む日英14冊）の写真集を公開＆4コマ・ショート動画を発信中。'],
+          ['✅ 03', '公式サイト＆推し機能', '4つの無料ミニゲーム、テーマ曲プレイヤー、無料オフショット21枚が稼働中。'],
+          ['🚧 04', 'これからの拡大予定', '第8〜12号の完成と、10人全員分のテーマ曲＆ボイス収録を順次追加予定。'],
+          ['🚀 05', '動画・3D・音楽へ大展開', 'ショートMV・3Dモデル展示・テーマ曲・裏話4コマまで、表現の世界を大きく広げていきます。']
+        ],
+        workflowNote: '※掲載スライド・作品はすべてAI生成（オリジナル成人キャラ設定・全年齢向け）です。',
         footerAbout: '🍯 ハニスパとは？（プロジェクト紹介）',
         aboutTitle: '🍯 ハニスパとは？',
         aboutClose: '閉じる',
@@ -1390,13 +1447,29 @@
         navShowcase: '✨ Heroine Showcase',
         navGallery: '📖 Free 4-Koma & Art',
         navPairs: '💞 14 Pair Map',
-        navVideo: '🎬 Videos',
-        navLive: '📱 Live',
-        navMaking: '🧪 Lab',
+        navVideo: '🎬 Video Theater',
+        navLive: '📱 Cozy Live Lounge',
+        navMaking: '🧪 AI Making Lab',
         navRoster: '🎀 All 10',
         navGame: '🎮 Mini Games',
         navAbout: '🍯 About',
         mnavAbout: '🍯 About',
+        navWorkflow: '🗺️ Workflow',
+        mnavWorkflow: '🗺️ Workflow',
+        navMenuLbl: 'Menu',
+        workflowTitle: '🗺️ Honey & Spice Workflow & Roadmap',
+        workflowClose: 'Close',
+        workflowZoom: '🔍 Tap to zoom',
+        workflowImgLangLbl: 'Switch diagram language',
+        workflowLead: 'A quick visual snapshot of what Honey & Spice has built so far — and where we are headed next!',
+        workflowSteps: [
+          ['✅ 01', 'Design & Ver. 3.1 Cast', 'Unified character bible, eyes, outfits, and 151–167cm heights across all 10 heroines.'],
+          ['✅ 02', 'Publish & Free SNS', '14 JP/EN digital artbooks live (Vol.01–07 incl. Special) plus free 4-koma comics & shorts.'],
+          ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, theme-song mini-player, and 21 clean free offshots live.'],
+          ['🚧 04', 'Expand (Next)', 'Complete Vol.08–12 and roll out original theme songs & voices for all 10 heroines.'],
+          ['🚀 05', 'Video, 3D & Music Expansion', 'Expanding into short MVs, 3D model showcases, original music, and backstage 4-koma worldwide.']
+        ],
+        workflowNote: '*All slides and works are AI-generated (original adult cast, all-ages content).',
         footerAbout: '🍯 About the Project',
         aboutTitle: '🍯 About Honey & Spice',
         aboutClose: 'Close',
@@ -2436,6 +2509,82 @@
       document.body.style.overflow = '';
     }
 
+    /* PC Top Nav Dropdown Menu */
+    function togglePcMenu() {
+      const dd = document.getElementById('pc-menu-dropdown');
+      const btn = document.getElementById('btn-pc-menu');
+      if (!dd || !btn) return;
+      const willOpen = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function closePcMenu() {
+      const dd = document.getElementById('pc-menu-dropdown');
+      const btn = document.getElementById('btn-pc-menu');
+      if (dd) dd.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    /* Workflow & Roadmap Modal */
+    const WORKFLOW_IMG_MAP = {
+      ja: './assets/gallery/hsgs_workflow_roadmap_ja.webp',
+      en: './assets/gallery/hsgs_workflow_roadmap.webp'
+    };
+    let workflowImgLang = 'ja';
+
+    function setWorkflowImgLang(lang) {
+      workflowImgLang = lang === 'en' ? 'en' : 'ja';
+      const img = document.getElementById('workflow-img');
+      if (img) {
+        img.src = WORKFLOW_IMG_MAP[workflowImgLang];
+      }
+      const btnJa = document.getElementById('btn-wf-img-ja');
+      const btnEn = document.getElementById('btn-wf-img-en');
+      const actCls = 'whitespace-nowrap px-3 py-1 rounded-full bg-white text-purple-900 shadow-sm transition cursor-pointer';
+      const idleCls = 'whitespace-nowrap px-3 py-1 rounded-full text-purple-700/70 hover:text-purple-900 transition cursor-pointer';
+      if (btnJa) btnJa.className = workflowImgLang === 'ja' ? actCls : idleCls;
+      if (btnEn) btnEn.className = workflowImgLang === 'en' ? actCls : idleCls;
+    }
+
+    function renderWorkflow() {
+      const t = COPY[currentLang];
+      document.getElementById('workflow-title').textContent = t.workflowTitle;
+      document.getElementById('workflow-close-lbl').textContent = t.workflowClose;
+      document.getElementById('workflow-cta-close').textContent = t.workflowClose;
+      document.getElementById('workflow-zoom-lbl').textContent = t.workflowZoom;
+      const lblEl = document.getElementById('workflow-img-lang-lbl');
+      if (lblEl) lblEl.textContent = t.workflowImgLangLbl;
+      document.getElementById('workflow-lead').textContent = t.workflowLead;
+      document.getElementById('workflow-note').textContent = t.workflowNote;
+      document.getElementById('workflow-steps').innerHTML = t.workflowSteps.map(([tag, ti, de]) => `
+        <div class="rounded-2xl bg-white border border-purple-100 px-3.5 py-2.5">
+          <div class="flex items-center gap-2 text-[13px] font-black text-slate-900">
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200/80 whitespace-nowrap">${tag}</span>
+            <span class="truncate">${ti}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed mt-1">${de}</p>
+        </div>`).join('');
+    }
+
+    function openWorkflow() {
+      closePcMenu();
+      const m = document.getElementById('workflow-modal');
+      workflowImgLang = currentLang;
+      setWorkflowImgLang(workflowImgLang);
+      renderWorkflow();
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWorkflow() {
+      const m = document.getElementById('workflow-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
     /* Language Toggle */
     function setLang(lang) {
       currentLang = lang;
@@ -2446,6 +2595,9 @@
         ['pc-topbar-sub', 'pcTopbarSub'],
         ['nav-about', 'navAbout'],
         ['mnav-about', 'mnavAbout'],
+        ['nav-workflow', 'navWorkflow'],
+        ['mnav-workflow', 'mnavWorkflow'],
+        ['nav-menu-lbl', 'navMenuLbl'],
         ['footer-about', 'footerAbout'],
         ['nav-showcase', 'navShowcase'],
         ['nav-gallery', 'navGallery'],
@@ -2541,6 +2693,7 @@
       document.getElementById('lbl-auto').textContent = autoPlayTimer ? t.lblAutoOn : t.lblAutoOff;
       document.getElementById('footer-note').innerHTML = t.footerNote;
       renderAbout();
+      renderWorkflow();
 
       const btnJa = document.getElementById('btn-ja');
       const btnEn = document.getElementById('btn-en');
@@ -2636,6 +2789,16 @@
     document.getElementById('about-img-btn').addEventListener('click', () => {
       openLightbox('./assets/gallery/hsgs_project_intro.webp?v=8', COPY[currentLang].aboutTitle);
     });
+    document.getElementById('btn-workflow-close').addEventListener('click', closeWorkflow);
+    document.getElementById('workflow-cta-close').addEventListener('click', closeWorkflow);
+    document.getElementById('workflow-modal').addEventListener('click', (e) => { if (e.target.id === 'workflow-modal') closeWorkflow(); });
+    document.getElementById('workflow-img-btn').addEventListener('click', () => {
+      openLightbox(WORKFLOW_IMG_MAP[workflowImgLang], COPY[currentLang].workflowTitle);
+    });
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('pc-menu-wrap');
+      if (wrap && !wrap.contains(e.target)) closePcMenu();
+    });
     document.getElementById('btn-lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('lightbox').addEventListener('click', (e) => {
       if (e.target.id === 'lightbox' || e.target.parentElement.id === 'lightbox') closeLightbox();
@@ -2645,6 +2808,15 @@
       if (lbOpen && e.key === 'Escape') { closeLightbox(); return; }
       if (!document.getElementById('about-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') closeAbout();
+        return;
+      }
+      if (!document.getElementById('workflow-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeWorkflow();
+        return;
+      }
+      const pcDd = document.getElementById('pc-menu-dropdown');
+      if (pcDd && !pcDd.classList.contains('hidden') && e.key === 'Escape') {
+        closePcMenu();
         return;
       }
       if (!lbOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
