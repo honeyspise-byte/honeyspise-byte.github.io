@@ -347,7 +347,7 @@
                   <span class="font-bold text-sm text-slate-900">note</span>
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">制作記・無料</span>
                 </div>
-                <p id="desc-note" class="text-xs text-slate-500 leading-snug mt-0.5">AI制作の裏話・検証レポート連載（#00〜#03 公開中）</p>
+                <p id="desc-note" class="text-xs text-slate-500 leading-snug mt-0.5">AI制作の裏話・検証レポート連載（最新話まで公開中）</p>
               </div>
               <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -388,7 +388,7 @@
               🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
-              📚 応援アーカイブ：Vol.05 Christmas Special 公開中 ／ Vol.01〜04 高画質リビルド再公開準備中
+              📚 応援アーカイブ：Vol.01〜07（日英14冊）公開中 ／ Vol.08 準備中
             </p>
           </section>
         </div>
@@ -578,6 +578,10 @@
                         class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-xs transition cursor-pointer">
                   🤍 <span id="lbl-stage-fav">推しにする</span>
                 </button>
+                <a id="stage-archive-link" href="https://honey-spice.booth.pm/items/9476494" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 text-xs font-bold backdrop-blur-xs transition whitespace-nowrap">
+                  📚 <span id="lbl-stage-archive">応援アーカイブ</span>
+                </a>
                 <div id="stage-pair-chips" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-0.5"></div>
               </div>
             </div>
@@ -1282,14 +1286,14 @@
         descBooth: '応援アーカイブ・デジタル写真集保管庫（週刊ハニー＆スパイス）',
         descGumroad: '海外向け応援アーカイブ（英語版 Weekly Honey & Spice）',
         descX: '看板娘・緋月の日常つぶやき、4コマ、AI制作メモ',
-        descNote: 'AI制作の裏話・検証レポート連載（#00〜#03 公開中）',
+        descNote: 'AI制作の裏話・検証レポート連載（最新話まで公開中）',
         girlsHeading: 'ハニスパガールズ（HSGs）',
         girlsSub: '全10人を見る →',
         roleHizuki: '看板娘・甘々×ヤンデレ',
         roleHimuro: 'クール優等生×甘え',
         roleHinata: '陽だまり後輩×小悪魔',
         roleSakuraba: '王道モデル×あざと系',
-        archiveNote: '📚 応援アーカイブ：Vol.05 Christmas Special 公開中 ／ Vol.01〜04 高画質リビルド再公開準備中',
+        archiveNote: '📚 応援アーカイブ：Vol.01〜07（日英14冊）公開中 ／ Vol.08 準備中',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: '特大アップ',
         lblFull: '全身立ち絵',
@@ -1329,6 +1333,7 @@
         lblStageNovel: 'ミニノベルであそぶ',
         lblStageFavAdd: '推しにする',
         lblStageFavOn: '推し中',
+        lblStageArchive: '応援アーカイブ',
         favAddedToast: '推しに設定しました💖 次回から最初に出るよ！',
         favRemovedToast: '推し設定を解除しました',
         dockTitle: '🎀 メンバーをタップして特大ビジュアル切替（全10名）',
@@ -1407,14 +1412,14 @@
         descBooth: 'Support Archive: JP Digital Artbooks (Weekly Honey & Spice)',
         descGumroad: 'Support Archive: Digital Artbooks (Weekly Honey & Spice)',
         descX: 'Mascot Hizuki daily notes, 4-koma comics & AI tips',
-        descNote: 'Behind-the-scenes AI dev logs & reports (#00–#03 live)',
+        descNote: 'Behind-the-scenes AI dev logs & reports (serialized)',
         girlsHeading: 'Honey & Spice Girls (HSGs)',
         girlsSub: 'Meet All 10 →',
         roleHizuki: 'Mascot · Sweet & Devoted',
         roleHimuro: 'Cool Honor Student',
         roleHinata: 'Sunny Junior',
         roleSakuraba: 'Classic Model',
-        archiveNote: '📚 Support Archive: Vol.05 Christmas Special live / Vol.01–04 HD rebuild preparing for re-release',
+        archiveNote: '📚 Support Archive: Vol.01–07 live (14 JP/EN editions) / Vol.08 coming soon',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: 'Close-Up',
         lblFull: 'Full Body',
@@ -1454,6 +1459,7 @@
         lblStageNovel: 'Play Mini-Novel',
         lblStageFavAdd: 'Favorite',
         lblStageFavOn: 'Favorited',
+        lblStageArchive: 'Archive',
         favAddedToast: 'Saved as your fave 💖 She\'ll greet you first!',
         favRemovedToast: 'Favorite cleared',
         dockTitle: '🎀 Tap a heroine to switch the Jumbo Showcase (All 10)',
@@ -1501,6 +1507,33 @@
       2: './assets/audio/voice_02.mp3',
       3: './assets/audio/voice_03.mp3',
       4: './assets/audio/voice_04.mp3'
+    };
+
+    const ARCHIVE_LINKS = {
+      1: {
+        ja: 'https://honey-spice.booth.pm/items/9476494',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol01-kohane'
+      },
+      2: {
+        ja: 'https://honey-spice.booth.pm/items/9503387',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol02-saya'
+      },
+      3: {
+        ja: 'https://honey-spice.booth.pm/items/9503414',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol03-meru'
+      },
+      4: {
+        ja: 'https://honey-spice.booth.pm/items/9503422',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol04-yua'
+      },
+      5: {
+        ja: 'https://honey-spice.booth.pm/items/9526819',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol06-tsumugi'
+      },
+      6: {
+        ja: 'https://honey-spice.booth.pm/items/9526964',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol07-kohaku'
+      }
     };
 
     const THEME_SONGS = {
@@ -2062,6 +2095,18 @@
         document.getElementById('stage-diary').textContent = isJa ? h.diaryJa : h.diaryEn;
       }
       document.getElementById('stage-novel-link').href = `./game.html?mode=novel&hero=${h.id}`;
+      const archLink = document.getElementById('stage-archive-link');
+      const archLbl = document.getElementById('lbl-stage-archive');
+      if (archLink) {
+        const archEntry = ARCHIVE_LINKS[h.id];
+        if (archEntry && (isJa ? archEntry.ja : archEntry.en)) {
+          archLink.href = isJa ? archEntry.ja : archEntry.en;
+          if (archLbl) archLbl.textContent = t.lblStageArchive;
+          archLink.classList.remove('hidden');
+        } else {
+          archLink.classList.add('hidden');
+        }
+      }
       updateFavButton();
 
       // Related Pair Chips for active heroine (up to 3 clean chips)
