@@ -445,52 +445,57 @@
             </div>
           </div>
 
-          <!-- Main Stage Grid: On PC, Info Left (5 cols) + JUMBO HEROINE ART Right (7 cols, 640-700px tall!) -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end px-4 sm:px-6 lg:px-7 pt-3 lg:pt-2 gap-4 lg:gap-5">
+          <!-- Main Stage Grid: On PC, Info Left (5 cols) + JUMBO HEROINE ART + Offshots Right (7 cols) -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 lg:items-start px-4 sm:px-6 lg:px-7 pt-3 lg:pt-3 gap-4 lg:gap-5">
 
-            <!-- Heroine Portrait Display (First on Mobile inside stage for visual impact, Right 7 cols on PC) -->
-            <div class="order-1 lg:order-2 lg:col-span-7 relative flex items-end justify-center h-[360px] sm:h-[460px] lg:h-[620px] xl:h-[670px]">
-              <!-- Ambient Glow Orb Behind Character -->
-              <div class="absolute inset-x-8 bottom-6 top-10 rounded-full blur-3xl opacity-45 pointer-events-none"
-                   style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
+            <!-- Right Column on PC (Top on Mobile): Portrait + Offshots (top-aligned, zero wasted top space) -->
+            <div class="order-1 lg:order-2 lg:col-span-7 flex flex-col gap-3 pb-2 lg:pb-6">
+              <div class="relative flex items-center justify-center h-[360px] sm:h-[460px] lg:h-[520px] xl:h-[560px]">
+                <!-- Ambient Glow Orb Behind Character -->
+                <div class="absolute inset-x-8 bottom-6 top-10 rounded-full blur-3xl opacity-45 pointer-events-none"
+                     style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
 
-              <!-- Main Jumbo Image -->
-              <img id="stage-main-img"
-                   src="./assets/heroines/closeup_01.webp?v=8"
-                   alt="#01 緋月 恋羽"
-                   onclick="openCurrentHeroLightbox()"
-                   class="hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl cursor-zoom-in select-none border border-white/25" />
+                <!-- Main Jumbo Image -->
+                <img id="stage-main-img"
+                     src="./assets/heroines/closeup_01.webp?v=8"
+                     alt="#01 緋月 恋羽"
+                     onclick="openCurrentHeroLightbox()"
+                     class="hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-center rounded-2xl cursor-zoom-in select-none border border-white/25" />
 
-              <!-- Main Jumbo Motion Loop Video (Google Flow) -->
-              <video id="stage-main-video"
-                     autoplay loop muted playsinline preload="none"
-                     class="hidden hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl shadow-2xl border border-white/20 bg-black/40"></video>
+                <!-- Main Jumbo Motion Loop Video (Google Flow) -->
+                <video id="stage-main-video"
+                       autoplay loop muted playsinline preload="none"
+                       class="hidden hero-art-img relative z-10 max-h-full w-auto max-w-full object-contain object-center rounded-2xl shadow-2xl border border-white/20 bg-black/40"></video>
 
-              <!-- Motion Variant Switcher (shown only when motion mode is active) -->
-              <div id="motion-variant-bar" class="hidden absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-20 flex items-center gap-1 bg-black/65 backdrop-blur-md border border-white/20 rounded-full p-1 text-[10px] font-extrabold"></div>
+                <!-- Motion Variant Switcher (shown only when motion mode is active) -->
+                <div id="motion-variant-bar" class="hidden absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-20 flex items-center gap-1 bg-black/65 backdrop-blur-md border border-white/20 rounded-full p-1 text-[10px] font-extrabold"></div>
 
-              <!-- Floating Secondary Sub-Preview Card (Shows Full Body when in Close-Up, or Close-Up when in Full Body!) -->
-              <button id="btn-swap-preview" type="button"
-                      class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-22 sm:h-30 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
-                <img id="stage-sub-img" src="./assets/heroines/full_01.webp?v=8" alt="全身プレビュー" class="w-full h-full object-cover object-center opacity-95 group-hover:opacity-100 transition" />
-                <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-xs">
-                  👗 全身へ切替
-                </span>
-              </button>
+                <!-- Floating Secondary Sub-Preview Card (Shows Full Body when in Close-Up, or Close-Up when in Full Body!) -->
+                <button id="btn-swap-preview" type="button"
+                        class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-22 sm:h-30 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
+                  <img id="stage-sub-img" src="./assets/heroines/full_01.webp?v=8" alt="全身プレビュー" class="w-full h-full object-cover object-center opacity-95 group-hover:opacity-100 transition" />
+                  <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-xs">
+                    👗 全身へ切替
+                  </span>
+                </button>
 
-              <!-- Prev / Next Floating Arrows on Visual -->
-              <button id="btn-hero-prev" type="button" aria-label="前のヒロイン"
-                      class="absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button id="btn-hero-next" type="button" aria-label="次のヒロイン"
-                      class="absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
+                <!-- Prev / Next Floating Arrows on Visual -->
+                <button id="btn-hero-prev" type="button" aria-label="前のヒロイン"
+                        class="absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="btn-hero-next" type="button" aria-label="次のヒロイン"
+                        class="absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+
+              <!-- Oshi Locker Free Offshots (3 cards, lazy, tap to zoom, 360px safe) -->
+              <div id="stage-offshots-box" class="rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 px-3 py-2.5"></div>
             </div>
 
             <!-- Heroine Story, Emblem, Voice & Kohane Memo (Left 5 cols on PC, below portrait on Mobile) -->
-            <div class="order-2 lg:order-1 lg:col-span-5 pb-2 lg:pb-6 flex flex-col justify-end">
+            <div class="order-2 lg:order-1 lg:col-span-5 pb-2 lg:pb-6 flex flex-col justify-start">
               <!-- Medallion + Number + Archetype -->
               <div class="flex items-center gap-3.5 mb-3">
                 <div id="stage-medallion" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-lg"></div>
@@ -568,9 +573,6 @@
               <div id="stage-theme-song-box" class="mt-3 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 px-3 py-2.5"></div>
               <audio id="theme-song-audio" preload="none" controlsList="nodownload" class="hidden"></audio>
 
-              <!-- Oshi Locker Free Offshots (3 cards, lazy, tap to zoom, 360px safe) -->
-              <div id="stage-offshots-box" class="mt-3 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 px-3 py-2.5"></div>
-
               <!-- Quick Actions: Clean Primary CTA + Favorite Toggle + Related Pair Chips -->
               <div class="mt-3.5 flex flex-wrap items-center gap-2">
                 <a id="stage-novel-link" href="./game.html?mode=novel&hero=1"
@@ -630,7 +632,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left 5 cols: 4-Koma Comic Preview Card -->
-        <article class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+        <article class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span id="koma-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80">
@@ -641,13 +643,13 @@
             <h3 id="koma-title" class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">
               『今夜は4人でクリスマス女子会！…のはずが⚡』
             </h3>
-            <p id="koma-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
+            <p id="koma-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               ゆあちゃんがイルミを欲張りすぎてブレーカー落ち！？ 紗夜ちゃんの呆れ顔も、暗闇でくっついてくるめるちゃんも全部まるごと楽しめる日常4コマです🎂
             </p>
           </div>
 
           <div onclick="openLightbox('./assets/gallery/christmas_4koma.webp', document.getElementById('koma-title').textContent)"
-               class="group relative rounded-2xl overflow-hidden border border-rose-100 bg-slate-900 cursor-zoom-in max-h-[440px]">
+               class="group relative flex-1 min-h-[340px] max-h-[540px] lg:max-h-[600px] rounded-2xl overflow-hidden border border-rose-100 bg-slate-900 cursor-zoom-in">
             <img src="./assets/gallery/christmas_4koma.webp" alt="HSGs クリスマス4コマ漫画" loading="lazy"
                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-4 flex items-center justify-between text-white">
@@ -658,7 +660,7 @@
         </article>
 
         <!-- Right 7 cols: World Greeting Panorama + Creative Room & Game Lab Teaser -->
-        <div class="lg:col-span-7 flex flex-col gap-6 justify-between">
+        <div class="lg:col-span-7 flex flex-col gap-6 justify-start">
           <!-- World Greeting Panorama Card -->
           <article class="glass-card rounded-3xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -753,7 +755,7 @@
           </div>
         </article>
 
-        <article class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 border border-amber-200/70">
+        <article class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-start gap-4 border border-amber-200/70">
           <div>
             <span class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300/70">
               NEW PAGES · FLOW &amp; AI LAB
@@ -790,6 +792,13 @@
               </div>
               <span class="text-sky-600 font-bold">→</span>
             </a>
+            <div aria-disabled="true" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 text-slate-400 select-none">
+              <span class="w-10 h-10 rounded-xl bg-slate-200/80 text-slate-500 text-lg flex items-center justify-center shrink-0">🚧</span>
+              <div class="min-w-0 flex-1">
+                <div id="hub-dev-title" class="text-sm font-black text-slate-500">新ルーム・追加コンテンツ（開発中）</div>
+                <div id="hub-dev-desc" class="text-[11px] text-slate-400">新しい特設ページや推し企画のボタンを順次追加予定</div>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -1328,6 +1337,8 @@
         hubLiveDesc: 'ゆる揺れ壁紙・まったりBGM・25分作業タイマー',
         hubMakingTitle: 'AI制作ラボ＆進化アーカイブ',
         hubMakingDesc: 'v0→v4動画比較・5モデル比較・外見固定ルール',
+        hubDevTitle: '新ルーム・追加コンテンツ（開発中）',
+        hubDevDesc: '新しい特設ページや推し企画のボタンを順次追加予定',
         lblAutoOn: '停止',
         lblAutoOff: '自動',
         subToFull: '👗 全身へ切替',
@@ -1458,6 +1469,8 @@
         hubLiveDesc: 'Looped wallpaper, chill BGM & 25-min study timer',
         hubMakingTitle: 'AI Making Lab & Archive',
         hubMakingDesc: 'v0→v4 motion diff, 5-model sheet & Ver. 3.1 specs',
+        hubDevTitle: 'New Room & Extras (In Dev)',
+        hubDevDesc: 'Upcoming special rooms & heroine features coming soon',
         lblAutoOn: 'Pause',
         lblAutoOff: 'Auto',
         subToFull: '👗 Full Body',
@@ -2486,6 +2499,8 @@
         ['hub-live-desc', 'hubLiveDesc'],
         ['hub-making-title', 'hubMakingTitle'],
         ['hub-making-desc', 'hubMakingDesc'],
+        ['hub-dev-title', 'hubDevTitle'],
+        ['hub-dev-desc', 'hubDevDesc'],
         ['stage-voice-label', 'voiceLabel'],
         ['lbl-spec-job', 'lblJob'],
         ['lbl-spec-charm', 'lblCharm'],
