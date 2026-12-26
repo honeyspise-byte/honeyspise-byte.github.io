@@ -564,6 +564,10 @@
                 </div>
               </div>
 
+              <!-- Oshi Locker Theme Song Mini-Player (Zero autoplay, preload="none", 360px safe) -->
+              <div id="stage-theme-song-box" class="mt-3 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 px-3 py-2.5"></div>
+              <audio id="theme-song-audio" preload="none" controlsList="nodownload" class="hidden"></audio>
+
               <!-- Quick Actions: Clean Primary CTA + Favorite Toggle + Related Pair Chips -->
               <div class="mt-3.5 flex flex-wrap items-center gap-2">
                 <a id="stage-novel-link" href="./game.html?mode=novel&hero=1"
@@ -1293,6 +1297,14 @@
         voicePlay: '声を聴く',
         voiceStop: '停止',
         voiceSoon: '収録準備中',
+        themePendingPrefix: 'テーマ曲：',
+        themePendingSuffix: '準備中',
+        themePlayAria: 'テーマ曲を再生',
+        themeStopAria: 'テーマ曲を停止',
+        themeChipJp: 'JP',
+        themeChipEn: 'EN',
+        themeChipInst: 'オルゴール',
+        themeFreeNote: '無料ポータル専用',
         lineupBadge: '🎀 最新ラインナップ',
         lineupTitle: '全10ヒロイン身長差＆三面図比較ポスター',
         lineupDesc: '151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです✨',
@@ -1410,6 +1422,14 @@
         voicePlay: 'Play Voice',
         voiceStop: 'Stop',
         voiceSoon: 'Voice Soon',
+        themePendingPrefix: 'Theme: ',
+        themePendingSuffix: 'Coming soon',
+        themePlayAria: 'Play theme song',
+        themeStopAria: 'Stop theme song',
+        themeChipJp: 'JP',
+        themeChipEn: 'EN',
+        themeChipInst: 'Music Box',
+        themeFreeNote: 'Free portal only',
         lineupBadge: '🎀 Latest Lineup',
         lineupTitle: 'All 10 Heroines Height & Turnaround Poster',
         lineupDesc: 'From 151cm Momoka to 167cm Reina — hairstyles, silhouettes and eyes unified across every medium under Ver. 3.1 specs✨',
@@ -1483,6 +1503,286 @@
       4: './assets/audio/voice_04.mp3'
     };
 
+    const THEME_SONGS = {
+      1: {
+        title: 'HONEY & SPICE',
+        bpm: 126,
+        moodJa: '昼カフェ・ポップ',
+        moodEn: 'Sunny Café Pop',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: './assets/audio/theme_01_kohane_jp.mp3',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 211,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      2: {
+        title: 'Midnight Velvet',
+        bpm: 96,
+        moodJa: '夜カフェ・ジャズ',
+        moodEn: 'Late-Night Café Jazz',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 90,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      3: {
+        title: 'Sunny Milk Tea',
+        bpm: 114,
+        moodJa: '陽だまりアコースティック',
+        moodEn: 'Sunny Acoustic Bossa',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 85,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      4: {
+        title: 'Sunny Milk Tea（準備中）',
+        bpm: 114,
+        moodJa: '陽だまりアコースティック',
+        moodEn: 'Sunny Acoustic Bossa',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 85,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      5: {
+        title: 'Sunny Milk Tea（準備中）',
+        bpm: 114,
+        moodJa: '陽だまりアコースティック',
+        moodEn: 'Sunny Acoustic Bossa',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 85,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      6: {
+        title: 'Honey Spark!（準備中）',
+        bpm: 126,
+        moodJa: '昼カフェ・ポップ',
+        moodEn: 'Sunny Café Pop',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 45,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      7: {
+        title: 'Midnight Velvet（準備中）',
+        bpm: 96,
+        moodJa: '夜カフェ・ジャズ',
+        moodEn: 'Late-Night Café Jazz',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 90,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      8: {
+        title: 'Sunny Milk Tea（準備中）',
+        bpm: 114,
+        moodJa: '陽だまりアコースティック',
+        moodEn: 'Sunny Acoustic Bossa',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 85,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      9: {
+        title: 'Midnight Velvet（準備中）',
+        bpm: 96,
+        moodJa: '夜カフェ・ジャズ',
+        moodEn: 'Late-Night Café Jazz',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 90,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      },
+      10: {
+        title: 'Honey Spark!（準備中）',
+        bpm: 126,
+        moodJa: '昼カフェ・ポップ',
+        moodEn: 'Sunny Café Pop',
+        aiLabel: '#AI生成（Lyria 4 / SynthID）',
+        audioUrl: '',
+        enAudioUrl: '',
+        instUrl: '',
+        durationSec: 45,
+        usage: 'free-portal-only',
+        defaultMuted: true
+      }
+    };
+
+    let activeThemeHeroId = 0;
+    let activeThemeVariant = 'jp'; // 'jp' | 'en' | 'inst'
+    let isThemePlaying = false;
+
+    function getThemeVariantUrl(song, variant) {
+      if (!song) return '';
+      if (variant === 'en') return song.enAudioUrl || '';
+      if (variant === 'inst') return song.instUrl || '';
+      return song.audioUrl || '';
+    }
+
+    function stopThemeSong() {
+      const audioEl = document.getElementById('theme-song-audio');
+      if (audioEl) {
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch (e) {}
+      }
+      isThemePlaying = false;
+      activeThemeHeroId = 0;
+      renderThemeSongBox();
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    function renderThemeSongBox() {
+      const box = document.getElementById('stage-theme-song-box');
+      if (!box) return;
+      const h = HEROINES[currentHeroIdx];
+      const song = THEME_SONGS[h.id];
+      const t = COPY[currentLang];
+      const isJa = currentLang === 'ja';
+      if (!song) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      const hasJp = Boolean(song.audioUrl);
+      const hasEn = Boolean(song.enAudioUrl);
+      const hasInst = Boolean(song.instUrl);
+      const hasAny = hasJp || hasEn || hasInst;
+
+      if (!hasAny) {
+        const cleanTitle = song.title.replace(/（準備中）$/, '');
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <span class="font-bold text-white/80 min-w-0 truncate">🎵 ${t.themePendingPrefix}『${cleanTitle}』${t.themePendingSuffix}</span>
+            <span class="text-[9px] font-bold text-amber-200/80 whitespace-nowrap shrink-0">#AI生成</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (!getThemeVariantUrl(song, activeThemeVariant)) {
+        activeThemeVariant = hasJp ? 'jp' : (hasEn ? 'en' : 'inst');
+      }
+      const playingThis = isThemePlaying && activeThemeHeroId === h.id;
+      const moodLabel = isJa ? song.moodJa : song.moodEn;
+
+      const chipHtml = (key, label, available) => {
+        const on = activeThemeVariant === key && available;
+        if (!available) {
+          return `<button type="button" disabled class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-white/35 border border-white/10 cursor-not-allowed">${label}</button>`;
+        }
+        return `<button type="button" onclick="selectThemeVariant('${key}')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/12 text-white/90 hover:bg-white/25 border border-white/20'}">${label}</button>`;
+      };
+
+      box.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="btn-toggle-theme-song" onclick="toggleThemeSong()" aria-label="${playingThis ? t.themeStopAria : t.themePlayAria}"
+                  class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-sm font-black shadow-sm transition cursor-pointer ${playingThis ? 'bg-rose-500 hover:bg-rose-400 text-white' : 'bg-amber-300 hover:bg-amber-200 text-slate-950'}">
+            ${playingThis ? '⏹' : '▶'}
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs font-black text-white truncate">🎵 ${song.title}</span>
+              <span class="text-[10px] font-bold text-white/60 shrink-0 whitespace-nowrap">${formatDuration(song.durationSec)}</span>
+            </div>
+            <div class="text-[10px] text-white/70 truncate">${moodLabel} · ${song.bpm} BPM</div>
+          </div>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${chipHtml('jp', t.themeChipJp, hasJp)}
+            ${chipHtml('en', t.themeChipEn, hasEn)}
+            ${chipHtml('inst', t.themeChipInst, hasInst)}
+          </div>
+          <span class="text-[9px] font-bold text-amber-200/85 whitespace-nowrap shrink-0">${song.aiLabel}</span>
+        </div>
+      `;
+    }
+
+    function selectThemeVariant(variant) {
+      const h = HEROINES[currentHeroIdx];
+      const song = THEME_SONGS[h.id];
+      const url = getThemeVariantUrl(song, variant);
+      if (!url) return;
+      activeThemeVariant = variant;
+      if (isThemePlaying && activeThemeHeroId === h.id) {
+        const audioEl = document.getElementById('theme-song-audio');
+        if (audioEl) {
+          audioEl.src = url;
+          audioEl.load();
+          audioEl.play().catch(() => stopThemeSong());
+        }
+      }
+      renderThemeSongBox();
+    }
+
+    function toggleThemeSong() {
+      const h = HEROINES[currentHeroIdx];
+      const song = THEME_SONGS[h.id];
+      const audioEl = document.getElementById('theme-song-audio');
+      if (!song || !audioEl) return;
+      const url = getThemeVariantUrl(song, activeThemeVariant) || song.audioUrl || song.enAudioUrl || song.instUrl;
+      if (!url) return;
+
+      if (isThemePlaying && activeThemeHeroId === h.id) {
+        stopThemeSong();
+        return;
+      }
+      stopHeroVoice();
+      if (audioEl.dataset.activeUrl !== url) {
+        audioEl.dataset.activeUrl = url;
+        audioEl.src = url;
+      }
+      activeThemeHeroId = h.id;
+      isThemePlaying = true;
+      audioEl.onended = () => {
+        if (activeThemeHeroId === h.id) {
+          isThemePlaying = false;
+          activeThemeHeroId = 0;
+          renderThemeSongBox();
+        }
+      };
+      audioEl.onerror = () => stopThemeSong();
+      audioEl.play().then(renderThemeSongBox).catch(() => stopThemeSong());
+      renderThemeSongBox();
+    }
+
     const MOTION_MAP = {
       1: [
         {
@@ -1541,6 +1841,7 @@
         stopHeroVoice();
         return;
       }
+      stopThemeSong();
       stopHeroVoice();
       const audio = new Audio(src);
       activeVoiceAudio = audio;
@@ -1661,6 +1962,9 @@
       if (activeVoiceHeroId && activeVoiceHeroId !== h.id) {
         stopHeroVoice();
       }
+      if (activeThemeHeroId && activeThemeHeroId !== h.id) {
+        stopThemeSong();
+      }
 
       const mainImg = document.getElementById('stage-main-img');
       const mainVideo = document.getElementById('stage-main-video');
@@ -1731,6 +2035,7 @@
         }
       }
       updateVoiceButtonUI();
+      renderThemeSongBox();
 
       // Text & Medallion
       document.getElementById('stage-watermark-no').textContent = h.no;
