@@ -388,7 +388,7 @@
               🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
-              📚 応援アーカイブ：Vol.01〜07（日英14冊）公開中 ／ Vol.08 準備中
+              📚 応援アーカイブ：Vol.01〜07（特別号含む日英14冊）公開中 ／ Vol.08 準備中
             </p>
           </section>
         </div>
@@ -422,19 +422,19 @@
             </div>
 
             <!-- View Mode Toggle (Close-up Jumbo vs Full-Body Standing + Zoom + Auto) -->
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 max-w-full">
               <div class="inline-flex rounded-full bg-black/40 backdrop-blur-md p-1 border border-white/15 text-[11px] font-bold">
-                <button id="btn-view-closeup" type="button" class="px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition">
+                <button id="btn-view-closeup" type="button" class="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition">
                   ✨ <span id="lbl-closeup">特大アップ</span>
                 </button>
-                <button id="btn-view-full" type="button" class="px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
+                <button id="btn-view-full" type="button" class="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
                   👗 <span id="lbl-full">全身立ち絵</span>
                 </button>
-                <button id="btn-view-motion" type="button" class="px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
+                <button id="btn-view-motion" type="button" class="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
                   🎬 <span id="lbl-motion">動く</span>
                 </button>
               </div>
-              <button id="btn-auto-play" type="button" class="px-2.5 py-1.5 rounded-full bg-black/35 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white/85 transition" title="自動スライド切替">
+              <button id="btn-auto-play" type="button" class="whitespace-nowrap px-2.5 py-1.5 rounded-full bg-black/35 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white/85 transition" title="自動スライド切替">
                 ▶ <span id="lbl-auto">自動</span>
               </button>
               <button id="btn-stage-zoom" type="button" class="p-1.5 rounded-full bg-black/35 hover:bg-white/20 border border-white/15 text-white/90 transition" aria-label="フル画面で拡大表示" title="フル画面で拡大">
@@ -1296,7 +1296,7 @@
         roleHimuro: 'クール優等生×甘え',
         roleHinata: '陽だまり後輩×小悪魔',
         roleSakuraba: '王道モデル×あざと系',
-        archiveNote: '📚 応援アーカイブ：Vol.01〜07（日英14冊）公開中 ／ Vol.08 準備中',
+        archiveNote: '📚 応援アーカイブ：Vol.01〜07（特別号含む日英14冊）公開中 ／ Vol.08 準備中',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: '特大アップ',
         lblFull: '全身立ち絵',
@@ -1306,6 +1306,7 @@
         voiceSoon: '収録準備中',
         themePendingPrefix: 'テーマ曲：',
         themePendingSuffix: '準備中',
+        themePendingGeneric: 'オリジナルテーマ曲 準備中',
         themePlayAria: 'テーマ曲を再生',
         themeStopAria: 'テーマ曲を停止',
         themeChipJp: 'JP',
@@ -1425,7 +1426,7 @@
         roleHimuro: 'Cool Honor Student',
         roleHinata: 'Sunny Junior',
         roleSakuraba: 'Classic Model',
-        archiveNote: '📚 Support Archive: Vol.01–07 live (14 JP/EN editions) / Vol.08 coming soon',
+        archiveNote: '📚 Support Archive: Vol.01–07 incl. Special live (14 JP/EN editions) / Vol.08 coming soon',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: 'Close-Up',
         lblFull: 'Full Body',
@@ -1435,6 +1436,7 @@
         voiceSoon: 'Voice Soon',
         themePendingPrefix: 'Theme: ',
         themePendingSuffix: 'Coming soon',
+        themePendingGeneric: 'Original Theme Song Coming soon',
         themePlayAria: 'Play theme song',
         themeStopAria: 'Stop theme song',
         themeChipJp: 'JP',
@@ -1547,7 +1549,10 @@
       const heroName = isJa ? h.nameJa : h.nameEn;
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] font-extrabold text-white/90 truncate">📷 ${t.offshotsTitle}</span>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[11px] font-extrabold text-white/90 truncate">📷 ${t.offshotsTitle}</span>
+            <span class="text-[9px] font-bold text-amber-200/85 whitespace-nowrap shrink-0">#AI生成</span>
+          </div>
           <span class="text-[10px] font-semibold text-amber-200/90 whitespace-nowrap shrink-0">${t.offshotsTapHint}</span>
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -1630,7 +1635,7 @@
         defaultMuted: true
       },
       4: {
-        title: 'Sunny Milk Tea（準備中）',
+        title: '',
         bpm: 114,
         moodJa: '陽だまりアコースティック',
         moodEn: 'Sunny Acoustic Bossa',
@@ -1643,7 +1648,7 @@
         defaultMuted: true
       },
       5: {
-        title: 'Sunny Milk Tea（準備中）',
+        title: '',
         bpm: 114,
         moodJa: '陽だまりアコースティック',
         moodEn: 'Sunny Acoustic Bossa',
@@ -1656,7 +1661,7 @@
         defaultMuted: true
       },
       6: {
-        title: 'Honey Spark!（準備中）',
+        title: '',
         bpm: 126,
         moodJa: '昼カフェ・ポップ',
         moodEn: 'Sunny Café Pop',
@@ -1669,7 +1674,7 @@
         defaultMuted: true
       },
       7: {
-        title: 'Midnight Velvet（準備中）',
+        title: '',
         bpm: 96,
         moodJa: '夜カフェ・ジャズ',
         moodEn: 'Late-Night Café Jazz',
@@ -1682,7 +1687,7 @@
         defaultMuted: true
       },
       8: {
-        title: 'Sunny Milk Tea（準備中）',
+        title: '',
         bpm: 114,
         moodJa: '陽だまりアコースティック',
         moodEn: 'Sunny Acoustic Bossa',
@@ -1695,7 +1700,7 @@
         defaultMuted: true
       },
       9: {
-        title: 'Midnight Velvet（準備中）',
+        title: '',
         bpm: 96,
         moodJa: '夜カフェ・ジャズ',
         moodEn: 'Late-Night Café Jazz',
@@ -1708,7 +1713,7 @@
         defaultMuted: true
       },
       10: {
-        title: 'Honey Spark!（準備中）',
+        title: '',
         bpm: 126,
         moodJa: '昼カフェ・ポップ',
         moodEn: 'Sunny Café Pop',
@@ -1772,10 +1777,13 @@
       const hasAny = hasJp || hasEn || hasInst;
 
       if (!hasAny) {
-        const cleanTitle = song.title.replace(/（準備中）$/, '');
+        const cleanTitle = (song.title || '').replace(/（準備中）$/, '').trim();
+        const pendingText = cleanTitle
+          ? `${t.themePendingPrefix}『${cleanTitle}』${t.themePendingSuffix}`
+          : t.themePendingGeneric;
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-            <span class="font-bold text-white/80 min-w-0 truncate">🎵 ${t.themePendingPrefix}『${cleanTitle}』${t.themePendingSuffix}</span>
+            <span class="font-bold text-white/80 min-w-0 truncate">🎵 ${pendingText}</span>
             <span class="text-[9px] font-bold text-amber-200/80 whitespace-nowrap shrink-0">#AI生成</span>
           </div>
         `;
@@ -1830,6 +1838,7 @@
       if (isThemePlaying && activeThemeHeroId === h.id) {
         const audioEl = document.getElementById('theme-song-audio');
         if (audioEl) {
+          audioEl.dataset.activeUrl = url;
           audioEl.src = url;
           audioEl.load();
           audioEl.play().catch(() => stopThemeSong());
@@ -2576,7 +2585,7 @@
       if (MOTION_MAP[HEROINES[currentHeroIdx].id]) setViewMode('motion');
     });
     document.getElementById('btn-swap-preview').addEventListener('click', () => {
-      setViewMode(currentViewMode === 'closeup' ? 'full' : 'closeup');
+      setViewMode(currentViewMode === 'full' ? 'closeup' : 'full');
     });
     document.getElementById('btn-auto-play').addEventListener('click', () => toggleAutoPlay());
     document.getElementById('btn-stage-zoom').addEventListener('click', openCurrentHeroLightbox);
@@ -2634,8 +2643,7 @@
     if (initFavId >= 1 && initFavId <= HEROINES.length) {
       currentHeroIdx = initFavId - 1;
     }
-    updateStage(false);
-    renderAbout();
+    setLang('ja');
     if (location.hash === '#about' || new URLSearchParams(location.search).get('about') === '1') openAbout();
   </script>
 </body>
