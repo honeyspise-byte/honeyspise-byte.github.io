@@ -50,6 +50,7 @@
           <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-xs">🎬 動画</a>
           <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📱 ライブ</a>
           <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">🧪 ラボ</a>
+          <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 transition">🗺️ ワークフロー</a>
           <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
         </nav>
       </div>
@@ -257,7 +258,7 @@
 
     const COPY = {
       ja: {
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navGame: '🎮 ゲーム',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
         title: 'ショート動画＆MVシアター',
         sub: 'Google Flowで動かした「瞬き・ゆる揺れ壁紙・15秒ダンス」や、Grok専任Botの「5秒高速ダンスメドレー」、静止画からのビフォーアフター動画をまとめて鑑賞できます🍯（すべて無料・AI生成作品）',
         ctaLive: 'ライブ待機室へ', ctaMaking: 'v0→v4進化比較を見る',
@@ -268,7 +269,7 @@
         footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
       en: {
-        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navGame: '🎮 Games',
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
         title: 'Short Video & MV Theater',
         sub: 'Watch Google Flow animated loops (blinks, static wallpapers, 15s dance), Grok 5-second rapid dance medleys, and Before→After showcases — all free & AI-generated 🍯',
         ctaLive: 'Open Live Lounge', ctaMaking: 'Compare v0→v4 in Lab',
@@ -316,6 +317,7 @@
       document.getElementById('nav-video').textContent = t.navVideo;
       document.getElementById('nav-live').textContent = t.navLive;
       document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-workflow').textContent = t.navWorkflow;
       document.getElementById('nav-game').textContent = t.navGame;
       document.getElementById('page-title').textContent = t.title;
       document.getElementById('page-sub').textContent = t.sub;

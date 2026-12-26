@@ -63,6 +63,7 @@
           <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🎬 動画</a>
           <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-amber-300 text-slate-950 font-black">📱 ライブ</a>
           <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🧪 ラボ</a>
+          <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-400/15 hover:bg-purple-400/25 border border-purple-300/25 text-purple-200 transition">🗺️ ワークフロー</a>
           <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
         </nav>
       </div>
@@ -214,7 +215,7 @@
 
     const COPY = {
       ja: {
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navGame: '🎮 ゲーム',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
         title: '推しライブ待機室', immersive: '没入モード', exitImm: 'UIを表示',
         voicePlay: '声を聴く', voiceStop: '停止',
         bgmTitle: 'まったりエレピBGM', bgmPlay: '再生', bgmPause: '停止', loop: 'ループ再生',
@@ -227,7 +228,7 @@
         footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
       en: {
-        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navGame: '🎮 Games',
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
         title: 'Cozy Live Lounge', immersive: 'Focus View', exitImm: 'Show UI',
         voicePlay: 'Play Voice', voiceStop: 'Stop',
         bgmTitle: 'Chill Electric Piano BGM', bgmPlay: 'Play', bgmPause: 'Pause', loop: 'Loop',
@@ -413,6 +414,7 @@
       document.getElementById('nav-video').textContent = t.navVideo;
       document.getElementById('nav-live').textContent = t.navLive;
       document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-workflow').textContent = t.navWorkflow;
       document.getElementById('nav-game').textContent = t.navGame;
       document.getElementById('page-title').textContent = t.title;
       document.getElementById('lbl-immersive').textContent = t.immersive;

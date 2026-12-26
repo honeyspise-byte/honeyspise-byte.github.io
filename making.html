@@ -49,6 +49,7 @@
           <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-rose-50 hover:text-rose-700 transition">🎬 動画</a>
           <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📱 ライブ</a>
           <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-xs">🧪 ラボ</a>
+          <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 transition">🗺️ ワークフロー</a>
           <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
         </nav>
       </div>
@@ -159,7 +160,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200/70">
-            <tr><td class="py-2.5 px-3 font-bold">① 万能エース</td><td class="py-2.5 px-3 font-mono text-[11px]">reedIllustrationIL v9.0</td><td class="py-2.5 px-3">Vol.01〜05標準採用。瞳・線画・肌塗りのバランス最強</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">① 万能エース</td><td class="py-2.5 px-3 font-mono text-[11px]">reedIllustrationIL v9.0</td><td class="py-2.5 px-3">Vol.01〜08標準採用。瞳・線画・肌塗りのバランス最強</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
             <tr><td class="py-2.5 px-3 font-bold">② リアル2.5D</td><td class="py-2.5 px-3 font-mono text-[11px]">PerfectDeliberate v10</td><td class="py-2.5 px-3">立体感と陰影のリアリティ重視（比較検証）</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
             <tr><td class="py-2.5 px-3 font-bold">③ パキパキ鮮明</td><td class="py-2.5 px-3 font-mono text-[11px]">PD-Anime v5.0_A</td><td class="py-2.5 px-3">衣装の色忠実度とコントラストが優秀</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
             <tr><td class="py-2.5 px-3 font-bold">④ 幻想透明感</td><td class="py-2.5 px-3 font-mono text-[11px]">Illustrij EVO LVL3</td><td class="py-2.5 px-3">光の演出や透明感のある雰囲気ショットが得意</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✅ 商用OK</td></tr>
@@ -292,7 +293,7 @@
   <script>
     const COPY = {
       ja: {
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navGame: '🎮 ゲーム',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
         title: 'AI制作ラボ＆進化アーカイブ',
         sub: '「どうやってキャラをブレさせずに統一した？」「動画のプロンプトで何が変わった？」を、動くBefore/After動画と実測データでそのまま公開する実験室です。',
         sec1Title: 'Google Flow バイオメカニクス進化比較（v0 → v4）',
@@ -307,7 +308,7 @@
         footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
       en: {
-        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navGame: '🎮 Games',
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
         title: 'AI Making Lab & Evolution Archive',
         sub: 'See how we keep all 10 characters consistent and upgrade video prompts — with side-by-side Before/After clips and real audit data.',
         sec1Title: 'Google Flow Biomechanics Comparison (v0 → v4)',
@@ -353,6 +354,7 @@
       document.getElementById('nav-video').textContent = t.navVideo;
       document.getElementById('nav-live').textContent = t.navLive;
       document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-workflow').textContent = t.navWorkflow;
       document.getElementById('nav-game').textContent = t.navGame;
       document.getElementById('page-title').textContent = t.title;
       document.getElementById('page-sub').textContent = t.sub;

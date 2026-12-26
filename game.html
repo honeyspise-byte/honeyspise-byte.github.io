@@ -164,6 +164,7 @@
         <a href="./video.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
         <a href="./live.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 ライブ</a>
         <a href="./making.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 ラボ</a>
+        <a href="./index.html?workflow=1" id="nav-workflow" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200/80 transition whitespace-nowrap">🗺️ ワークフロー</a>
       </div>
 
       <!-- Center: Mode Switcher Tabs (4 equal columns on mobile, inline on md+) -->
@@ -1855,6 +1856,7 @@
     const COPY = {
       ja: {
         back: 'ポータルへ戻る',
+        navWorkflow: '🗺️ ワークフロー',
         tabQuiz: '相性診断',
         tabNovel: 'ミニノベル',
         tabPair: 'ペア劇場',
@@ -1915,6 +1917,7 @@
       },
       en: {
         back: 'Back to Portal',
+        navWorkflow: '🗺️ Workflow',
         tabQuiz: 'Quiz',
         tabNovel: 'Novel',
         tabPair: 'Pairs',
@@ -3228,6 +3231,8 @@
       document.documentElement.lang = lang;
 
       document.getElementById('lbl-back').textContent = t.back;
+      const wfNavEl = document.getElementById('nav-workflow');
+      if (wfNavEl) wfNavEl.textContent = t.navWorkflow;
       document.getElementById('lbl-tab-quiz').textContent = t.tabQuiz;
       document.getElementById('lbl-tab-novel').textContent = t.tabNovel;
       document.getElementById('lbl-tab-pair').textContent = t.tabPair;
