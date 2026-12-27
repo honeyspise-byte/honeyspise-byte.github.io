@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>やさしいAI制作辞典｜ハニースパイス（Honey &amp; Spice）</title>
+  <meta name="description" content="AI創作の専門用語を全30語・関連回リンクつきで解説する公式制作辞典（#AI生成・全年齢向け）。">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/glossary.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="やさしいAI制作辞典｜ハニースパイス（Honey &amp; Spice）">
+  <meta property="og:description" content="AI創作の専門用語を全30語・関連回リンクつきで解説する公式制作辞典（#AI生成・全年齢向け）。">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/glossary.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="やさしいAI制作辞典｜ハニースパイス（Honey &amp; Spice）">
+  <meta name="twitter:description" content="AI創作の専門用語を全30語・関連回リンクつきで解説する公式制作辞典（#AI生成・全年齢向け）。">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "name": "ハニースパイス やさしいAI制作辞典",
+  "description": "AIイラスト・動画・音楽・運用整理の制作専門用語全30語辞典（#AI生成・全年齢向け）。",
+  "url": "https://honeyspise-byte.github.io/articles/glossary.html",
+  "inLanguage": "ja",
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "name": "プロンプト（お願い文）",
+      "description": "AIに「こんな絵や文章を作って」と伝える指示書",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#prompt"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "ネガティブプロンプト（NGメモ）",
+      "description": "AIに「ここは入れないでほしい」と伝える避けるリスト",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#negative_prompt"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "シード値（再現番号）",
+      "description": "同じ絵のガチャ結果をもう一度出せる数字のチケット",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#seed"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "モデル（絵柄の先生）",
+      "description": "アニメ調・リアル調など、AIの絵柄や得意分野の本体",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#model"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "立ち絵・三面図（設定シート）",
+      "description": "キャラの正面・横・後ろや髪型・私服を揃えた見本帳",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#tachie_sanmenzu"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "顔ぼけ直し・解像度上げ",
+      "description": "小さくてぼやけた顔や細部をくっきり整える仕上げ作業",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#upscale"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "色の誤爆ワード",
+      "description": "「クリーム色」で生クリームが出るような言葉の思い違い",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#color_misfire"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "コマ数（fps）",
+      "description": "動画の1秒間に何枚の絵が切り替わるかを表す数字",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#fps"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "BPM・音ハメ",
+      "description": "曲のテンポに合わせて映像や文字を切り替える演出",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#bpm_sync"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "AIボイス（読み上げ声）",
+      "description": "台本の文字からキャラクターらしい声を作る技術",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#ai_voice"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "AI作曲（テーマ曲づくり）",
+      "description": "曲の雰囲気や歌詞からオリジナルのBGM・歌を作る方法",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#ai_music"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "ループ動画（壁紙モーション）",
+      "description": "最初と最後が自然につながってくり返し再生できる短い動画",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#loop_video"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "ポータルサイト（公式の入口）",
+      "description": "図鑑・曲・ゲーム・記事への案内を1か所にまとめたお家",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#portal_site"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "商用OK・表記不要",
+      "description": "作品集などのお仕事利用ができて、作者名の記載が必須でない条件",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#commercial_ok"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "有料ライン（ここまで無料）",
+      "description": "記事の前半（無料）と後半（有料）を区切る境界線",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#paywall"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "下書き保護（上限待ち）",
+      "description": "記事サイトの1日公開上限にあたった時、消さずに下書きで安全待機させること",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#draft_hold"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "空行なし3行告知ポスト",
+      "description": "スマホ画面でパッと読める、3行でまとめたXの案内文",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#x_3line_post"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "専門部屋・分業",
+      "description": "グラビア・サイト・記事など役割ごとにAIのチャットを分ける工夫",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#room_split"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "会話の軽さ・利用枠の節約",
+      "description": "必要なメモだけ読んで、AIの読み書き量と待ち時間を減らすこと",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#token_saving"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "3層地図（全体地図→班→1話メモ）",
+      "description": "記事が増えても迷子にならない、3段階のファイル整理術",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#three_layer_map"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "担当ロック・番号予約",
+      "description": "同じ記事や作業を2つの部屋がダブってやらないための札止め",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#role_lock"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "再開ピン（引き継ぎメモ）",
+      "description": "「次にどこから始めるか」を3行だけ書いたしおり",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#resume_pin"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "別チーム検品（ブラインド検品）",
+      "description": "作った経緯を知らない別の目が、初見の読者としてチェックすること",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#blind_qa"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "頭切れチェック",
+      "description": "見出し画像でキャラの頭頂部やポニテの先が切れていないか調べる検査",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#head_clip"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "青フリンジ（切り抜き残骸）",
+      "description": "背景を切り抜いたあと、髪のふちに青っぽい線や影が残る現象",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#blue_fringe"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "非破壊（アーカイブ退避）",
+      "description": "古いファイルを完全削除せず、「保管箱」によけて残す安心ルール",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#non_destructive"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "AI生成表記",
+      "description": "AIを使って作った作品であることを、読者さんに分かりやすく伝える案内",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#ai_label"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "骨入れ（ボーン・リギング）",
+      "description": "3Dのキャラクターの中に「関節の骨」を入れて動かすための仕組み",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#rigging_bone"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "型紙（展開図・UVマップ）",
+      "description": "立体の3Dモデルに色を塗るため、平らに開いた「洋服の型紙」みたいなシート",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#uv_map"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "3Dをお休みしている理由",
+      "description": "今は手間やトラブルが重なり辛くなりやすいため、いったんお休みして調子のいい分野へ集中中",
+      "url": "https://honeyspise-byte.github.io/articles/glossary.html#pause_3d"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link" href="./index.html">記事一覧</a>
+        <a class="nav-link active" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>制作辞典</span>
+    </nav>
+
+    <section class="hub-hero">
+      <div class="hub-hero-grid">
+        <div>
+          <p class="eyebrow">更新日: <span class="num">2026-12-27</span> · 全<span class="num">30</span>語</p>
+          <h1>やさしいAI制作辞典</h1>
+          <p class="hero-lead">記事に出てくる制作・AI運用の専門用語を、身近なたとえと関連回リンクつきでまとめた辞典です（#AI生成・全年齢向け）。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="./index.html">記事一覧へ戻る</a>
+            <a class="btn" href="./ep55.html">辞典まとめ記事（第55回）</a>
+          </div>
+        </div>
+        <div class="hero-banner">
+          <img src="../assets/gallery/hsgs_workflow_roadmap_ja.webp" width="560" height="315" alt="ハニースパイス 制作流れ図（AI生成）">
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="辞典の検索と絞り込み">
+      <div class="search-row">
+        <input id="glossary-search" class="search-input" type="search" placeholder="用語・よみ・説明で検索（例：プロンプト、検品、3D）" aria-label="辞典を検索">
+        <span id="glossary-count" class="result-count">表示 30語 / 全30語</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="分野絞り込み">
+          <button type="button" class="chip" data-glossary-cat="all" aria-pressed="true">すべて</button>
+          <button type="button" class="chip" data-glossary-cat="illust" aria-pressed="false">イラスト・キャラ作り</button>
+          <button type="button" class="chip" data-glossary-cat="media" aria-pressed="false">動画・音楽・声</button>
+          <button type="button" class="chip" data-glossary-cat="publish" aria-pressed="false">サイト・ストア・公開</button>
+          <button type="button" class="chip" data-glossary-cat="workflow" aria-pressed="false">AIの分業・整理術</button>
+          <button type="button" class="chip" data-glossary-cat="safety" aria-pressed="false">検品・安全ガード</button>
+          <button type="button" class="chip" data-glossary-cat="lab3d" aria-pressed="false">実験枠・3D（お休み中）</button>
+      </div>
+    </section>
+
+    <section class="glossary-list" id="glossary-list" aria-label="用語一覧">
+      <section class="glossary-row" id="prompt" data-cat="illust" data-search="プロンプト（お願い文） ぷろんぷと AIに「こんな絵や文章を作って」と伝える指示書 料理のレシピや注文メモのようなもの。同じ材料でも、単語の順番や言い回しを変えるだけで仕上がりが大きく変わります。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">プロンプト（お願い文）</h2>
+          <span class="glossary-yomi">ぷろんぷと</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">AIに「こんな絵や文章を作って」と伝える指示書</p>
+        <p class="glossary-detail">料理のレシピや注文メモのようなもの。同じ材料でも、単語の順番や言い回しを変えるだけで仕上がりが大きく変わります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep21.html">第21回</a><a href="./ep44.html">第44回</a><a href="./ep50.html">第50回</a><a href="./ep54.html">第54回</a></div>
+      </section>
+      <section class="glossary-row" id="negative_prompt" data-cat="illust" data-search="ネガティブプロンプト（NGメモ） ねがてぃぶぷろんぷと AIに「ここは入れないでほしい」と伝える避けるリスト 「ピーマン抜きで」と伝える注文メモのような仕組み。ただし長い文章で「描くな」と強く書くと、逆にその単語を連想して描いてしまうことがあります。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">ネガティブプロンプト（NGメモ）</h2>
+          <span class="glossary-yomi">ねがてぃぶぷろんぷと</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">AIに「ここは入れないでほしい」と伝える避けるリスト</p>
+        <p class="glossary-detail">「ピーマン抜きで」と伝える注文メモのような仕組み。ただし長い文章で「描くな」と強く書くと、逆にその単語を連想して描いてしまうことがあります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep30.html">第30回</a><a href="./ep44.html">第44回</a><a href="./ep54.html">第54回</a></div>
+      </section>
+      <section class="glossary-row" id="seed" data-cat="illust" data-search="シード値（再現番号） しーどち 同じ絵のガチャ結果をもう一度出せる数字のチケット くじ引きの当たり番号みたいなもの。気に入った構図を固定したまま、少しだけ服や表情を整えたい時に大活躍します。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">シード値（再現番号）</h2>
+          <span class="glossary-yomi">しーどち</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">同じ絵のガチャ結果をもう一度出せる数字のチケット</p>
+        <p class="glossary-detail">くじ引きの当たり番号みたいなもの。気に入った構図を固定したまま、少しだけ服や表情を整えたい時に大活躍します。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep03.html">第03回</a><a href="./ep15.html">第15回</a><a href="./ep21.html">第21回</a></div>
+      </section>
+      <section class="glossary-row" id="model" data-cat="illust" data-search="モデル（絵柄の先生） もでる アニメ調・リアル調など、AIの絵柄や得意分野の本体 どの先生に描いてもらうかを選ぶイメージ。商用OKか、作者表記がいるかなど、モデルごとのルールを先に確認しておくと安心です。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">モデル（絵柄の先生）</h2>
+          <span class="glossary-yomi">もでる</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">アニメ調・リアル調など、AIの絵柄や得意分野の本体</p>
+        <p class="glossary-detail">どの先生に描いてもらうかを選ぶイメージ。商用OKか、作者表記がいるかなど、モデルごとのルールを先に確認しておくと安心です。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep08.html">第08回</a><a href="./ep13.html">第13回</a><a href="./ep14.html">第14回</a></div>
+      </section>
+      <section class="glossary-row" id="tachie_sanmenzu" data-cat="illust" data-search="立ち絵・三面図（設定シート） たちえ・さんめんず キャラの正面・横・後ろや髪型・私服を揃えた見本帳 同じキャラを何回描いても別人にならないための基準カード。ほくろの位置や外ハネ、髪色などをここに固定しておきます。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">立ち絵・三面図（設定シート）</h2>
+          <span class="glossary-yomi">たちえ・さんめんず</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">キャラの正面・横・後ろや髪型・私服を揃えた見本帳</p>
+        <p class="glossary-detail">同じキャラを何回描いても別人にならないための基準カード。ほくろの位置や外ハネ、髪色などをここに固定しておきます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep01.html">第01回</a><a href="./ep15.html">第15回</a><a href="./ep23.html">第23回</a></div>
+      </section>
+      <section class="glossary-row" id="upscale" data-cat="illust" data-search="顔ぼけ直し・解像度上げ かおぼけなおし・かいぞうどあげ 小さくてぼやけた顔や細部をくっきり整える仕上げ作業 遠くから撮った写真のピントを合わせるような工程。特に全身イラストでは、顔まわりをもう一度だけ丁寧に整えると見違えます。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">顔ぼけ直し・解像度上げ</h2>
+          <span class="glossary-yomi">かおぼけなおし・かいぞうどあげ</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">小さくてぼやけた顔や細部をくっきり整える仕上げ作業</p>
+        <p class="glossary-detail">遠くから撮った写真のピントを合わせるような工程。特に全身イラストでは、顔まわりをもう一度だけ丁寧に整えると見違えます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep03.html">第03回</a><a href="./ep21.html">第21回</a><a href="./ep25.html">第25回</a></div>
+      </section>
+      <section class="glossary-row" id="color_misfire" data-cat="illust" data-search="色の誤爆ワード いろのごばくわーど 「クリーム色」で生クリームが出るような言葉の思い違い AIは言葉を見たそのままの連想で描くため、色名と食べ物の名前が同じだと背景に食べ物が出てしまうことがあります。言い換えメモで防ぎます。 イラスト・キャラ作り">
+        <div class="glossary-head">
+          <h2 class="glossary-term">色の誤爆ワード</h2>
+          <span class="glossary-yomi">いろのごばくわーど</span>
+          <span class="badge badge-neutral">イラスト・キャラ作り</span>
+        </div>
+        <p class="glossary-short">「クリーム色」で生クリームが出るような言葉の思い違い</p>
+        <p class="glossary-detail">AIは言葉を見たそのままの連想で描くため、色名と食べ物の名前が同じだと背景に食べ物が出てしまうことがあります。言い換えメモで防ぎます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep44.html">第44回</a><a href="./ep50.html">第50回</a><a href="./ep54.html">第54回</a></div>
+      </section>
+      <section class="glossary-row" id="fps" data-cat="media" data-search="コマ数（fps） こますう 動画の1秒間に何枚の絵が切り替わるかを表す数字 パラパラまんがのめくる速さのこと。数字が大きいほど動きがなめらかになり、反対に少ないとアニメらしい味が出たりファイルが軽くなったりします。 動画・音楽・声">
+        <div class="glossary-head">
+          <h2 class="glossary-term">コマ数（fps）</h2>
+          <span class="glossary-yomi">こますう</span>
+          <span class="badge badge-neutral">動画・音楽・声</span>
+        </div>
+        <p class="glossary-short">動画の1秒間に何枚の絵が切り替わるかを表す数字</p>
+        <p class="glossary-detail">パラパラまんがのめくる速さのこと。数字が大きいほど動きがなめらかになり、反対に少ないとアニメらしい味が出たりファイルが軽くなったりします。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep19.html">第19回</a><a href="./ep28.html">第28回</a><a href="./ep34.html">第34回</a></div>
+      </section>
+      <section class="glossary-row" id="bpm_sync" data-cat="media" data-search="BPM・音ハメ びーぴーえむ・おとはめ 曲のテンポに合わせて映像や文字を切り替える演出 BPMは1分間の拍の数（心臓のトクトクみたいな速さ）。ドラムのドン！という瞬間にカットを切り替えると、短い動画でも気持ちよく見られます。 動画・音楽・声">
+        <div class="glossary-head">
+          <h2 class="glossary-term">BPM・音ハメ</h2>
+          <span class="glossary-yomi">びーぴーえむ・おとはめ</span>
+          <span class="badge badge-neutral">動画・音楽・声</span>
+        </div>
+        <p class="glossary-short">曲のテンポに合わせて映像や文字を切り替える演出</p>
+        <p class="glossary-detail">BPMは1分間の拍の数（心臓のトクトクみたいな速さ）。ドラムのドン！という瞬間にカットを切り替えると、短い動画でも気持ちよく見られます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep42.html">第42回</a><a href="./ep45.html">第45回</a></div>
+      </section>
+      <section class="glossary-row" id="ai_voice" data-cat="media" data-search="AIボイス（読み上げ声） えーあいぼいす 台本の文字からキャラクターらしい声を作る技術 セリフを入力すると自然な抑揚で話してくれます。キャラごとの声の雰囲気や速さをメモに決めておくと、何度作っても同じ人らしく聞こえます。 動画・音楽・声">
+        <div class="glossary-head">
+          <h2 class="glossary-term">AIボイス（読み上げ声）</h2>
+          <span class="glossary-yomi">えーあいぼいす</span>
+          <span class="badge badge-neutral">動画・音楽・声</span>
+        </div>
+        <p class="glossary-short">台本の文字からキャラクターらしい声を作る技術</p>
+        <p class="glossary-detail">セリフを入力すると自然な抑揚で話してくれます。キャラごとの声の雰囲気や速さをメモに決めておくと、何度作っても同じ人らしく聞こえます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep05.html">第05回</a><a href="./ep33.html">第33回</a><a href="./ep34.html">第34回</a></div>
+      </section>
+      <section class="glossary-row" id="ai_music" data-cat="media" data-search="AI作曲（テーマ曲づくり） えーあいさっきょく 曲の雰囲気や歌詞からオリジナルのBGM・歌を作る方法 「明るい朝のカフェ風」のようにイメージを伝えて作ります。市販の曲を使わずに済むので、動画や公式サイトでも安心して流せます。 動画・音楽・声">
+        <div class="glossary-head">
+          <h2 class="glossary-term">AI作曲（テーマ曲づくり）</h2>
+          <span class="glossary-yomi">えーあいさっきょく</span>
+          <span class="badge badge-neutral">動画・音楽・声</span>
+        </div>
+        <p class="glossary-short">曲の雰囲気や歌詞からオリジナルのBGM・歌を作る方法</p>
+        <p class="glossary-detail">「明るい朝のカフェ風」のようにイメージを伝えて作ります。市販の曲を使わずに済むので、動画や公式サイトでも安心して流せます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep05.html">第05回</a><a href="./ep37.html">第37回</a><a href="./ep42.html">第42回</a></div>
+      </section>
+      <section class="glossary-row" id="loop_video" data-cat="media" data-search="ループ動画（壁紙モーション） るーぷどうが 最初と最後が自然につながってくり返し再生できる短い動画 まばたきや髪のゆれをそっと動かした数秒の動画。カメラを固定して余計な動きを減らすと、目が疲れにくくておしゃれに仕上がります。 動画・音楽・声">
+        <div class="glossary-head">
+          <h2 class="glossary-term">ループ動画（壁紙モーション）</h2>
+          <span class="glossary-yomi">るーぷどうが</span>
+          <span class="badge badge-neutral">動画・音楽・声</span>
+        </div>
+        <p class="glossary-short">最初と最後が自然につながってくり返し再生できる短い動画</p>
+        <p class="glossary-detail">まばたきや髪のゆれをそっと動かした数秒の動画。カメラを固定して余計な動きを減らすと、目が疲れにくくておしゃれに仕上がります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep17.html">第17回</a><a href="./ep28.html">第28回</a><a href="./ep45.html">第45回</a></div>
+      </section>
+      <section class="glossary-row" id="portal_site" data-cat="publish" data-search="ポータルサイト（公式の入口） ぽーたるさいと 図鑑・曲・ゲーム・記事への案内を1か所にまとめたお家 SNSだけだと過去の作品が流れてしまいますが、公式サイトがあれば「はじめて来た人がすぐ楽しめる場所」としてずっと残せます。 サイト・ストア・公開">
+        <div class="glossary-head">
+          <h2 class="glossary-term">ポータルサイト（公式の入口）</h2>
+          <span class="glossary-yomi">ぽーたるさいと</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+        </div>
+        <p class="glossary-short">図鑑・曲・ゲーム・記事への案内を1か所にまとめたお家</p>
+        <p class="glossary-detail">SNSだけだと過去の作品が流れてしまいますが、公式サイトがあれば「はじめて来た人がすぐ楽しめる場所」としてずっと残せます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep02.html">第02回</a><a href="./ep07.html">第07回</a><a href="./ep28.html">第28回</a><a href="./ep46.html">第46回</a></div>
+      </section>
+      <section class="glossary-row" id="commercial_ok" data-cat="publish" data-search="商用OK・表記不要 しょうようおーけー・ひょうきふよう 作品集などのお仕事利用ができて、作者名の記載が必須でない条件 「OKと書いてあるボタン」だけで安心せず、説明文の中の「画像そのものの販売はNG」といった注意書きまで読むのが大切なコツです。 サイト・ストア・公開">
+        <div class="glossary-head">
+          <h2 class="glossary-term">商用OK・表記不要</h2>
+          <span class="glossary-yomi">しょうようおーけー・ひょうきふよう</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+        </div>
+        <p class="glossary-short">作品集などのお仕事利用ができて、作者名の記載が必須でない条件</p>
+        <p class="glossary-detail">「OKと書いてあるボタン」だけで安心せず、説明文の中の「画像そのものの販売はNG」といった注意書きまで読むのが大切なコツです。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep08.html">第08回</a><a href="./ep13.html">第13回</a><a href="./ep14.html">第14回</a><a href="./ep20.html">第20回</a></div>
+      </section>
+      <section class="glossary-row" id="paywall" data-cat="publish" data-search="有料ライン（ここまで無料） ゆうりょうらいん 記事の前半（無料）と後半（有料）を区切る境界線 読者さんに「ここから先に何が書いてあるか」を無料でしっかり見せたうえで、その直後に境界線を引きます。案内文が下に落ちないよう毎回チェックします。 サイト・ストア・公開">
+        <div class="glossary-head">
+          <h2 class="glossary-term">有料ライン（ここまで無料）</h2>
+          <span class="glossary-yomi">ゆうりょうらいん</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+        </div>
+        <p class="glossary-short">記事の前半（無料）と後半（有料）を区切る境界線</p>
+        <p class="glossary-detail">読者さんに「ここから先に何が書いてあるか」を無料でしっかり見せたうえで、その直後に境界線を引きます。案内文が下に落ちないよう毎回チェックします。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep13.html">第13回</a><a href="./ep39.html">第39回</a><a href="./ep49.html">第49回</a><a href="./ep54.html">第54回</a></div>
+      </section>
+      <section class="glossary-row" id="draft_hold" data-cat="publish" data-search="下書き保護（上限待ち） したがきほご 記事サイトの1日公開上限にあたった時、消さずに下書きで安全待機させること 公開ボタンを連打して制限にかからないよう、完成済みの記事を大切にしまって翌日に順番に出します。あわてず安全に進めるためのルールです。 サイト・ストア・公開">
+        <div class="glossary-head">
+          <h2 class="glossary-term">下書き保護（上限待ち）</h2>
+          <span class="glossary-yomi">したがきほご</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+        </div>
+        <p class="glossary-short">記事サイトの1日公開上限にあたった時、消さずに下書きで安全待機させること</p>
+        <p class="glossary-detail">公開ボタンを連打して制限にかからないよう、完成済みの記事を大切にしまって翌日に順番に出します。あわてず安全に進めるためのルールです。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep38.html">第38回</a><a href="./ep39.html">第39回</a><a href="./ep40.html">第40回</a></div>
+      </section>
+      <section class="glossary-row" id="x_3line_post" data-cat="publish" data-search="空行なし3行告知ポスト くうぎょうなしさんぎょうこくちぽすと スマホ画面でパッと読める、3行でまとめたXの案内文 親ポストには外部URLを入れず、ハッシュタグと「AI生成」の表記だけ入れます。リンクは必要な時にリプ欄へそっと添えて、アカウントを守ります。 サイト・ストア・公開">
+        <div class="glossary-head">
+          <h2 class="glossary-term">空行なし3行告知ポスト</h2>
+          <span class="glossary-yomi">くうぎょうなしさんぎょうこくちぽすと</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+        </div>
+        <p class="glossary-short">スマホ画面でパッと読める、3行でまとめたXの案内文</p>
+        <p class="glossary-detail">親ポストには外部URLを入れず、ハッシュタグと「AI生成」の表記だけ入れます。リンクは必要な時にリプ欄へそっと添えて、アカウントを守ります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep18.html">第18回</a><a href="./ep38.html">第38回</a><a href="./ep40.html">第40回</a></div>
+      </section>
+      <section class="glossary-row" id="room_split" data-cat="workflow" data-search="専門部屋・分業 せんもんべや・ぶんぎょう グラビア・サイト・記事など役割ごとにAIのチャットを分ける工夫 1つの部屋で何でも頼むと話題が混ざってミスが増えます。学校の委員会みたいに担当を分けると、ミスも会話の重さもぐっと減ります。 AIの分業・整理術">
+        <div class="glossary-head">
+          <h2 class="glossary-term">専門部屋・分業</h2>
+          <span class="glossary-yomi">せんもんべや・ぶんぎょう</span>
+          <span class="badge badge-neutral">AIの分業・整理術</span>
+        </div>
+        <p class="glossary-short">グラビア・サイト・記事など役割ごとにAIのチャットを分ける工夫</p>
+        <p class="glossary-detail">1つの部屋で何でも頼むと話題が混ざってミスが増えます。学校の委員会みたいに担当を分けると、ミスも会話の重さもぐっと減ります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep06.html">第06回</a><a href="./ep35.html">第35回</a><a href="./ep43.html">第43回</a><a href="./ep51.html">第51回</a></div>
+      </section>
+      <section class="glossary-row" id="token_saving" data-cat="workflow" data-search="会話の軽さ・利用枠の節約 かいわのかるさ・りようわくのせつやく 必要なメモだけ読んで、AIの読み書き量と待ち時間を減らすこと 毎回分厚い辞書を全部めくるより、今使う1枚だけ開く方が速くてラクです。長くなった部屋は整理して新しい部屋へバトンタッチします。 AIの分業・整理術">
+        <div class="glossary-head">
+          <h2 class="glossary-term">会話の軽さ・利用枠の節約</h2>
+          <span class="glossary-yomi">かいわのかるさ・りようわくのせつやく</span>
+          <span class="badge badge-neutral">AIの分業・整理術</span>
+        </div>
+        <p class="glossary-short">必要なメモだけ読んで、AIの読み書き量と待ち時間を減らすこと</p>
+        <p class="glossary-detail">毎回分厚い辞書を全部めくるより、今使う1枚だけ開く方が速くてラクです。長くなった部屋は整理して新しい部屋へバトンタッチします。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep16.html">第16回</a><a href="./ep43.html">第43回</a><a href="./ep49.html">第49回</a></div>
+      </section>
+      <section class="glossary-row" id="three_layer_map" data-cat="workflow" data-search="3層地図（全体地図→班→1話メモ） さんそうちず 記事が増えても迷子にならない、3段階のファイル整理術 1枚の「全体地図」から5話ごとの「チーム表紙」、さらに「その1話だけの個別メモ」へたどります。直す時はその1枚だけ開けばOKです。 AIの分業・整理術">
+        <div class="glossary-head">
+          <h2 class="glossary-term">3層地図（全体地図→班→1話メモ）</h2>
+          <span class="glossary-yomi">さんそうちず</span>
+          <span class="badge badge-neutral">AIの分業・整理術</span>
+        </div>
+        <p class="glossary-short">記事が増えても迷子にならない、3段階のファイル整理術</p>
+        <p class="glossary-detail">1枚の「全体地図」から5話ごとの「チーム表紙」、さらに「その1話だけの個別メモ」へたどります。直す時はその1枚だけ開けばOKです。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep43.html">第43回</a><a href="./ep49.html">第49回</a><a href="./ep51.html">第51回</a></div>
+      </section>
+      <section class="glossary-row" id="role_lock" data-cat="workflow" data-search="担当ロック・番号予約 たんとうろっく・ばんごうよやく 同じ記事や作業を2つの部屋がダブってやらないための札止め 書く前に「第55回は私が書きます」と1行書いて予約します。これだけで、せっかく作った記事の重複やムダな作業をゼロにできます。 AIの分業・整理術">
+        <div class="glossary-head">
+          <h2 class="glossary-term">担当ロック・番号予約</h2>
+          <span class="glossary-yomi">たんとうろっく・ばんごうよやく</span>
+          <span class="badge badge-neutral">AIの分業・整理術</span>
+        </div>
+        <p class="glossary-short">同じ記事や作業を2つの部屋がダブってやらないための札止め</p>
+        <p class="glossary-detail">書く前に「第55回は私が書きます」と1行書いて予約します。これだけで、せっかく作った記事の重複やムダな作業をゼロにできます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep43.html">第43回</a><a href="./ep51.html">第51回</a></div>
+      </section>
+      <section class="glossary-row" id="resume_pin" data-cat="workflow" data-search="再開ピン（引き継ぎメモ） さいかいぴん 「次にどこから始めるか」を3行だけ書いたしおり 作業を止める前に必ず3行だけ更新しておきます。翌日や別の部屋から戻ってきても、3秒で前回の続きから動き出せます。 AIの分業・整理術">
+        <div class="glossary-head">
+          <h2 class="glossary-term">再開ピン（引き継ぎメモ）</h2>
+          <span class="glossary-yomi">さいかいぴん</span>
+          <span class="badge badge-neutral">AIの分業・整理術</span>
+        </div>
+        <p class="glossary-short">「次にどこから始めるか」を3行だけ書いたしおり</p>
+        <p class="glossary-detail">作業を止める前に必ず3行だけ更新しておきます。翌日や別の部屋から戻ってきても、3秒で前回の続きから動き出せます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep16.html">第16回</a><a href="./ep43.html">第43回</a><a href="./ep49.html">第49回</a></div>
+      </section>
+      <section class="glossary-row" id="blind_qa" data-cat="safety" data-search="別チーム検品（ブラインド検品） べつちーむけんぴん 作った経緯を知らない別の目が、初見の読者としてチェックすること 作り手は「言いたいこと」を知っているため見落としがちです。高校生や大学生・初心者の目で読んでもらうと、わかりにくい場所がすぐ見つかります。 検品・安全ガード">
+        <div class="glossary-head">
+          <h2 class="glossary-term">別チーム検品（ブラインド検品）</h2>
+          <span class="glossary-yomi">べつちーむけんぴん</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+        </div>
+        <p class="glossary-short">作った経緯を知らない別の目が、初見の読者としてチェックすること</p>
+        <p class="glossary-detail">作り手は「言いたいこと」を知っているため見落としがちです。高校生や大学生・初心者の目で読んでもらうと、わかりにくい場所がすぐ見つかります。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep41.html">第41回</a><a href="./ep46.html">第46回</a><a href="./ep53.html">第53回</a></div>
+      </section>
+      <section class="glossary-row" id="head_clip" data-cat="safety" data-search="頭切れチェック あたまぎれちぇっく 見出し画像でキャラの頭頂部やポニテの先が切れていないか調べる検査 せっかく可愛い表情でも、頭の上端が枠にぶつかると残念な印象になります。上に少しだけ余白をとって、毎回自動と目視の2重で確認します。 検品・安全ガード">
+        <div class="glossary-head">
+          <h2 class="glossary-term">頭切れチェック</h2>
+          <span class="glossary-yomi">あたまぎれちぇっく</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+        </div>
+        <p class="glossary-short">見出し画像でキャラの頭頂部やポニテの先が切れていないか調べる検査</p>
+        <p class="glossary-detail">せっかく可愛い表情でも、頭の上端が枠にぶつかると残念な印象になります。上に少しだけ余白をとって、毎回自動と目視の2重で確認します。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep36.html">第36回</a><a href="./ep39.html">第39回</a><a href="./ep48.html">第48回</a></div>
+      </section>
+      <section class="glossary-row" id="blue_fringe" data-cat="safety" data-search="青フリンジ（切り抜き残骸） あおふりんじ 背景を切り抜いたあと、髪のふちに青っぽい線や影が残る現象 シールをハサミで雑に切った時に白いふちが残るのと似ています。白い背景の絵をそのまま使ったり、拡大してふちを確認したりして防ぎます。 検品・安全ガード">
+        <div class="glossary-head">
+          <h2 class="glossary-term">青フリンジ（切り抜き残骸）</h2>
+          <span class="glossary-yomi">あおふりんじ</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+        </div>
+        <p class="glossary-short">背景を切り抜いたあと、髪のふちに青っぽい線や影が残る現象</p>
+        <p class="glossary-detail">シールをハサミで雑に切った時に白いふちが残るのと似ています。白い背景の絵をそのまま使ったり、拡大してふちを確認したりして防ぎます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep29.html">第29回</a><a href="./ep36.html">第36回</a></div>
+      </section>
+      <section class="glossary-row" id="non_destructive" data-cat="safety" data-search="非破壊（アーカイブ退避） ひはかい 古いファイルを完全削除せず、「保管箱」によけて残す安心ルール やり直したい時にいつでも元へ戻れる保険です。今回の第31回を書き直す時も、前の記事や画像はそのまま保管箱に大切にしまっています。 検品・安全ガード">
+        <div class="glossary-head">
+          <h2 class="glossary-term">非破壊（アーカイブ退避）</h2>
+          <span class="glossary-yomi">ひはかい</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+        </div>
+        <p class="glossary-short">古いファイルを完全削除せず、「保管箱」によけて残す安心ルール</p>
+        <p class="glossary-detail">やり直したい時にいつでも元へ戻れる保険です。今回の第31回を書き直す時も、前の記事や画像はそのまま保管箱に大切にしまっています。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep32.html">第32回</a><a href="./ep36.html">第36回</a><a href="./ep48.html">第48回</a></div>
+      </section>
+      <section class="glossary-row" id="ai_label" data-cat="safety" data-search="AI生成表記 えーあいせいせいひょうき AIを使って作った作品であることを、読者さんに分かりやすく伝える案内 記事の最後やSNSの投稿にハッシュタグや注記をそっと書いておきます。見る人との信頼を守るための大切な約束です。 検品・安全ガード">
+        <div class="glossary-head">
+          <h2 class="glossary-term">AI生成表記</h2>
+          <span class="glossary-yomi">えーあいせいせいひょうき</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+        </div>
+        <p class="glossary-short">AIを使って作った作品であることを、読者さんに分かりやすく伝える案内</p>
+        <p class="glossary-detail">記事の最後やSNSの投稿にハッシュタグや注記をそっと書いておきます。見る人との信頼を守るための大切な約束です。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep08.html">第08回</a><a href="./ep18.html">第18回</a><a href="./ep39.html">第39回</a></div>
+      </section>
+      <section class="glossary-row" id="rigging_bone" data-cat="lab3d" data-search="骨入れ（ボーン・リギング） ほねいれ 3Dのキャラクターの中に「関節の骨」を入れて動かすための仕組み あやつり人形にひもを付けるような作業です。ただ、服の「ここが腕で、ここが胴体」という境目が少しでもズレると、腕を上げた時に袖が変に伸びてしまいます。 実験枠・3D（お休み中）">
+        <div class="glossary-head">
+          <h2 class="glossary-term">骨入れ（ボーン・リギング）</h2>
+          <span class="glossary-yomi">ほねいれ</span>
+          <span class="badge badge-neutral">実験枠・3D（お休み中）</span>
+        </div>
+        <p class="glossary-short">3Dのキャラクターの中に「関節の骨」を入れて動かすための仕組み</p>
+        <p class="glossary-detail">あやつり人形にひもを付けるような作業です。ただ、服の「ここが腕で、ここが胴体」という境目が少しでもズレると、腕を上げた時に袖が変に伸びてしまいます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep23.html">第23回</a><a href="./ep27.html">第27回</a><a href="./ep31.html">第31回</a></div>
+      </section>
+      <section class="glossary-row" id="uv_map" data-cat="lab3d" data-search="型紙（展開図・UVマップ） かたがみ・てんかいず 立体の3Dモデルに色を塗るため、平らに開いた「洋服の型紙」みたいなシート サイコロを切り開いて紙にした展開図と同じ考え方。ここをきれいに開かないと、色がにじんだり模様がズレたりしてしまいます。 実験枠・3D（お休み中）">
+        <div class="glossary-head">
+          <h2 class="glossary-term">型紙（展開図・UVマップ）</h2>
+          <span class="glossary-yomi">かたがみ・てんかいず</span>
+          <span class="badge badge-neutral">実験枠・3D（お休み中）</span>
+        </div>
+        <p class="glossary-short">立体の3Dモデルに色を塗るため、平らに開いた「洋服の型紙」みたいなシート</p>
+        <p class="glossary-detail">サイコロを切り開いて紙にした展開図と同じ考え方。ここをきれいに開かないと、色がにじんだり模様がズレたりしてしまいます。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep23.html">第23回</a><a href="./ep31.html">第31回</a></div>
+      </section>
+      <section class="glossary-row" id="pause_3d" data-cat="lab3d" data-search="3Dをお休みしている理由 すりーでぃーをおやすみしているりゆう 今は手間やトラブルが重なり辛くなりやすいため、いったんお休みして調子のいい分野へ集中中 「あきらめた」のではなく「作戦の切り替え」です。今はグラビア・公式サイト・音楽・海外ストア・AI運用が順調に伸びているので、そちらを楽しく届ける方を優先しています。 実験枠・3D（お休み中）">
+        <div class="glossary-head">
+          <h2 class="glossary-term">3Dをお休みしている理由</h2>
+          <span class="glossary-yomi">すりーでぃーをおやすみしているりゆう</span>
+          <span class="badge badge-neutral">実験枠・3D（お休み中）</span>
+        </div>
+        <p class="glossary-short">今は手間やトラブルが重なり辛くなりやすいため、いったんお休みして調子のいい分野へ集中中</p>
+        <p class="glossary-detail">「あきらめた」のではなく「作戦の切り替え」です。今はグラビア・公式サイト・音楽・海外ストア・AI運用が順調に伸びているので、そちらを楽しく届ける方を優先しています。</p>
+        <div class="glossary-refs"><span>関連回:</span><a href="./ep31.html">第31回</a></div>
+      </section>
+      <div id="glossary-empty" class="empty-state" hidden>条件に一致する用語が見つかりませんでした。</div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

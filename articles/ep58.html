@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第58回｜AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖｜ハニースパイス</title>
+  <meta name="description" content="辛くならない「お休み・絞る・辞典化」＆単一JSON同期（#AI生成・全年齢向け）">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/ep58.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="第58回｜AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖｜ハニースパイス">
+  <meta property="og:description" content="辛くならない「お休み・絞る・辞典化」＆単一JSON同期（#AI生成・全年齢向け）">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/ep58.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="第58回｜AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖｜ハニースパイス">
+  <meta name="twitter:description" content="辛くならない「お休み・絞る・辞典化」＆単一JSON同期（#AI生成・全年齢向け）">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖",
+  "description": "辛くならない「お休み・絞る・辞典化」＆単一JSON同期",
+  "url": "https://honeyspise-byte.github.io/articles/ep58.html",
+  "mainEntityOfPage": "https://honeyspise-byte.github.io/articles/ep58.html",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+  "keywords": "AIとやってみた, 生成AI, AI初心者, 継続のコツ, 創作, ハニースパイス, AI生成",
+  "author": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  }
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link active" href="./index.html">記事一覧</a>
+        <a class="nav-link" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>第58回</span>
+    </nav>
+
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge badge-neutral">第58回</span>
+          <span class="badge badge-neutral">AI分業・整理術</span>
+          <span class="badge badge-ok">無料</span>
+          <span class="badge badge-warn">公開準備中</span>
+          <span class="num">更新日: 2026-12-27</span>
+        </div>
+        <h1>AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖</h1>
+        <p class="hero-lead">辛くならない「お休み・絞る・辞典化」＆単一JSON同期</p>
+        <div class="guide-line">
+          <img class="guide-avatar" src="../assets/heroines/thumb_09.webp" width="38" height="38" alt="黒瀬 雫">
+          <span>案内役: 黒瀬 雫（Honey &amp; Spice 公式オリジナル成人キャラクター・#AI生成）</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>🍯 ハニスパ制作メモ 第58回（どの回から読んでもOK！）</p>
+<p>こんにちは！個人AI創作室『ハニースパイス（@haneyspise）』の 桜庭 ゆあ（さくらば ゆあ）です。</p>
+<p>AIを使って絵やサイト、動画を作っていると、最初は毎日ワクワクするのに、気づくと「やることが多すぎて追いつかない…」「うまくいかない分野ばかり気になって疲れちゃった」という日が来ますよね。</p>
+<p>第31回で3Dをいったんお休みする決断をして、第55回では「やさしいAI制作辞典（全30語）」をまとめました。今回はその裏側で大切にしていた、<strong>長く楽しく創作を続けるための3つのコツ</strong> をお話しします。</p>
+<h2>1. 楽しく続けるための3本柱「お休み・絞る・辞典化」</h2>
+<p>ハニースパイスで実際に効いた工夫は、むずかしい根性論ではなく次の3つだけでした。</p>
+<ol><li><p><strong>お休み（うまくいかない時は正直に立ち止まる）</strong><br>直しても直しても終わらない作業は、いちど「いまはお休み！」と決めてしまうだけで気持ちがふっと軽くなります。第31回の記事も、前の成功寄りだった文章を保管箱へよけたうえで、正直な反省回へ書き直しました。</p></li><li><p><strong>絞る（いま調子のいい分野にエネルギーを集める）</strong><br>全部を同じペースで回そうとせず、グラビア・公式サイト・音楽・ストア・やさしい解説記事のように、すでに読者さんへ喜ばれている場所へ集中します。進んでいる作業はどんどん仕上がるので、達成感も戻ってきます。</p></li><li><p><strong>辞典化（くり返す言葉を1か所にまとめて迷子をなくす）</strong><br>「あの言葉の意味、前も説明したっけ？」「読み返すたびにカタカナが難しい…」と感じたら、1回だけやさしい言葉で辞典に書いておきます。それだけで自分も読者さんもグッとラクになります。</p></li></ol>
+<h2>2. 1つの辞典ファイルから「3つの場所」へ自動でおそろい反映！</h2>
+<p>辞典を作る時によく起きるのが、「記事の方だけ直したのに、自分用のメモは古いまま！」というバラバラ問題です。そこで今回は、<strong>大もとの辞典ファイルを1つだけ</strong> 用意して、そこから3つの場所へ同じ言葉を出す仕組みにしました。</p>
+<ul><li><p><strong>① 読者さん向けの無料記事（第55回）</strong>：6つの棚に30語を並べて、noteからいつでも引ける公開版。</p></li><li><p><strong>② 自分専用の右端パネル（記事一覧ボード）</strong>：「記事一覧」と「制作辞典」をタブ1つで切り替えられ、検索や <strong>「第XX回を見る」ボタン</strong> ですぐ関連記事へジャンプ可能。</p></li><li><p><strong>③ パソコンで開ける見やすい一覧ページ＆メモ</strong>：ネットなしでもサッと見返せるオーナー専用の閲覧版。</p></li></ul>
+<p>たとえるなら、給食の献立表を1枚だけ書き直せば、教室の黒板にもおうちへのおたよりにも同じ内容がパッと届くイメージです。これなら「更新めんどくさい…」が起きにくくなります。</p>
+<h2>3. 無理なく続けられる「15分ミニ点検」のすすめ</h2>
+<p>高校生や大学生の方、お仕事の合間にAI創作をしている方も、週末に15分だけ次の3つを見直してみてください。</p>
+<ul><li><p><strong>今週「楽しかった作業」はどれ？</strong> → 来週はそこから始めるだけでリズムが戻ります。</p></li><li><p><strong>今週「ずっと詰まって辛かった作業」はどれ？</strong> → 思い切ってお休み枠へ移してOKです。</p></li><li><p><strong>何度も聞き直した言葉はあった？</strong> → 1語だけでも自分の辞典メモに足しておくと、次の作業が速くなります。</p></li></ul>
+<h2>4. Before → After ＆ まとめ</h2>
+<ul><li><p><strong>Before</strong>：詰まっている分野もムリに抱え、専門用語の説明も記事ごとにバラバラになって疲れていた状態。</p></li><li><p><strong>After</strong>：<strong>「お休み・絞る・辞典化」の3原則をルール化！1つの辞典データ（30語）から公開記事・右端ボード・専用一覧ページへ同じ内容を届けられるようになりました。</strong></p></li></ul>
+<p>創作はいちばんに「自分が楽しく続けられること」が大事です。あなただけの小さな制作辞典も、1語から気軽に作ってみてくださいね。</p>
+<p>※次回の第59回（有料300円）では、今回と第56回で使った「スマホ360pxで崩れない2段ナビ・共有オーディオの競合防止・辞典タブの作り方」をそのまま使えるコードつきでまとめます！</p>
+<p>最後まで読んでくれてありがとう！役に立ったり「わかる！」と思ったりしたら、<strong>スキ（ハート）やフォロー</strong>で応援してもらえるとすごく嬉しいです🍯（スキを押すと10ヒロインの誰かがお礼を言いに来るよ！感想コメントも大歓迎です）</p>
+<hr>
+<p>🏠 <strong>総合ガイド・記事一覧（第00回）</strong>：<a href="https://note.com/haneyspise/n/nee13769cf31f" target="_blank" rel="noopener noreferrer">https://note.com/haneyspise/n/nee13769cf31f</a></p>
+<p>◀ <strong>前回（第57回）</strong>：近日公開予定</p>
+<p>👉 <strong>公式ポータル（図鑑・全33曲・無料ゲーム）</strong>：<a href="https://honeyspise-byte.github.io/" target="_blank" rel="noopener noreferrer">https://honeyspise-byte.github.io/</a></p>
+<p>👉 <strong>公式X（最新動画・実験メモ）</strong>：<a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">https://x.com/haneyspise</a></p>
+<p>※本記事に掲載しているイラスト・画像はすべてAI技術を用いて制作したAI生成作品です。登場キャラクターはすべてオリジナルの成人女性設定（全年齢向け）です。</p>
+
+
+      <div class="article-cta-bar">
+        <a class="btn primary" href="./ep59.html">次の記事（第59回）</a>
+        <a class="btn" href="./index.html">記事一覧へ戻る</a>
+        <a class="btn" href="./glossary.html">制作辞典を見る</a>
+      </div>
+        <div class="tag-row" aria-label="タグ">
+        <span class="badge badge-neutral">#AIとやってみた</span>
+        <span class="badge badge-neutral">#生成AI</span>
+        <span class="badge badge-neutral">#AI初心者</span>
+        <span class="badge badge-neutral">#継続のコツ</span>
+        <span class="badge badge-neutral">#創作</span>
+        <span class="badge badge-neutral">#ハニースパイス</span>
+        <span class="badge badge-neutral">#AI生成</span>
+        </div>
+      </div>
+
+
+
+      <nav class="pager-nav" aria-label="前後の記事">
+        <a class="pager-link" href="./ep57.html"><span class="pager-label">前の記事（第57回）</span><span class="pager-title">9名体制「フローMV室」始動！同じ原盤から2本のMV同時制作術🎬</span></a>
+        <a class="pager-link next" href="./ep59.html"><span class="pager-label">次の記事（第59回）</span><span class="pager-title">スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ハニースパイス｜Honey &amp; Spice Official Portal &amp; Heroine Showcase</title>
   <meta name="description" content="看板娘の緋月（ひづき）が案内する個人AI創作ルーム「ハニースパイス（Honey &amp; Spice）」公式ポータル＆ヒロイン図鑑。TikTok、YouTube Shorts、BOOTH、Gumroad、Xへの案内と無料4コマ漫画を公開中。（AI生成作品・全年齢向け）" />
+  <link rel="canonical" href="https://honeyspise-byte.github.io/" />
+  <link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://honeyspise-byte.github.io/" />
   <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=8" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
@@ -19,6 +23,34 @@
   <meta name="twitter:title" content="ハニースパイス｜Honey &amp; Spice 公式ポータル＆10ヒロイン図鑑" />
   <meta name="twitter:description" content="看板娘・緋月（ひづき）が案内する個人AI創作ルーム🍯 全10ヒロイン特大ショーケース＆無料ミニゲーム公開中！（AI生成・全年齢向け）" />
   <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ハニースパイス｜Honey & Spice (HSGs)",
+      "alternateName": "Weekly Honey & Spice",
+      "url": "https://honeyspise-byte.github.io/",
+      "description": "看板娘の緋月（ひづき）が案内する個人AI創作ルーム「ハニースパイス（Honey & Spice）」公式ポータル＆10ヒロイン図鑑。全33曲テーマ試聴・無料ミニゲーム4種・4コマ漫画を公開中（AI生成・オリジナル成人キャラ・全年齢向け）。",
+      "inLanguage": ["ja", "en"],
+      "isAccessibleForFree": true,
+      "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Honey & Spice (HSGs)",
+        "url": "https://honeyspise-byte.github.io/",
+        "sameAs": [
+          "https://x.com/haneyspise",
+          "https://note.com/haneyspise",
+          "https://www.youtube.com/channel/UCz1gHvRnNPOtn4AuuI_lbFg",
+          "https://www.tiktok.com/@weekly_honey_spice",
+          "https://honey-spice.booth.pm/",
+          "https://honeyspice.gumroad.com/"
+        ]
+      }
+    }
+  ]
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
@@ -142,6 +174,19 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
 
+  <!-- Non-forced English Browser Banner (JA root only; never redirects bots) -->
+  <div id="en-browser-banner" class="hidden border-b border-amber-300/70 bg-amber-50 text-slate-800 text-xs" role="region" aria-label="English portal notice">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0 truncate">
+        <span class="truncate">English portal available</span>
+        <span aria-hidden="true" class="text-slate-400">→</span>
+        <a href="./en/" class="shrink-0 font-bold text-rose-700 hover:text-rose-900 underline underline-offset-2 transition">Switch to /en/</a>
+      </div>
+      <button type="button" id="btn-en-banner-close" aria-label="Dismiss English portal banner"
+              class="shrink-0 px-2 py-0.5 rounded text-slate-500 hover:text-slate-900 hover:bg-amber-200/70 transition cursor-pointer font-bold">×</button>
+    </div>
+  </div>
+
   <!-- PC Top Ambient Header Bar (Hidden on Mobile so Mobile stays ultra-clean & identical in vertical speed) -->
   <div class="hidden lg:block border-b border-rose-200/50 bg-white/65 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-[1480px] mx-auto px-6 xl:px-8 py-2 flex items-center justify-between gap-4 text-xs">
@@ -154,15 +199,15 @@
         </span>
       </div>
       <div class="flex items-center gap-2.5 font-semibold text-slate-600 shrink-0 whitespace-nowrap">
-        <button type="button" id="nav-about" onclick="openAbout()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300/80 text-amber-900 font-extrabold shadow-xs transition cursor-pointer">🍯 ハニスパとは？</button>
-        <button type="button" id="nav-workflow" onclick="openWorkflow()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 font-extrabold shadow-xs transition cursor-pointer">🗺️ ワークフロー</button>
+        <button type="button" id="nav-about" onclick="openAbout()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300/80 text-amber-900 font-extrabold shadow-sm transition cursor-pointer">🍯 ハニスパとは？</button>
+        <button type="button" id="nav-workflow" onclick="openWorkflow()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 font-extrabold shadow-sm transition cursor-pointer">🗺️ ワークフロー</button>
         <div class="relative shrink-0" id="pc-menu-wrap">
           <button type="button" id="btn-pc-menu" onclick="togglePcMenu()" aria-expanded="false" aria-controls="pc-menu-dropdown"
-                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-rose-50 border border-rose-200/80 text-slate-700 font-extrabold shadow-xs transition cursor-pointer">
+                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-rose-50 border border-rose-200/80 text-slate-700 font-extrabold shadow-sm transition cursor-pointer">
             📂 <span id="nav-menu-lbl">メニュー</span> <span aria-hidden="true" class="text-[10px]">▾</span>
           </button>
           <div id="pc-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white/95 backdrop-blur-xl border border-rose-200/80 shadow-xl p-2 z-50 text-xs font-bold text-slate-700">
-            <a href="#showcase-section" id="nav-showcase" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">✨ ヒロイン特大図鑑</a>
+            <a href="#showcase-section" id="nav-showcase" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">ヒロイン特大図鑑</a>
             <a href="#gallery-section" id="nav-gallery" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">📖 無料4コマ＆ギャラリー</a>
             <a href="#music-section" id="nav-music" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">🎵 全員合唱＆音楽リスト</a>
             <a href="#pairs-section" id="nav-pairs" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">💞 14ペア相性マップ</a>
@@ -171,26 +216,32 @@
             <a href="./video.html" id="nav-video" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">🎬 動画シアター</a>
             <a href="./live.html" id="nav-live" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">📱 推しライブ待機室</a>
             <a href="./making.html" id="nav-making" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition">🧪 AI制作ラボ</a>
+            <a href="./articles/index.html" id="nav-articles" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-800 transition">📰 記事アーカイブ</a>
+            <a href="./en/" id="nav-en-portal" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-700 transition">🌐 English (/en/)</a>
           </div>
         </div>
-        <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold shadow-xs hover:brightness-110 transition">🎮 ミニゲーム</a>
+        <a href="./articles/index.html" id="nav-articles-top" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-amber-50 border border-rose-200/80 text-slate-700 font-bold transition">📰 記事</a>
+        <a href="./en/" id="nav-en-top" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200/80 text-slate-700 font-bold transition" hreflang="en">EN</a>
+        <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold shadow-sm hover:brightness-110 transition">🎮 ミニゲーム</a>
         <span id="pc-topbar-policy" class="hidden 2xl:inline text-[11px] text-slate-400 font-normal whitespace-nowrap">AI生成作品・オリジナル成人キャラ（全年齢）</span>
       </div>
     </div>
   </div>
 
   <!-- Mobile Sticky Quick-Jump Bar (1 clean row, hidden on PC) -->
-  <nav aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
+  <nav id="mobile-quick-nav" aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
     <div class="max-w-md mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold text-center">
       <button type="button" id="mnav-about" onclick="openAbout()" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 whitespace-nowrap cursor-pointer">🍯 ハニスパとは？</button>
       <button type="button" id="mnav-workflow" onclick="openWorkflow()" class="shrink-0 px-2.5 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-800 whitespace-nowrap cursor-pointer">🗺️ ワークフロー</button>
       <a href="./video.html" id="mnav-video" class="shrink-0 px-2.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-700 whitespace-nowrap">🎬 動画</a>
       <a href="./live.html" id="mnav-live" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">📱 ライブ</a>
       <a href="./making.html" id="mnav-making" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">🧪 ラボ</a>
+      <a href="./articles/index.html" id="mnav-articles" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📰 記事</a>
+      <a href="./en/" id="mnav-en-portal" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap" hreflang="en">🌐 EN</a>
       <a href="#gallery-section" id="mnav-gallery" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📖 4コマ</a>
       <a href="#music-section" id="mnav-music" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 whitespace-nowrap">🎵 音楽</a>
       <a href="#pairs-section" id="mnav-pairs" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">💞 ペア</a>
-      <a href="./game.html" id="mnav-game" class="shrink-0 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-xs">🎮 ゲーム</a>
+      <a href="./game.html" id="mnav-game" class="shrink-0 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-sm">🎮 ゲーム</a>
     </div>
   </nav>
 
@@ -228,7 +279,7 @@
               <img src="data:image/jpeg;base64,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" alt="看板娘・緋月" class="w-full h-full rounded-full object-cover object-top bg-white" />
             </div>
             <div class="flex items-center justify-center gap-2 mb-1">
-              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFAAUADASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAYHBQgCAwQB/8QAURAAAQMDAQQGBAoHBQUGBwAAAQACAwQFEQYHEiExE0FRYXGBCCKRoRQVIzJCYnKCsdEzUpKywcLSFhhTk/AXVIOi4SRDRVVzoyU0NTZGVtP/xAAaAQEAAgMBAAAAAAAAAAAAAAAABAUBAgMG/8QAOREAAQMCAwQJAwMDBAMAAAAAAQACAwQRBSExEkFRkRNhcYGhscHR8BQiMgZCUiPh8RVicpIWM1P/2gAMAwEAAhEDEQA/ANy0RERMJhEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQoiIiIEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQohREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQoiIiIiIiIiIiIiIiIiIiIiIiIhRERERERERERF8RF9Rdck0Mf6SWNn2nALrNfRf73B/mBaGRo1KyGk7l6EXQ2rpXcqmE/fC7WSRu+a9rvA5WQ9p0KEELkiItlhERERERERERERERERERERERERERERERCiIiIiIiIiIiIiIiIiIiIiIiIiIiLFXi+U1BO2jijkrK94zHSwjLz3nqaO8rR72sF3FbNaXGwWVPDmsTU3+hZO6mpOkr6gc4qZu/jxPIeZXlbabjdflL9VbkJ4ihpXlrB3Pdzf7gs1SUtNSQNgpYI4Im8mMaAFy2pZPxGyOvXlu7+S3sxuuZWMadQ1hyRS22M9X6aT+DR712Cytk41tfXVR6w6Xcb7G4WVRZ+nafyue3208FjpDuyXhhs9si4soYM9rm7x969LaWmb82nib4MC7UW7Yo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" alt="HSGs Logo" class="w-5 h-5 rounded-full object-cover shadow-xs" />
+              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFAAUADASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAYHBQgCAwQB/8QAURAAAQMDAQQGBAoHBQUGBwAAAQACAwQFEQYHEiExE0FRYXGBCCKRoRQVIzJCYnKCsdEzUpKywcLSFhhTk/AXVIOi4SRDRVVzoyU0NTZGVtP/xAAaAQEAAgMBAAAAAAAAAAAAAAAABAUBAgMG/8QAOREAAQMCAwQJAwMDBAMAAAAAAQACAwQRBSExEkFRkRNhcYGhscHR8BQiMgZCUiPh8RVicpIWM1P/2gAMAwEAAhEDEQA/ANy0RERMJhEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQoiIiIEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQohREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQoiIiIiIiIiIiIiIiIiIiIiIiIhRERERERERERF8RF9Rdck0Mf6SWNn2nALrNfRf73B/mBaGRo1KyGk7l6EXQ2rpXcqmE/fC7WSRu+a9rvA5WQ9p0KEELkiItlhERERERERERERERERERERERERERERERCiIiIiIiIiIiIiIiIiIiIiIiIiIiLFXi+U1BO2jijkrK94zHSwjLz3nqaO8rR72sF3FbNaXGwWVPDmsTU3+hZO6mpOkr6gc4qZu/jxPIeZXlbabjdflL9VbkJ4ihpXlrB3Pdzf7gs1SUtNSQNgpYI4Im8mMaAFy2pZPxGyOvXlu7+S3sxuuZWMadQ1hyRS22M9X6aT+DR712Cytk41tfXVR6w6Xcb7G4WVRZ+nafyue3208FjpDuyXhhs9si4soYM9rm7x969LaWmb82nib4MC7UW7Yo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" alt="HSGs Logo" class="w-5 h-5 rounded-full object-cover shadow-sm" />
               <span id="unit-badge" class="text-[11px] font-semibold tracking-wider text-amber-700 bg-amber-50 border border-amber-200/70 px-2.5 py-0.5 rounded-full">キャラユニット：HSGs</span>
             </div>
 
@@ -241,14 +292,14 @@
 
             <!-- Tag Badges -->
             <div class="flex flex-wrap justify-center gap-1.5 mt-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/70">#ハニスパGirls</span>
+              <span id="badge-hashtag" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/70">#ハニスパGirls</span>
               <span id="badge-ai" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-600 border border-rose-200/70">AI生成作品</span>
               <span id="badge-age" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/70">オリジナル成人キャラ・全年齢</span>
             </div>
           </header>
 
           <!-- Main Links Stack (Strict Order: TikTok -> YouTube Shorts -> BOOTH -> Gumroad -> X) -->
-          <nav aria-label="公式リンク一覧" class="space-y-2.5">
+          <nav id="official-links-nav" aria-label="公式リンク一覧" class="space-y-2.5">
             <!-- 1. TikTok -->
             <a href="https://www.tiktok.com/@weekly_honey_spice" target="_blank" rel="noopener noreferrer"
                class="link-btn flex items-center gap-3.5 w-full p-3.5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-900/30">
@@ -300,7 +351,7 @@
               <div class="flex-1 min-w-0 text-left">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-sm text-slate-900">BOOTH</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">日本語</span>
+                  <span id="badge-booth-lang" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">日本語</span>
                 </div>
                 <p id="desc-booth" class="text-xs text-slate-500 leading-snug mt-0.5">応援アーカイブ・デジタル写真集保管庫（週刊ハニー＆スパイス）</p>
               </div>
@@ -358,7 +409,7 @@
               <div class="flex-1 min-w-0 text-left">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-sm text-slate-900">note</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">制作記・無料</span>
+                  <span id="badge-note-free" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">制作記・無料</span>
                 </div>
                 <p id="desc-note" class="text-xs text-slate-500 leading-snug mt-0.5">AI制作の裏話・検証レポート連載（最新話まで公開中）</p>
               </div>
@@ -376,23 +427,23 @@
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <button type="button" onclick="selectHeroineAndScroll(0)" class="text-left rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/70 px-3 py-2 transition">
-                <div class="font-bold text-slate-800">#01 緋月 恋羽</div>
-                <div class="text-[10px] text-amber-700/90 font-medium">Kohane Hizuki</div>
+                <div id="pill-name-1" class="font-bold text-slate-800">#01 緋月 恋羽</div>
+                <div id="pill-sub-1" class="text-[10px] text-amber-700/90 font-medium">Kohane Hizuki</div>
                 <div id="role-hizuki" class="text-[11px] text-slate-500 mt-0.5">看板娘・甘々×ヤンデレ</div>
               </button>
               <button type="button" onclick="selectHeroineAndScroll(1)" class="text-left rounded-xl bg-sky-50/80 hover:bg-sky-100/80 border border-sky-200/70 px-3 py-2 transition">
-                <div class="font-bold text-slate-800">#02 氷室 紗夜</div>
-                <div class="text-[10px] text-sky-700/90 font-medium">Saya Himuro</div>
+                <div id="pill-name-2" class="font-bold text-slate-800">#02 氷室 紗夜</div>
+                <div id="pill-sub-2" class="text-[10px] text-sky-700/90 font-medium">Saya Himuro</div>
                 <div id="role-himuro" class="text-[11px] text-slate-500 mt-0.5">クール優等生×甘え</div>
               </button>
               <button type="button" onclick="selectHeroineAndScroll(2)" class="text-left rounded-xl bg-orange-50/80 hover:bg-orange-100/80 border border-orange-200/70 px-3 py-2 transition">
-                <div class="font-bold text-slate-800">#03 陽向 める</div>
-                <div class="text-[10px] text-orange-700/90 font-medium">Meru Hinata</div>
+                <div id="pill-name-3" class="font-bold text-slate-800">#03 陽向 める</div>
+                <div id="pill-sub-3" class="text-[10px] text-orange-700/90 font-medium">Meru Hinata</div>
                 <div id="role-hinata" class="text-[11px] text-slate-500 mt-0.5">陽だまり後輩×小悪魔</div>
               </button>
               <button type="button" onclick="selectHeroineAndScroll(3)" class="text-left rounded-xl bg-pink-50/80 hover:bg-pink-100/80 border border-pink-200/70 px-3 py-2 transition">
-                <div class="font-bold text-slate-800">#04 桜庭 ゆあ</div>
-                <div class="text-[10px] text-pink-700/90 font-medium">Yua Sakuraba</div>
+                <div id="pill-name-4" class="font-bold text-slate-800">#04 桜庭 ゆあ</div>
+                <div id="pill-sub-4" class="text-[10px] text-pink-700/90 font-medium">Yua Sakuraba</div>
                 <div id="role-sakuraba" class="text-[11px] text-slate-500 mt-0.5">王道モデル×あざと系</div>
               </button>
             </div>
@@ -401,7 +452,7 @@
               🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
-              📚 応援アーカイブ：Vol.01〜08（特別号含む日英16冊）公開中 ／ Vol.09・10 準備中
+              📚 応援アーカイブ：Vol.01〜11（特別号2冊含む日英22冊）公開中 ／ Vol.12 準備中
             </p>
           </section>
         </div>
@@ -438,7 +489,7 @@
             <div class="flex flex-wrap items-center gap-1.5 max-w-full">
               <div class="inline-flex rounded-full bg-black/40 backdrop-blur-md p-1 border border-white/15 text-[11px] font-bold">
                 <button id="btn-view-closeup" type="button" class="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm transition">
-                  ✨ <span id="lbl-closeup">特大アップ</span>
+                  <span id="lbl-closeup">特大アップ</span>
                 </button>
                 <button id="btn-view-full" type="button" class="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full text-white/75 hover:text-white transition">
                   👗 <span id="lbl-full">全身立ち絵</span>
@@ -485,9 +536,9 @@
 
                 <!-- Floating Secondary Sub-Preview Card (Shows Full Body when in Close-Up, or Close-Up when in Full Body!) -->
                 <button id="btn-swap-preview" type="button"
-                        class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-22 sm:h-30 lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
+                        class="group absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-20 w-16 h-24 sm:w-[88px] sm:h-[120px] lg:w-28 lg:h-40 rounded-2xl overflow-hidden border-2 border-white/75 bg-slate-950/75 backdrop-blur-md shadow-2xl transition hover:scale-105 hover:border-amber-300 text-left">
                   <img id="stage-sub-img" src="./assets/heroines/full_01.webp?v=8" alt="全身プレビュー" class="w-full h-full object-cover object-center opacity-95 group-hover:opacity-100 transition" />
-                  <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-xs">
+                  <span id="stage-sub-label" class="absolute bottom-1.5 inset-x-1.5 text-center text-[10px] font-extrabold bg-black/75 text-white py-0.5 px-1 rounded-md backdrop-blur-sm">
                     👗 全身へ切替
                   </span>
                 </button>
@@ -564,7 +615,7 @@
                   <span id="stage-job" class="text-white/90 leading-snug">フリーランス・クリエイティブディレクター＆HSGs広報リーダー</span>
                 </div>
                 <div class="flex items-start gap-2">
-                  <span class="shrink-0 text-amber-300 font-bold" id="lbl-spec-charm">✨ チャーム：</span>
+                  <span class="shrink-0 text-amber-300 font-bold" id="lbl-spec-charm">チャーム：</span>
                   <span id="stage-charm" class="text-white/90 leading-snug">161cm / 金髪×ピンクグラデのハイポニテ / 星が宿るルビーの瞳</span>
                 </div>
                 <div class="flex items-start gap-2">
@@ -575,7 +626,7 @@
 
               <!-- Kohane's Mascot Diary Note ("ちゃん呼び" compliant!) -->
               <div class="rounded-2xl bg-gradient-to-r from-rose-950/75 to-amber-950/60 border border-amber-300/30 px-3.5 py-2.5 flex items-start gap-2.5">
-                <img src="./assets/heroines/thumb_01.webp?v=8" alt="緋月メモ" class="w-8 h-8 rounded-full object-cover border border-amber-300/80 shrink-0 mt-0.5" />
+                <img id="kohane-memo-avatar" src="./assets/heroines/thumb_01.webp?v=8" alt="緋月メモ" class="w-8 h-8 rounded-full object-cover border border-amber-300/80 shrink-0 mt-0.5" />
                 <div class="text-xs leading-relaxed">
                   <span id="lbl-kohane-memo" class="font-extrabold text-amber-300 block text-[11px]">🍯 看板娘・緋月のひとこと紹介</span>
                   <span id="stage-diary" class="text-white/95">今日のわたし、ちょっと独占欲つよめかも…？ みんな、ちゃんと見ててね🍯</span>
@@ -593,14 +644,36 @@
                   💬 <span id="lbl-stage-novel">ミニノベルであそぶ</span>
                 </a>
                 <button id="btn-stage-fav" type="button"
-                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-xs transition cursor-pointer">
+                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-sm transition cursor-pointer">
                   🤍 <span id="lbl-stage-fav">推しにする</span>
                 </button>
                 <a id="stage-archive-link" href="https://honey-spice.booth.pm/items/9476494" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 text-xs font-bold backdrop-blur-xs transition whitespace-nowrap">
+                   class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 text-xs font-bold backdrop-blur-sm transition whitespace-nowrap">
                   📚 <span id="lbl-stage-archive">応援アーカイブ</span>
                 </a>
                 <div id="stage-pair-chips" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-0.5"></div>
+              </div>
+
+              <!-- Oshi X Share Helper (URL-optional / safe, zero hard-sell) -->
+              <div id="oshi-share-box" class="mt-3 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="oshi-share-title" class="text-[11px] font-extrabold text-amber-200">𝕏 推しをXでシェア</span>
+                  <label class="inline-flex items-center gap-1.5 text-[10px] font-bold text-white/75 cursor-pointer select-none">
+                    <input id="chk-share-url" type="checkbox" class="accent-amber-300 w-3.5 h-3.5 rounded" />
+                    <span id="lbl-share-url">ポータルURLを添える（任意）</span>
+                  </label>
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <button id="btn-copy-oshi-share" type="button" onclick="copyOshiShareText()"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-extrabold transition cursor-pointer">
+                    📋 <span id="lbl-copy-oshi">シェア文をコピー</span>
+                  </button>
+                  <a id="link-x-oshi-intent" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-white/25 text-white text-[11px] font-extrabold transition">
+                    𝕏 <span id="lbl-open-x">Xで投稿を開く</span>
+                  </a>
+                  <span id="oshi-share-tags" class="text-[10px] font-bold text-white/65 whitespace-nowrap">#ハニスパGirls #AI生成</span>
+                </div>
               </div>
             </div>
           </div>
@@ -628,6 +701,56 @@
     </div>
 
     <!-- =======================================================================
+         FIRST-TIME VISITOR 30-SECOND ONBOARDING STRIP (5 Free & Safe Paths)
+         ======================================================================= -->
+    <section id="onboarding-section" aria-label="初めての方へ 30秒案内" class="mt-7 lg:mt-10">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 border border-amber-200/75">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-widest uppercase text-amber-600">FIRST-TIME GUIDE · 30 SECONDS</span>
+            <h2 id="onboard-title" class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">🍯 初めての方へ 30秒案内</h2>
+          </div>
+          <span id="onboard-ai-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
+        </div>
+        <p id="onboard-sub" class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          ハニースパイス（HSGs）の楽しみ方を5つの入口にまとめました！気になるものからのぞいてみてくださいね。
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          <a href="#music-section" class="link-btn rounded-2xl p-3 sm:p-3.5 bg-amber-50/85 border border-amber-200/80 flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-sm font-black text-slate-900">
+              <span>🎵</span><span id="ob-1-title" class="truncate">聴く</span>
+            </div>
+            <p id="ob-1-desc" class="text-[11px] text-slate-600 leading-snug">全33曲・全員合唱を無料試聴</p>
+          </a>
+          <a href="./game.html?mode=quiz" class="link-btn rounded-2xl p-3 sm:p-3.5 bg-rose-50/85 border border-rose-200/80 flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-sm font-black text-slate-900">
+              <span>🎮</span><span id="ob-2-title" class="truncate">遊ぶ</span>
+            </div>
+            <p id="ob-2-desc" class="text-[11px] text-slate-600 leading-snug">相性診断・ノベル・14ペア無料</p>
+          </a>
+          <a href="#gallery-section" class="link-btn rounded-2xl p-3 sm:p-3.5 bg-pink-50/85 border border-pink-200/80 flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-sm font-black text-slate-900">
+              <span>📖</span><span id="ob-3-title" class="truncate">読む</span>
+            </div>
+            <p id="ob-3-desc" class="text-[11px] text-slate-600 leading-snug">日常4コマ＆お正月イラスト</p>
+          </a>
+          <a href="./making.html" class="link-btn rounded-2xl p-3 sm:p-3.5 bg-sky-50/85 border border-sky-200/80 flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-sm font-black text-slate-900">
+              <span>🧪</span><span id="ob-4-title" class="truncate">制作を見る</span>
+            </div>
+            <p id="ob-4-desc" class="text-[11px] text-slate-600 leading-snug">動画進化比較＆5モデル監査</p>
+          </a>
+          <a id="onboard-support-link" href="https://honey-spice.booth.pm/" target="_blank" rel="noopener noreferrer" class="link-btn col-span-2 sm:col-span-1 rounded-2xl p-3 sm:p-3.5 bg-purple-50/85 border border-purple-200/80 flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-sm font-black text-slate-900">
+              <span>📚</span><span id="ob-5-title" class="truncate">応援する</span>
+            </div>
+            <p id="ob-5-desc" class="text-[11px] text-slate-600 leading-snug">50P写真集保管庫（BOOTH）</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
          BELOW THE FOLD: FREE 4-KOMA & WORLD ILLUSTRATION GALLERY (Zero Sales Push!)
          ======================================================================= -->
     <section id="gallery-section" class="mt-8 lg:mt-12">
@@ -651,7 +774,7 @@
               <span id="koma-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80">
                 📖 X公開 4コマ漫画
               </span>
-              <span class="text-[11px] text-slate-400 font-semibold">#ハニスパGirls #AI生成</span>
+              <span id="koma-hashtags" class="text-[11px] text-slate-400 font-semibold">#ハニスパGirls #AI生成</span>
             </div>
             <h3 id="koma-title" class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">
               『今夜は4人でクリスマス女子会！…のはずが⚡』
@@ -663,7 +786,7 @@
 
           <div onclick="openLightbox('./assets/gallery/christmas_4koma.webp', document.getElementById('koma-title').textContent)"
                class="group relative flex-1 min-h-[340px] max-h-[540px] lg:max-h-[600px] rounded-2xl overflow-hidden border border-rose-100 bg-slate-900 cursor-zoom-in">
-            <img src="./assets/gallery/christmas_4koma.webp" alt="HSGs クリスマス4コマ漫画" loading="lazy"
+            <img id="koma-img" src="./assets/gallery/christmas_4koma.webp" alt="HSGs クリスマス4コマ漫画" loading="lazy"
                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-4 flex items-center justify-between text-white">
               <span id="koma-zoom-lbl" class="text-xs font-bold">🔍 タップして全4コマを拡大して読む</span>
@@ -690,9 +813,9 @@
             </p>
             <div onclick="openLightbox('./assets/gallery/hizuki_world_greeting.webp', document.getElementById('world-title').textContent)"
                  class="group relative rounded-2xl overflow-hidden border border-amber-100 cursor-zoom-in shadow-sm">
-              <img src="./assets/gallery/hizuki_world_greeting.webp" alt="緋月 ワールドグリーティング" loading="lazy"
+              <img id="world-img" src="./assets/gallery/hizuki_world_greeting.webp" alt="緋月 ワールドグリーティング" loading="lazy"
                    class="w-full h-auto block group-hover:scale-[1.02] transition duration-300" />
-              <span id="world-zoom-lbl" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-xs">
+              <span id="world-zoom-lbl" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-sm">
                 🔍 高画質で拡大
               </span>
             </div>
@@ -716,7 +839,7 @@
                     緋月＆全10ヒロインと無料で遊べるミニゲーム公開中！
                   </h3>
                   <p id="lab-desc" class="text-xs sm:text-sm text-white/80 leading-relaxed mt-1">
-                    ブラウザでそのまま遊べる「10ヒロイン相性診断クイズ」＆分岐会話「おしゃべりミニノベル」がプレイできます！全10個のクリアエンブレムを集めよう🍯✨
+                    ブラウザでそのまま遊べる「10ヒロイン相性診断クイズ」＆分岐会話「おしゃべりミニノベル」がプレイできます！全10個のクリアエンブレムを集めよう🍯
                   </p>
                 </div>
               </div>
@@ -726,15 +849,15 @@
                   💘 相性診断
                 </a>
                 <a href="./game.html?mode=novel" id="lab-cta-novel"
-                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-sm transition">
                   💬 ミニノベル
                 </a>
                 <a href="./game.html?mode=pair" id="lab-cta-pair"
-                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-sm transition">
                   🎀 14ペア劇場
                 </a>
                 <a href="./game.html?mode=cafe" id="lab-cta-cafe"
-                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-xs transition">
+                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.14] hover:bg-white/[0.24] border border-white/20 text-white text-xs font-extrabold backdrop-blur-sm transition">
                   ☕ カフェ会話
                 </a>
               </div>
@@ -756,13 +879,13 @@
             全10ヒロイン身長差＆三面図比較ポスター
           </h3>
           <p id="lineup-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-            151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです✨
+            151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです
           </p>
           <div onclick="openLightbox('./assets/gallery/10_heroines_lineup.webp?v=8', document.getElementById('lineup-title').textContent)"
                class="group relative rounded-2xl overflow-hidden border border-purple-100 bg-white cursor-zoom-in shadow-sm">
-            <img src="./assets/gallery/10_heroines_lineup.webp?v=8" alt="HSGs 全10ヒロイン比較一覧ポスター" loading="lazy"
+            <img id="lineup-img" src="./assets/gallery/10_heroines_lineup.webp?v=8" alt="HSGs 全10ヒロイン比較一覧ポスター" loading="lazy"
                  class="w-full h-auto block group-hover:scale-[1.015] transition duration-300" />
-            <span id="lineup-zoom-lbl" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-xs">
+            <span id="lineup-zoom-lbl" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-sm">
               🔍 拡大して見る
             </span>
           </div>
@@ -819,43 +942,49 @@
       <!-- Third Row: New Year Special (Vol.10) Free Kimono Preview Gallery -->
       <article class="glass-card rounded-3xl p-4 sm:p-6 mt-6 border border-rose-200/70">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span id="ny-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80">
-            🎍 季節の無料展示
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="ny-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80">
+              🎍 季節の無料展示
+            </span>
+            <a id="ny-archive-link" href="https://honey-spice.booth.pm/items/9541325" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200/80 transition whitespace-nowrap">
+              <span id="ny-archive-lbl">📚 Vol.10 応援アーカイブ</span>
+            </a>
+          </div>
           <span id="ny-ai-tag" class="text-[11px] text-slate-400 font-semibold">#AI生成</span>
         </div>
         <h3 id="ny-title" class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
           お正月4人特別号・晴れ着プレビューギャラリー（第2期4ヒロイン）
         </h3>
         <p id="ny-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-          白雪紬・橘琥珀・月城玲奈・紅林ももかの4人が振袖姿でお出迎え！タップすると高画質で拡大できます✨（全年齢・無料展示）
+          白雪紬・橘琥珀・月城玲奈・紅林ももかの4人が振袖姿でお出迎え！タップすると高画質で拡大できます（全年齢・無料展示）
         </p>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <button type="button" onclick="openLightbox('./assets/gallery/newyear_05_tsumugi.webp', document.getElementById('ny-cap-5').textContent + ' — ' + document.getElementById('ny-title').textContent)"
-                  class="group rounded-2xl overflow-hidden border border-sky-100 bg-white shadow-xs hover:shadow-md transition text-left cursor-zoom-in">
+                  class="group rounded-2xl overflow-hidden border border-sky-100 bg-white shadow-sm hover:shadow-md transition text-left cursor-zoom-in">
             <div class="aspect-[2/3] overflow-hidden bg-slate-100">
-              <img src="./assets/gallery/newyear_05_tsumugi.webp" alt="白雪 紬 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
+              <img id="ny-img-5" src="./assets/gallery/newyear_05_tsumugi.webp" alt="白雪 紬 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
             </div>
             <div id="ny-cap-5" class="px-3 py-2 text-xs font-extrabold text-slate-800 truncate">#05 白雪 紬</div>
           </button>
           <button type="button" onclick="openLightbox('./assets/gallery/newyear_06_kohaku.webp', document.getElementById('ny-cap-6').textContent + ' — ' + document.getElementById('ny-title').textContent)"
-                  class="group rounded-2xl overflow-hidden border border-orange-100 bg-white shadow-xs hover:shadow-md transition text-left cursor-zoom-in">
+                  class="group rounded-2xl overflow-hidden border border-orange-100 bg-white shadow-sm hover:shadow-md transition text-left cursor-zoom-in">
             <div class="aspect-[2/3] overflow-hidden bg-slate-100">
-              <img src="./assets/gallery/newyear_06_kohaku.webp" alt="橘 琥珀 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
+              <img id="ny-img-6" src="./assets/gallery/newyear_06_kohaku.webp" alt="橘 琥珀 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
             </div>
             <div id="ny-cap-6" class="px-3 py-2 text-xs font-extrabold text-slate-800 truncate">#06 橘 琥珀</div>
           </button>
           <button type="button" onclick="openLightbox('./assets/gallery/newyear_07_reina.webp', document.getElementById('ny-cap-7').textContent + ' — ' + document.getElementById('ny-title').textContent)"
-                  class="group rounded-2xl overflow-hidden border border-purple-100 bg-white shadow-xs hover:shadow-md transition text-left cursor-zoom-in">
+                  class="group rounded-2xl overflow-hidden border border-purple-100 bg-white shadow-sm hover:shadow-md transition text-left cursor-zoom-in">
             <div class="aspect-[2/3] overflow-hidden bg-slate-100">
-              <img src="./assets/gallery/newyear_07_reina.webp" alt="月城 玲奈 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
+              <img id="ny-img-7" src="./assets/gallery/newyear_07_reina.webp" alt="月城 玲奈 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
             </div>
             <div id="ny-cap-7" class="px-3 py-2 text-xs font-extrabold text-slate-800 truncate">#07 月城 玲奈</div>
           </button>
           <button type="button" onclick="openLightbox('./assets/gallery/newyear_08_momoka.webp', document.getElementById('ny-cap-8').textContent + ' — ' + document.getElementById('ny-title').textContent)"
-                  class="group rounded-2xl overflow-hidden border border-rose-100 bg-white shadow-xs hover:shadow-md transition text-left cursor-zoom-in">
+                  class="group rounded-2xl overflow-hidden border border-rose-100 bg-white shadow-sm hover:shadow-md transition text-left cursor-zoom-in">
             <div class="aspect-[2/3] overflow-hidden bg-slate-100">
-              <img src="./assets/gallery/newyear_08_momoka.webp" alt="紅林 ももか 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
+              <img id="ny-img-8" src="./assets/gallery/newyear_08_momoka.webp" alt="紅林 ももか 晴れ着" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
             </div>
             <div id="ny-cap-8" class="px-3 py-2 text-xs font-extrabold text-slate-800 truncate">#08 紅林 ももか</div>
           </button>
@@ -984,8 +1113,8 @@
         <!-- Expand / Collapse Button -->
         <div id="portal-pairs-toggle-wrap" class="mt-5 text-center">
           <button id="btn-pairs-toggle" type="button"
-                  class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[13px] sm:text-xs font-extrabold shadow-xs transition cursor-pointer">
-            ✨ ほかの11ペアをすべて見る（全14組）
+                  class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[13px] sm:text-xs font-extrabold shadow-sm transition cursor-pointer">
+            ほかの11ペアをすべて見る（全14組）
           </button>
         </div>
       </div>
@@ -1003,7 +1132,7 @@
               🎀 ハニスパガールズ（HSGs）全10メンバー図鑑
             </h2>
           </div>
-          <span id="roster-hint" class="text-xs text-slate-500">カードをクリックすると上の特大ステージに切り替わります✨</span>
+          <span id="roster-hint" class="text-xs text-slate-500">カードをクリックすると上の特大ステージに切り替わります。</span>
         </div>
 
         <div id="full-roster-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
@@ -1436,13 +1565,15 @@
       ja: {
         docTitle: 'ハニースパイス｜Honey & Spice Official Portal & Heroine Showcase',
         pcTopbarSub: '看板娘・緋月（ひづき）が案内する個人AI創作実験室 ＆ HSGs 10ヒロイン特大ショーケース',
-        navShowcase: '✨ ヒロイン特大図鑑',
+        navShowcase: 'ヒロイン特大図鑑',
         navGallery: '📖 無料4コマ＆ギャラリー',
         navMusic: '🎵 全員合唱＆音楽リスト',
         navPairs: '💞 14ペア相性マップ',
         navVideo: '🎬 動画シアター',
         navLive: '📱 推しライブ待機室',
         navMaking: '🧪 AI制作ラボ',
+        navArticles: '📰 記事アーカイブ',
+        navArticlesTop: '📰 記事',
         navRoster: '🎀 全10メンバー',
         navGame: '🎮 ミニゲーム',
         navAbout: '🍯 ハニスパとは？',
@@ -1457,9 +1588,9 @@
         workflowLead: '『ハニースパイス』がこれまで作ってきた流れと、これからの展開を1枚にまとめました！',
         workflowSteps: [
           ['✅ 01', '設計・10人統一', '全10人の設定・身長差（151〜167cm）・外見ルールを統一して土台を完成。'],
-          ['✅ 02', '出版・SNS無料発信', '第1〜8号（特別号含む日英16冊）の写真集を公開＆4コマ・ショート動画を発信中。'],
-          ['✅ 03', '公式サイト＆推し機能', '4つの無料ミニゲーム、全33曲（10人×3種＋全員合唱3種）、無料オフショット24枚が稼働中。'],
-          ['🚧 04', 'これからの拡大予定', '第9〜12号の完成と、全10人分のボイス収録を順次追加予定。'],
+          ['✅ 02', '出版・SNS無料発信', '第1〜11号（特別号2冊含む日英22冊）の写真集を公開＆4コマ・ショート動画を発信中。'],
+          ['✅ 03', '公式サイト＆推し機能', '4つの無料ミニゲーム、全33曲、全10人・無料オフショット30枚、第1期4名の本物ライブ動画が稼働中。'],
+          ['🚧 04', 'これからの拡大予定', '最終巻 Vol.12（星宮 愛莉）の完成と、第2期・第3期のライブ動画・ボイスを順次追加予定。'],
           ['🚀 05', '動画・3D・音楽へ大展開', 'ショートMV・3Dモデル展示・テーマ曲・裏話4コマまで、表現の世界を大きく広げていきます。']
         ],
         workflowNote: '※掲載スライド・作品はすべてAI生成（オリジナル成人キャラ設定・全年齢向け）です。',
@@ -1476,10 +1607,11 @@
           ['✍️', 'AI制作の裏話レポート', '開発の失敗談やAI活用ノウハウを、X記事やnoteで連載。']
         ],
         aboutNote: '※掲載作品はすべてAI生成です。登場キャラクターはすべてオリジナルの成人キャラクター設定（全年齢向け）です。',
-        mnavShowcase: '✨ 図鑑',
+        mnavShowcase: '図鑑',
         mnavVideo: '🎬 動画',
         mnavLive: '📱 ライブ',
         mnavMaking: '🧪 ラボ',
+        mnavArticles: '📰 記事',
         mnavGallery: '📖 4コマ',
         mnavMusic: '🎵 音楽',
         mnavPairs: '💞 ペア',
@@ -1490,6 +1622,10 @@
         brandTitle: 'ハニースパイス',
         brandBio: '看板娘の緋月（ひづき）が案内する個人AI創作ルームへようこそ🍯 日常の4コマやショート動画はSNSで無料公開中！お気に入りの作品や制作の記録をゆるっとのぞいていってくださいね。',
         badgeAi: 'AI生成作品',
+        badgeHashtag: '#ハニスパGirls',
+        badgeBoothLang: '日本語',
+        badgeNoteFree: '制作記・無料',
+        komaHashtags: '#ハニスパGirls #AI生成',
         aiTag: '#AI生成',
         aiSongLabel: '#AI生成（Lyria 4 / SynthID）',
         badgeAge: 'オリジナル成人キャラ・全年齢',
@@ -1506,7 +1642,7 @@
         roleHimuro: 'クール優等生×甘え',
         roleHinata: '陽だまり後輩×小悪魔',
         roleSakuraba: '王道モデル×あざと系',
-        archiveNote: '📚 応援アーカイブ：Vol.01〜08（特別号含む日英16冊）公開中 ／ Vol.09・10 準備中',
+        archiveNote: '📚 応援アーカイブ：Vol.01〜11（特別号2冊含む日英22冊）公開中 ／ Vol.12 準備中',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: '特大アップ',
         lblFull: '全身立ち絵',
@@ -1528,11 +1664,12 @@
         offshotsSoon: '無料オフショット3枚 準備中',
         lineupBadge: '🎀 最新ラインナップ',
         lineupTitle: '全10ヒロイン身長差＆三面図比較ポスター',
-        lineupDesc: '151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです✨',
+        lineupDesc: '151cmのももかちゃんから167cmの玲奈ちゃんまで、髪型・シルエット・瞳を全媒体で統一した最新版ポスターです',
         lineupZoom: '🔍 拡大して見る',
         nyBadge: '🎍 季節の無料展示',
+        nyArchiveLbl: '📚 Vol.10 応援アーカイブ',
         nyTitle: 'お正月4人特別号・晴れ着プレビューギャラリー（第2期4ヒロイン）',
-        nyDesc: '白雪紬・橘琥珀・月城玲奈・紅林ももかの4人が振袖姿でお出迎え！タップすると高画質で拡大できます✨（全年齢・無料展示）',
+        nyDesc: '白雪紬・橘琥珀・月城玲奈・紅林ももかの4人が振袖姿でお出迎え！タップすると高画質で拡大できます（全年齢・無料展示）',
         nyCap5: '#05 白雪 紬',
         nyCap6: '#06 橘 琥珀',
         nyCap7: '#07 月城 玲奈',
@@ -1542,7 +1679,7 @@
         hubVideoTitle: 'ショート動画＆MVシアター',
         hubVideoDesc: 'Flow壁紙・瞬き・ダンス・Grok 5秒メドレー',
         hubLiveTitle: '推しライブ待機室',
-        hubLiveDesc: 'ゆる揺れ壁紙・まったりBGM・25分作業タイマー',
+        hubLiveDesc: '第1期4名の本物動画ループ・3モードBGM・25分作業タイマー',
         hubMakingTitle: 'AI制作ラボ＆進化アーカイブ',
         hubMakingDesc: 'v0→v4動画比較・5モデル比較・外見固定ルール',
         hubDevTitle: '新ルーム・追加コンテンツ（開発中）',
@@ -1550,10 +1687,10 @@
         lblAutoOn: '停止',
         lblAutoOff: '自動',
         subToFull: '👗 全身へ切替',
-        subToClose: '✨ アップへ切替',
+        subToClose: 'アップへ切替',
         voiceLabel: 'CHARACTER VOICE / セリフ',
         lblJob: '💼 普段の顔：',
-        lblCharm: '✨ チャーム：',
+        lblCharm: 'チャーム：',
         lblFav: '☕ 好物：',
         lblKohaneMemo: '🍯 看板娘・緋月のひとこと紹介',
         lblStageNovel: 'ミニノベルであそぶ',
@@ -1576,7 +1713,7 @@
         worldZoomLbl: '🔍 高画質で拡大',
         labBadge: '● NOW PLAYABLE! · HSGs INTERACTIVE LAB',
         labTitle: '緋月＆全10ヒロインと無料で遊べるミニゲーム公開中！',
-        labDesc: '相性診断・10人ミニノベル・14ペア劇場・タップ会話カフェの4モードが無料で遊べます！エンブレム＆スタンプを集めよう🍯✨',
+        labDesc: '相性診断・10人ミニノベル・14ペア劇場・タップ会話カフェの4モードが無料で遊べます！エンブレム＆スタンプを集めよう🍯',
         labCtaQuiz: '💘 相性診断',
         labCtaNovel: '💬 ミニノベル',
         labCtaPair: '🎀 14ペア劇場',
@@ -1584,7 +1721,7 @@
         pairsHeading: '💞 可愛いペア相性マップ',
         pairsSub: 'おすすめ3ペアをピックアップ中！ヒロインで絞り込むか、全14ペアをひらいてみてね🎀',
         pairsPlayAll: '🎭 全14ペア劇場へ',
-        pairsExpand: '✨ ほかの11ペアをすべて見る（全14組）',
+        pairsExpand: 'ほかの11ペアをすべて見る（全14組）',
         pairsCollapse: '▲ おすすめ3ペアにたたむ',
         pairCardPlay: '🎭 劇場で見る →',
         musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
@@ -1613,20 +1750,36 @@
         plOpenLbl: '開く ↗',
         rosterNovelCta: '💬 ノベル',
         rosterHeading: '🎀 ハニスパガールズ（HSGs）全10メンバー図鑑',
-        rosterHint: 'カードをクリックすると上の特大ステージに切り替わります✨',
+        rosterHint: 'カードをクリックすると上の特大ステージに切り替わります。',
+        onboardTitle: '🍯 初めての方へ 30秒案内',
+        onboardAiPill: '#AI生成 · 全年齢無料案内',
+        onboardSub: 'ハニースパイス（HSGs）の楽しみ方を5つの入口にまとめました！気になるものからのぞいてみてくださいね。',
+        ob1Title: '聴く', ob1Desc: '全33曲・全員合唱を無料試聴',
+        ob2Title: '遊ぶ', ob2Desc: '相性診断・ノベル・14ペア無料',
+        ob3Title: '読む', ob3Desc: '日常4コマ＆お正月イラスト',
+        ob4Title: '制作を見る', ob4Desc: '動画進化比較＆5モデル監査',
+        ob5Title: '応援する', ob5Desc: '50P写真集保管庫（BOOTH）',
+        oshiShareTitle: '𝕏 推しをXでシェア',
+        lblShareUrl: 'ポータルURLを添える（任意）',
+        lblCopyOshi: 'シェア文をコピー',
+        lblOpenX: 'Xで投稿を開く',
+        oshiShareTags: '#ハニスパGirls #AI生成',
+        oshiCopiedToast: '推しシェア文をコピーしました！𝕏',
         footerNote: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。',
         toastText: 'ポータルURLをコピーしました'
       },
       en: {
         docTitle: 'Honey & Spice | Official Portal & 10-Heroine Showcase (HSGs)',
         pcTopbarSub: 'Indie AI Creative Lab Guided by Mascot Kohane Hizuki & HSGs 10-Heroine Jumbo Showcase',
-        navShowcase: '✨ Heroine Showcase',
+        navShowcase: 'Heroine Showcase',
         navGallery: '📖 Free 4-Koma & Art',
         navMusic: '🎵 Chorus & Playlists',
         navPairs: '💞 14 Pair Map',
         navVideo: '🎬 Video Theater',
         navLive: '📱 Cozy Live Lounge',
         navMaking: '🧪 AI Making Lab',
+        navArticles: '📰 Articles',
+        navArticlesTop: '📰 Articles',
         navRoster: '🎀 All 10',
         navGame: '🎮 Mini Games',
         navAbout: '🍯 About',
@@ -1641,9 +1794,9 @@
         workflowLead: 'A quick visual snapshot of what Honey & Spice has built so far — and where we are headed next!',
         workflowSteps: [
           ['✅ 01', 'Design & Ver. 3.1 Cast', 'Unified character bible, eyes, outfits, and 151–167cm heights across all 10 heroines.'],
-          ['✅ 02', 'Publish & Free SNS', '16 JP/EN digital artbooks live (Vol.01–08 incl. Special) plus free 4-koma comics & shorts.'],
-          ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, 33 tracks (all 10 × JP/EN/Music Box + All-10 Chorus), and 24 free offshots live.'],
-          ['🚧 04', 'Expand (Next)', 'Complete Vol.09–12 and roll out character voices for all 10 heroines.'],
+          ['✅ 02', 'Publish & Free SNS', '22 JP/EN digital artbooks live (Vol.01–11 incl. 2 Specials) plus free 4-koma comics & shorts.'],
+          ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, 33 tracks, 30 free offshots (all 10 heroines), and Gen 1 Quartet live video loops.'],
+          ['🚧 04', 'Expand (Next)', 'Complete Vol.12 (Airi Hoshimiya) and roll out Gen 2–3 live loops & voices.'],
           ['🚀 05', 'Video, 3D & Music Expansion', 'Expanding into short MVs, 3D model showcases, original music, and backstage 4-koma worldwide.']
         ],
         workflowNote: '*All slides and works are AI-generated (original adult cast, all-ages content).',
@@ -1660,10 +1813,11 @@
           ['✍️', 'Behind-the-Scenes AI Reports', 'Failures and AI know-how, serialized in X Articles and note.']
         ],
         aboutNote: '*All works are AI-generated. All characters are original adult characters (all-ages content).',
-        mnavShowcase: '✨ Cast',
+        mnavShowcase: 'Cast',
         mnavVideo: '🎬 Videos',
         mnavLive: '📱 Live',
         mnavMaking: '🧪 Lab',
+        mnavArticles: '📰 Articles',
         mnavGallery: '📖 Comic',
         mnavMusic: '🎵 Music',
         mnavPairs: '💞 Pairs',
@@ -1674,6 +1828,10 @@
         brandTitle: 'Honey & Spice',
         brandBio: 'Welcome to Honey & Spice — an indie AI creative room guided by our mascot Kohane Hizuki! 🍯 Enjoy our free comics & short videos on SNS, and explore our cozy HSGs world.',
         badgeAi: 'AI-Generated Art',
+        badgeHashtag: '#HSGs',
+        badgeBoothLang: 'Japanese',
+        badgeNoteFree: 'Devlogs · Free',
+        komaHashtags: '#HSGs #AIGenerated',
         aiTag: '#AIGenerated',
         aiSongLabel: '#AIGenerated (Lyria 4 / SynthID)',
         badgeAge: 'Original Adult Cast · All Ages',
@@ -1690,7 +1848,7 @@
         roleHimuro: 'Cool Honor Student',
         roleHinata: 'Sunny Junior',
         roleSakuraba: 'Classic Model',
-        archiveNote: '📚 Support Archive: Vol.01–08 incl. Special live (16 JP/EN editions) / Vol.09–10 coming soon',
+        archiveNote: '📚 Support Archive: Vol.01–11 incl. 2 Specials live (22 JP/EN editions) / Vol.12 coming soon',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: 'Close-Up',
         lblFull: 'Full Body',
@@ -1712,11 +1870,12 @@
         offshotsSoon: '3 Free Offshots Coming Soon',
         lineupBadge: '🎀 Latest Lineup',
         lineupTitle: 'All 10 Heroines Height & Turnaround Poster',
-        lineupDesc: 'From 151cm Momoka to 167cm Reina — hairstyles, silhouettes and eyes unified across every medium under Ver. 3.1 specs✨',
+        lineupDesc: 'From 151cm Momoka to 167cm Reina — hairstyles, silhouettes and eyes unified across every medium under Ver. 3.1 specs.',
         lineupZoom: '🔍 Tap to zoom',
         nyBadge: '🎍 Free Seasonal Preview',
+        nyArchiveLbl: '📚 Vol.10 Support Archive',
         nyTitle: 'New Year Special · Free Kimono Preview (Gen 2 Quartet)',
-        nyDesc: 'Tsumugi, Kohaku, Reina & Momoka greet you in festive kimono! Tap any card to zoom HD ✨ (All-ages free preview)',
+        nyDesc: 'Tsumugi, Kohaku, Reina & Momoka greet you in festive kimono! Tap any card to zoom HD (All-ages free preview)',
         nyCap5: '#05 Tsumugi Shirayuki',
         nyCap6: '#06 Kohaku Tachibana',
         nyCap7: '#07 Reina Tsukishiro',
@@ -1726,7 +1885,7 @@
         hubVideoTitle: 'Short Video & MV Theater',
         hubVideoDesc: 'Flow wallpapers, blinks, dance & Grok 5s medleys',
         hubLiveTitle: 'Cozy Live Lounge',
-        hubLiveDesc: 'Looped wallpaper, chill BGM & 25-min study timer',
+        hubLiveDesc: 'Gen 1 Quartet real video loops, 3-mode BGM & 25-min timer',
         hubMakingTitle: 'AI Making Lab & Archive',
         hubMakingDesc: 'v0→v4 motion diff, 5-model sheet & Ver. 3.1 specs',
         hubDevTitle: 'New Room & Extras (In Dev)',
@@ -1734,10 +1893,10 @@
         lblAutoOn: 'Pause',
         lblAutoOff: 'Auto',
         subToFull: '👗 Full Body',
-        subToClose: '✨ Close-Up',
+        subToClose: 'Close-Up',
         voiceLabel: 'CHARACTER VOICE',
         lblJob: '💼 Role:',
-        lblCharm: '✨ Charm:',
+        lblCharm: 'Charm:',
         lblFav: '☕ Favorites:',
         lblKohaneMemo: '🍯 Mascot Hizuki\'s Note',
         lblStageNovel: 'Play Mini-Novel',
@@ -1760,7 +1919,7 @@
         worldZoomLbl: '🔍 Zoom HD',
         labBadge: '● NOW PLAYABLE! · HSGs INTERACTIVE LAB',
         labTitle: 'Free Browser Mini-Games With All 10 HSGs Heroines!',
-        labDesc: 'Enjoy 4 free browser modes: Compatibility Quiz, 10-Heroine Visual Novel, 14-Pair Theater, and Tap Café Chat! 🍯✨',
+        labDesc: 'Enjoy 4 free browser modes: Compatibility Quiz, 10-Heroine Visual Novel, 14-Pair Theater, and Tap Café Chat! 🍯',
         labCtaQuiz: '💘 Quiz',
         labCtaNovel: '💬 Mini-Novel',
         labCtaPair: '🎀 Pair Theater',
@@ -1768,7 +1927,7 @@
         pairsHeading: '💞 Cute Pair Map',
         pairsSub: 'Showing 3 featured duos — filter by heroine or expand all 14 pairs! 🎀',
         pairsPlayAll: '🎭 Pair Theater',
-        pairsExpand: '✨ View all 14 cute pairs',
+        pairsExpand: 'View all 14 cute pairs',
         pairsCollapse: '▲ Collapse to featured 3',
         pairCardPlay: '🎭 Watch →',
         musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
@@ -1797,7 +1956,21 @@
         plOpenLbl: 'Open ↗',
         rosterNovelCta: '💬 Novel',
         rosterHeading: '🎀 Honey & Spice Girls (HSGs) — Full 10-Heroine Roster',
-        rosterHint: 'Click any heroine card to spotlight her on the Jumbo Stage above✨',
+        rosterHint: 'Click any heroine card to spotlight her on the Jumbo Stage above.',
+        onboardTitle: '🍯 30-Second First-Timer Guide',
+        onboardAiPill: '#AIGenerated · Free All-Ages',
+        onboardSub: 'Jump right into Honey & Spice (HSGs) through 5 easy paths!',
+        ob1Title: 'Listen', ob1Desc: '33 free tracks & All-10 chorus',
+        ob2Title: 'Play', ob2Desc: '4 free browser mini-games',
+        ob3Title: 'Read', ob3Desc: 'Free 4-koma & seasonal art',
+        ob4Title: 'Making Lab', ob4Desc: 'Motion diff & 5-model audit',
+        ob5Title: 'Support', ob5Desc: '50P digital artbook archive',
+        oshiShareTitle: '𝕏 Share Your Fave on X',
+        lblShareUrl: 'Include portal URL (optional)',
+        lblCopyOshi: 'Copy Post Text',
+        lblOpenX: 'Open X Post',
+        oshiShareTags: '#HSGs #AIGenerated',
+        oshiCopiedToast: 'Share text copied! 𝕏',
         footerNote: '*All illustrations and videos are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).',
         toastText: 'Portal URL copied!'
       }
@@ -1825,7 +1998,9 @@
       5: ['./assets/offshots/offshot_05_1.webp', './assets/offshots/offshot_05_2.webp', './assets/offshots/offshot_05_3.webp'],
       6: ['./assets/offshots/offshot_06_1.webp', './assets/offshots/offshot_06_2.webp', './assets/offshots/offshot_06_3.webp'],
       7: ['./assets/offshots/offshot_07_1.webp', './assets/offshots/offshot_07_2.webp', './assets/offshots/offshot_07_3.webp'],
-      8: ['./assets/offshots/offshot_08_1.webp', './assets/offshots/offshot_08_2.webp', './assets/offshots/offshot_08_3.webp']
+      8: ['./assets/offshots/offshot_08_1.webp', './assets/offshots/offshot_08_2.webp', './assets/offshots/offshot_08_3.webp'],
+      9: ['./assets/offshots/offshot_09_1.webp', './assets/offshots/offshot_09_2.webp', './assets/offshots/offshot_09_3.webp'],
+      10: ['./assets/offshots/offshot_10_1.webp', './assets/offshots/offshot_10_2.webp', './assets/offshots/offshot_10_3.webp']
     };
 
     function renderOffshotsBox() {
@@ -1858,7 +2033,7 @@
             const cap = `${h.no} ${heroName} — ${isJa ? `無料オフショット ${i + 1}/3` : `Free Offshot ${i + 1}/3`} (${t.aiTag})`;
             const safeCap = cap.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             return `<button type="button" onclick="openLightbox('${src}', '${safeCap}')" class="group relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-white/15 hover:border-amber-300/80 transition cursor-zoom-in">
-              <img src="${src}" alt="${heroName} オフショット ${i + 1}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-200" />
+              <img src="${src}" alt="${heroName} ${isJa ? 'オフショット' : 'Offshot'} ${i + 1}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-200" />
             </button>`;
           }).join('')}
         </div>
@@ -1893,6 +2068,14 @@
       7: {
         ja: 'https://honey-spice.booth.pm/items/9529224',
         en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol08-reina'
+      },
+      8: {
+        ja: 'https://honey-spice.booth.pm/items/9541296',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol09-momoka'
+      },
+      9: {
+        ja: 'https://honey-spice.booth.pm/items/9541364',
+        en: 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol11-shizuku'
       }
     };
 
@@ -2072,7 +2255,7 @@
 
       const chipHtml = (key, label) => {
         const on = activeSpecialVariant === key;
-        return `<button type="button" onclick="selectSpecialVariant('${key}')" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.24] border border-white/20'}">${label}</button>`;
+        return `<button type="button" onclick="selectSpecialVariant('${key}')" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-sm' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.24] border border-white/20'}">${label}</button>`;
       };
 
       box.innerHTML = `
@@ -2242,7 +2425,7 @@
         if (!available) {
           return `<button type="button" disabled class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-white/35 border border-white/10 cursor-not-allowed">${label}</button>`;
         }
-        return `<button type="button" onclick="selectThemeVariant('${key}')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.25] border border-white/20'}">${label}</button>`;
+        return `<button type="button" onclick="selectThemeVariant('${key}')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-sm' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.25] border border-white/20'}">${label}</button>`;
       };
 
       box.innerHTML = `
@@ -2359,6 +2542,30 @@
           src: './assets/videos/flow_01_kohane_wallpaper.mp4',
           poster: './assets/videos/poster_flow_01_kohane_wallpaper.webp'
         }
+      ],
+      2: [
+        {
+          labelJa: '❄ 書斎ループ',
+          labelEn: '❄ Study Loop',
+          src: './assets/videos/flow_live_02_saya.mp4',
+          poster: './assets/videos/poster_live_02.webp'
+        }
+      ],
+      3: [
+        {
+          labelJa: '☀ 陽だまりループ',
+          labelEn: '☀ Sunny Loop',
+          src: './assets/videos/flow_live_03_meru.mp4',
+          poster: './assets/videos/poster_live_03.webp'
+        }
+      ],
+      4: [
+        {
+          labelJa: '❀ 木漏れ日ループ',
+          labelEn: '❀ Breeze Loop',
+          src: './assets/videos/flow_live_04_yua.mp4',
+          poster: './assets/videos/poster_live_04.webp'
+        }
       ]
     };
 
@@ -2416,7 +2623,7 @@
       audio.onerror = () => {
         if (activeVoiceAudio === audio) { activeVoiceAudio = null; activeVoiceHeroId = 0; updateVoiceButtonUI(); }
       };
-      audio.play().then(updateVoiceButtonUI).catch(() => stopHeroVoice());
+      audio.play().then(() => { if (activeVoiceAudio === audio) updateVoiceButtonUI(); }).catch(() => { if (activeVoiceAudio === audio) stopHeroVoice(); });
       updateVoiceButtonUI();
     }
 
@@ -2484,6 +2691,36 @@
       updateFavButton();
     }
 
+    function buildOshiShareText() {
+      const h = HEROINES[currentHeroIdx];
+      const includeUrl = Boolean(document.getElementById('chk-share-url')?.checked);
+      const isJa = currentLang === 'ja';
+      let text = isJa
+        ? `ハニースパイス（HSGs）の私の推しは「${h.no} ${h.nameJa}」🍯\n${h.catchphraseJa}\n無料ミニゲームやテーマ曲でいつでも会えるよ！\n#ハニスパGirls #AI生成`
+        : `My favorite Honey & Spice (HSGs) heroine is ${h.no} ${h.nameEn}! 🍯\n${h.catchphraseEn}\nMeet all 10 heroines in the free mini-games & music!\n#HSGs #AIGenerated`;
+      if (includeUrl) {
+        text += `\n${PORTAL_URL}`;
+      }
+      return text;
+    }
+
+    function updateOshiShareUI() {
+      const linkEl = document.getElementById('link-x-oshi-intent');
+      if (linkEl) {
+        linkEl.href = `https://x.com/intent/tweet?text=${encodeURIComponent(buildOshiShareText())}`;
+      }
+    }
+
+    function copyOshiShareText() {
+      const text = buildOshiShareText();
+      const msg = COPY[currentLang].oshiCopiedToast;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopyText(text, msg));
+      } else {
+        fallbackCopyText(text, msg);
+      }
+    }
+
     function updateFavButton() {
       const btn = document.getElementById('btn-stage-fav');
       if (!btn) return;
@@ -2495,7 +2732,7 @@
         : `🤍 <span id="lbl-stage-fav">${t.lblStageFavAdd}</span>`;
       btn.className = isFav
         ? 'inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-rose-500/90 hover:bg-rose-500 border border-rose-200/80 text-white text-xs font-black shadow-md transition cursor-pointer'
-        : 'inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-xs transition cursor-pointer';
+        : 'inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold backdrop-blur-sm transition cursor-pointer';
     }
 
     let activeCohort = 'all';
@@ -2612,7 +2849,7 @@
       document.getElementById('stage-tagline').textContent = isJa ? h.taglineJa : h.taglineEn;
       document.getElementById('stage-reading').textContent = isJa ? h.readingJa : h.readingEn;
       document.getElementById('stage-name-ja').textContent = isJa ? h.nameJa : h.nameEn;
-      document.getElementById('stage-name-en').textContent = isJa ? h.nameEn : `${h.nameJa} · ${h.vol}`;
+      document.getElementById('stage-name-en').textContent = isJa ? h.nameEn : `${h.vol} · ${h.cohortEn}`;
       document.getElementById('stage-catchphrase').textContent = isJa ? h.catchphraseJa : h.catchphraseEn;
       document.getElementById('stage-job').textContent = isJa ? h.jobJa : h.jobEn;
       document.getElementById('stage-charm').textContent = isJa ? h.charmJa : h.charmEn;
@@ -2640,6 +2877,7 @@
         }
       }
       updateFavButton();
+      updateOshiShareUI();
 
       // Related Pair Chips for active heroine (up to 3 clean chips)
       const relPairs = PAIRS.filter(p => p.a === h.id || p.b === h.id).slice(0, 3);
@@ -2649,7 +2887,7 @@
           const otherId = p.a === h.id ? p.b : p.a;
           const other = HEROINES.find(x => x.id === otherId);
           return `<button type="button" onclick="focusHeroPairs(${h.id})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/[0.12] hover:bg-white/25 border border-white/20 text-[11px] font-bold text-white/95 transition cursor-pointer">
-            <img src="./assets/heroines/thumb_${other.pad}.webp?v=8" alt="${other.nameJa}" class="w-4 h-4 rounded-full object-cover" />
+            <img src="./assets/heroines/thumb_${other.pad}.webp?v=8" alt="${isJa ? other.nameJa : other.nameEn}" class="w-4 h-4 rounded-full object-cover" />
             <span>× ${isJa ? other.surnameJa : other.surnameEn}</span>
           </button>`;
         }).join('');
@@ -2681,10 +2919,10 @@
       const toggleBtn = document.getElementById('btn-pairs-toggle');
       if (!fBar || !grid) return;
 
-      const allBtn = `<button type="button" onclick="setPortalPairFilter(0)" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pairFilterHero === 0 ? 'bg-rose-500 text-white shadow-xs' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">${isJa ? 'おすすめ / 全14' : 'Featured / 14'}</button>`;
+      const allBtn = `<button type="button" onclick="setPortalPairFilter(0)" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pairFilterHero === 0 ? 'bg-rose-500 text-white shadow-sm' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">${isJa ? 'おすすめ / 全14' : 'Featured / 14'}</button>`;
       const hBtns = HEROINES.map(h => {
         const on = pairFilterHero === h.id;
-        return `<button type="button" onclick="setPortalPairFilter(${h.id})" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-600 border-rose-100 hover:border-rose-300 hover:bg-rose-50/60'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
+        return `<button type="button" onclick="setPortalPairFilter(${h.id})" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-600 border-rose-100 hover:border-rose-300 hover:bg-rose-50/60'}">${h.no} ${isJa ? h.surnameJa : h.surnameEn}</button>`;
       }).join('');
       fBar.innerHTML = allBtn + hBtns;
 
@@ -2703,7 +2941,7 @@
         const hb = HEROINES.find(x => x.id === p.b);
         return `
           <article style="background: linear-gradient(155deg, #ffffff 0%, ${ha.colors.main}0d 100%); border-top: 3px solid ${ha.colors.main};"
-                   class="rounded-2xl p-4 sm:p-5 border border-rose-100/90 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                   class="rounded-2xl p-4 sm:p-5 border border-rose-100/90 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70">PAIR ${String(p.num).padStart(2, '0')}</span>
@@ -2711,8 +2949,8 @@
               </div>
               <div class="flex items-center gap-2.5 mb-2.5">
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${ha.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
-                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${hb.nameJa}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${isJa ? ha.nameJa : ha.nameEn}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${isJa ? hb.nameJa : hb.nameEn}" loading="lazy" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">${isJa ? p.nameJa : p.nameEn}</h3>
@@ -2730,7 +2968,7 @@
                 <span class="w-5 h-5 inline-block">${emblemSvg(hb, 'pp' + p.num + 'b')}</span>
               </div>
               <a href="./game.html?mode=pair&pair=${p.num}"
-                 class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-xs transition">
+                 class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-sm transition">
                 ${t.pairCardPlay}
               </a>
             </div>
@@ -2749,8 +2987,8 @@
           <button type="button"
                   onclick="selectHeroine(${idx}, true)"
                   class="dock-thumb ${isActive ? 'active' : ''} ${hiddenByFilter ? 'opacity-30' : 'opacity-95 hover:opacity-100'} shrink-0 w-[66px] lg:w-auto rounded-2xl p-1.5 bg-white/10 border ${isActive ? 'border-amber-300 bg-white/20' : 'border-white/15'} flex flex-col items-center text-center cursor-pointer">
-            <div class="relative w-12 h-12 sm:w-13 sm:h-13 rounded-xl overflow-hidden bg-slate-900 mb-1">
-              <img src="./assets/heroines/thumb_${h.pad}.webp?v=8" alt="${h.nameJa}" class="w-full h-full object-cover object-center" />
+            <div class="relative w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-xl overflow-hidden bg-slate-900 mb-1">
+              <img src="./assets/heroines/thumb_${h.pad}.webp?v=8" alt="${isJa ? h.nameJa : h.nameEn}" class="w-full h-full object-cover object-center" />
               <span class="absolute top-0.5 left-0.5 text-[9px] font-black px-1 rounded bg-black/75 text-white">${h.no}</span>
             </div>
             <span class="text-[11px] font-extrabold text-white truncate w-full">${isJa ? h.surnameJa : h.surnameEn}</span>
@@ -2767,18 +3005,18 @@
         const isActive = idx === currentHeroIdx;
         return `
           <div style="border-top: 3px solid ${h.colors.main};"
-               class="group text-left rounded-2xl p-3 bg-white hover:bg-rose-50/50 border ${isActive ? 'ring-2 ring-rose-500 border-rose-300' : 'border-slate-200/80'} shadow-xs hover:shadow-md transition flex flex-col justify-between">
+               class="group text-left rounded-2xl p-3 bg-white hover:bg-rose-50/50 border ${isActive ? 'ring-2 ring-rose-500 border-rose-300' : 'border-slate-200/80'} shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <button type="button" onclick="selectHeroineAndScroll(${idx})" class="text-left w-full cursor-pointer">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-black text-slate-900">${h.no} <span class="text-slate-400 font-semibold">${h.vol}</span></span>
                 <div class="w-6 h-6 shrink-0">${emblemSvg(h, 'rost')}</div>
               </div>
               <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2.5">
-                <img src="./assets/heroines/closeup_${h.pad}.webp?v=8" alt="${h.nameJa}" loading="lazy"
+                <img src="./assets/heroines/closeup_${h.pad}.webp?v=8" alt="${isJa ? h.nameJa : h.nameEn}" loading="lazy"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />
               </div>
               <div class="font-extrabold text-sm text-slate-900 leading-snug">${isJa ? h.nameJa : h.nameEn}</div>
-              <div class="text-[10px] font-bold text-rose-500 uppercase tracking-wider">${isJa ? h.nameEn : h.nameJa}</div>
+              <div class="text-[10px] font-bold text-rose-500 uppercase tracking-wider">${isJa ? h.nameEn : h.cohortEn}</div>
               <div class="text-[11px] text-slate-500 mt-1.5 line-clamp-2">${isJa ? h.archetypeJa : h.archetypeEn}</div>
             </button>
             <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
@@ -3004,11 +3242,14 @@
         ['nav-video', 'navVideo'],
         ['nav-live', 'navLive'],
         ['nav-making', 'navMaking'],
+        ['nav-articles', 'navArticles'],
+        ['nav-articles-top', 'navArticlesTop'],
         ['nav-roster', 'navRoster'],
         ['nav-game', 'navGame'],
         ['mnav-video', 'mnavVideo'],
         ['mnav-live', 'mnavLive'],
         ['mnav-making', 'mnavMaking'],
+        ['mnav-articles', 'mnavArticles'],
         ['mnav-gallery', 'mnavGallery'],
         ['mnav-music', 'mnavMusic'],
         ['mnav-pairs', 'mnavPairs'],
@@ -3043,6 +3284,7 @@
         ['lineup-desc', 'lineupDesc'],
         ['lineup-zoom-lbl', 'lineupZoom'],
         ['ny-badge', 'nyBadge'],
+        ['ny-archive-lbl', 'nyArchiveLbl'],
         ['ny-ai-tag', 'aiTag'],
         ['ny-title', 'nyTitle'],
         ['ny-desc', 'nyDesc'],
@@ -3109,13 +3351,93 @@
         ['pl-open-2', 'plOpenLbl'],
         ['pl-open-3', 'plOpenLbl'],
         ['roster-heading', 'rosterHeading'],
-        ['roster-hint', 'rosterHint']
+        ['roster-hint', 'rosterHint'],
+        ['onboard-title', 'onboardTitle'],
+        ['onboard-ai-pill', 'onboardAiPill'],
+        ['onboard-sub', 'onboardSub'],
+        ['ob-1-title', 'ob1Title'],
+        ['ob-1-desc', 'ob1Desc'],
+        ['ob-2-title', 'ob2Title'],
+        ['ob-2-desc', 'ob2Desc'],
+        ['ob-3-title', 'ob3Title'],
+        ['ob-3-desc', 'ob3Desc'],
+        ['ob-4-title', 'ob4Title'],
+        ['ob-4-desc', 'ob4Desc'],
+        ['ob-5-title', 'ob5Title'],
+        ['ob-5-desc', 'ob5Desc'],
+        ['oshi-share-title', 'oshiShareTitle'],
+        ['lbl-share-url', 'lblShareUrl'],
+        ['lbl-copy-oshi', 'lblCopyOshi'],
+        ['lbl-open-x', 'lblOpenX'],
+        ['oshi-share-tags', 'oshiShareTags'],
+        ['badge-hashtag', 'badgeHashtag'],
+        ['badge-booth-lang', 'badgeBoothLang'],
+        ['badge-note-free', 'badgeNoteFree'],
+        ['koma-hashtags', 'komaHashtags']
       ];
 
       textBindings.forEach(([id, key]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = t[key];
       });
+
+      const isJa = lang === 'ja';
+      const corePills = [
+        ['1', '#01 緋月 恋羽', '#01 Kohane Hizuki', 'Kohane Hizuki', 'Vol.01'],
+        ['2', '#02 氷室 紗夜', '#02 Saya Himuro', 'Saya Himuro', 'Vol.02'],
+        ['3', '#03 陽向 める', '#03 Meru Hinata', 'Meru Hinata', 'Vol.03'],
+        ['4', '#04 桜庭 ゆあ', '#04 Yua Sakuraba', 'Yua Sakuraba', 'Vol.04']
+      ];
+      corePills.forEach(([num, jaName, enName, jaSub, enSub]) => {
+        const nEl = document.getElementById(`pill-name-${num}`);
+        const sEl = document.getElementById(`pill-sub-${num}`);
+        if (nEl) nEl.textContent = isJa ? jaName : enName;
+        if (sEl) sEl.textContent = isJa ? jaSub : enSub;
+      });
+
+      const attrMap = [
+        ['mobile-quick-nav', 'aria-label', 'クイックメニュー', 'Quick Menu'],
+        ['btn-share', 'aria-label', 'URLをコピー', 'Copy Portal URL'],
+        ['official-links-nav', 'aria-label', '公式リンク一覧', 'Official Links'],
+        ['showcase-section', 'aria-label', 'HSGs ヒロイン特大ショーケース', 'HSGs Heroine Jumbo Showcase'],
+        ['btn-auto-play', 'title', '自動スライド切替', 'Toggle Auto Slide'],
+        ['btn-stage-zoom', 'aria-label', 'フル画面で拡大表示', 'Open Fullscreen Zoom'],
+        ['btn-stage-zoom', 'title', 'フル画面で拡大', 'Zoom Fullscreen'],
+        ['btn-hero-prev', 'aria-label', '前のヒロイン', 'Previous Heroine'],
+        ['btn-hero-next', 'aria-label', '次のヒロイン', 'Next Heroine'],
+        ['onboarding-section', 'aria-label', '初めての方へ 30秒案内', 'First-Time 30-Second Guide'],
+        ['stage-sub-img', 'alt', '全身プレビュー', 'Secondary Preview'],
+        ['kohane-memo-avatar', 'alt', '緋月メモ', 'Kohane Note'],
+        ['koma-img', 'alt', 'HSGs クリスマス4コマ漫画', 'HSGs Christmas 4-Koma Comic'],
+        ['world-img', 'alt', '緋月 ワールドグリーティング', 'Kohane World Greeting Panorama'],
+        ['lineup-img', 'alt', 'HSGs 全10ヒロイン比較一覧ポスター', 'HSGs All 10 Heroines Lineup Poster'],
+        ['ny-img-5', 'alt', '白雪 紬 晴れ着', 'Tsumugi Shirayuki Kimono'],
+        ['ny-img-6', 'alt', '橘 琥珀 晴れ着', 'Kohaku Tachibana Kimono'],
+        ['ny-img-7', 'alt', '月城 玲奈 晴れ着', 'Reina Tsukishiro Kimono'],
+        ['ny-img-8', 'alt', '紅林 ももか 晴れ着', 'Momoka Kurebayashi Kimono'],
+        ['about-img', 'alt', 'ハニースパイス プロジェクト紹介スライド', 'Honey & Spice Project Intro Slide'],
+        ['workflow-img', 'alt', 'ハニースパイス ワークフロー＆ロードマップ', 'Honey & Spice Workflow & Roadmap'],
+        ['lightbox-img', 'alt', '拡大プレビュー', 'Zoomed Preview']
+      ];
+      attrMap.forEach(([id, attr, jaV, enV]) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, isJa ? jaV : enV);
+      });
+      const mascotAvatar = document.querySelector('header .avatar-ring img');
+      if (mascotAvatar) mascotAvatar.alt = isJa ? '看板娘・緋月' : 'Mascot Kohane Hizuki';
+      const toastEl = document.getElementById('toast');
+      if (toastEl && toastEl.classList.contains('toast-leave')) toastEl.textContent = t.toastText;
+
+      const obSupp = document.getElementById('onboard-support-link');
+      if (obSupp) {
+        obSupp.href = lang === 'ja' ? 'https://honey-spice.booth.pm/' : 'https://honeyspice.gumroad.com/';
+      }
+      const nyArch = document.getElementById('ny-archive-link');
+      if (nyArch) {
+        nyArch.href = lang === 'ja'
+          ? 'https://honey-spice.booth.pm/items/9541325'
+          : 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol10-newyear-special';
+      }
 
       document.getElementById('lbl-auto').textContent = autoPlayTimer ? t.lblAutoOn : t.lblAutoOff;
       document.getElementById('footer-note').innerHTML = t.footerNote;
@@ -3158,9 +3480,9 @@
       }
     }
 
-    function fallbackCopy(msg) {
+    function fallbackCopyText(val, msg) {
       const ta = document.createElement('textarea');
-      ta.value = PORTAL_URL;
+      ta.value = val;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -3170,10 +3492,15 @@
       showToast(msg);
     }
 
+    function fallbackCopy(msg) {
+      fallbackCopyText(PORTAL_URL, msg);
+    }
+
     /* Event Listeners */
     document.getElementById('btn-ja').addEventListener('click', () => setLang('ja'));
     document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
     document.getElementById('btn-share').addEventListener('click', copyUrl);
+    document.getElementById('chk-share-url').addEventListener('change', updateOshiShareUI);
 
     document.getElementById('btn-view-closeup').addEventListener('click', () => setViewMode('closeup'));
     document.getElementById('btn-view-full').addEventListener('click', () => setViewMode('full'));
@@ -3253,12 +3580,37 @@
       }
     });
 
+    /* Non-forced English browser suggestion banner (no redirect) */
+    (function initEnBrowserBanner() {
+      const banner = document.getElementById('en-browser-banner');
+      const closeBtn = document.getElementById('btn-en-banner-close');
+      if (!banner) return;
+      try {
+        const dismissed = localStorage.getItem('hsgs_lang_banner_dismissed');
+        const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+        if (!dismissed && navLang.startsWith('en')) {
+          banner.classList.remove('hidden');
+        }
+      } catch (e) {}
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          banner.classList.add('hidden');
+          try { localStorage.setItem('hsgs_lang_banner_dismissed', '1'); } catch (e) {}
+        });
+      }
+    })();
+
     /* Initial Render (Loads favorite heroine if saved!) */
     const initFavId = loadFavHeroId();
     if (initFavId >= 1 && initFavId <= HEROINES.length) {
       currentHeroIdx = initFavId - 1;
     }
-    setLang('ja');
+    let initLang = 'ja';
+    try {
+      const qLang = new URLSearchParams(location.search).get('lang');
+      if (qLang === 'en' || qLang === 'ja') initLang = qLang;
+    } catch (e) {}
+    setLang(initLang);
     if (location.hash === '#about' || new URLSearchParams(location.search).get('about') === '1') openAbout();
     else if (location.hash === '#workflow' || new URLSearchParams(location.search).get('workflow') === '1') openWorkflow();
   </script>

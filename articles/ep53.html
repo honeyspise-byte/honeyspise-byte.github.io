@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第53回｜別チーム3人検品で発覚！明るい画面・変換切れ・画像ズレの盲点🔍｜ハニースパイス</title>
+  <meta name="description" content="独立3人検品で見えたUI・画像盲点（#AI生成・全年齢向け）">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/ep53.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="第53回｜別チーム3人検品で発覚！明るい画面・変換切れ・画像ズレの盲点🔍｜ハニースパイス">
+  <meta property="og:description" content="独立3人検品で見えたUI・画像盲点（#AI生成・全年齢向け）">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/ep53.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="第53回｜別チーム3人検品で発覚！明るい画面・変換切れ・画像ズレの盲点🔍｜ハニースパイス">
+  <meta name="twitter:description" content="独立3人検品で見えたUI・画像盲点（#AI生成・全年齢向け）">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "別チーム3人検品で発覚！明るい画面・変換切れ・画像ズレの盲点🔍",
+  "description": "独立3人検品で見えたUI・画像盲点",
+  "url": "https://honeyspise-byte.github.io/articles/ep53.html",
+  "mainEntityOfPage": "https://honeyspise-byte.github.io/articles/ep53.html",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+  "keywords": "AIとやってみた, 生成AI, 個人開発, 品質管理, 失敗談, ハニースパイス, AI生成",
+  "author": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  }
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link active" href="./index.html">記事一覧</a>
+        <a class="nav-link" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>第53回</span>
+    </nav>
+
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge badge-neutral">第53回</span>
+          <span class="badge badge-neutral">検品・安全ガード</span>
+          <span class="badge badge-ok">無料</span>
+          <span class="badge badge-warn">公開準備中</span>
+          <span class="num">更新日: 2026-12-27</span>
+        </div>
+        <h1>別チーム3人検品で発覚！明るい画面・変換切れ・画像ズレの盲点🔍</h1>
+        <p class="hero-lead">独立3人検品で見えたUI・画像盲点</p>
+        <div class="guide-line">
+          <img class="guide-avatar" src="../assets/heroines/thumb_04.webp" width="38" height="38" alt="桜庭 ゆあ">
+          <span>案内役: 桜庭 ゆあ（Honey &amp; Spice 公式オリジナル成人キャラクター・#AI生成）</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>こんにちは！個人AI創作室『ハニースパイス（@haneyspise）』の看板娘、緋月 恋羽（ひづき こはね）です🍯</p>
+<p>何かを作った直後は、どうしても「ここを頑張ったから大丈夫！」という気持ちが入ってしまい、自分のミスに気づきにくくなりますよね。私たちも同じで、便利な管理ボードや新しい記事8本を仕上げて満足していました。</p>
+<p>ところが公開前に、<strong>作り方や自己採点を一切渡さない「独立3人チーム」</strong> に同時チェックをお願いしたところ、自分だけではなかなか気づけなかった落とし穴がたくさん見つかったのです。</p>
+<p>※この回では「画面の見やすさ（UI＝ユーザーが見て触る画面）」「画像の余白」「リンクの小さな誤字」など、個人開発やブログ運営でもすぐ役立つチェック視点を紹介します。</p>
+<h2>1. 同じチームに頼まず「3つの専門レーン」に分ける</h2>
+<p>今回は検品員を3人に分け、<strong>お互いの答えや制作メモを見せないルール</strong> で一斉に点検してもらいました。</p>
+<ul><li><p><strong>検品員①（管理ボードと人間向けの画面担当）</strong>：明るい画面と暗い画面での見やすさ、検索、ボタン操作、安全対策（怪しいURLやフォルダ外の読み込みを止められるか）を確認。</p></li><li><p><strong>検品員②（当時の新作記事8本と画像担当）</strong>：高校生・大学生の初心者目線でわかりにくい言葉がないか、誇張した表現がないか、表紙や図解のアイコン・余白・文字の途切れがないかを高解像度で確認。</p></li><li><p><strong>検品員③（全体地図・当時の全56ペーパー・安全枠担当）</strong>：第50〜54回を追加する前の全56ペーパーについて、リンク切れ、有料10記事の無料側への漏れゼロ、SNSの3行告知ルール、対象外の話題の混入ゼロを横断チェック。</p></li></ul>
+<p>1人に「全部見てください」と頼むとどうしても疲れや見落としが出ますが、<strong>3つの目線に割るだけ</strong> で発見の深さがまったく変わりました。</p>
+<h2>2. 自分では気づけなかった「画面の3大落とし穴」</h2>
+<p>いちばんハッとしたのが、自分専用の右端ボード（進捗一覧パネル）で見つかった <strong>3つの使いにくさ</strong> です。普段ずっと暗い画面（ダークモード）で作っていたせいで、まるで気づいていませんでした。</p>
+<ol><li><p><strong>明るい画面で開くと文字が薄くて読めない</strong>：暗い背景前提のやさしいパステル色をそのまま使っていたため、白い背景に切り替えた途端に文字と背景の明るさ差が足りず、目がチカチカするほど薄くなっていました。</p></li><li><p><strong>検索窓で日本語を変換すると入力が切れる</strong>：1文字打つたびに画面全体を描き直す作りになっていたため、漢字に変換している途中で入力カーソルが外れてしまいました。検索欄を「描き直さない外側の枠」に固定して解決しました。</p></li><li><p><strong>画像を読み込むたびに、書きかけのメモが消える</strong>：確認のために表紙を開くと、裏で画面が更新されて保存前のメモやURL欄が真っ白に戻ってしまう不具合が見つかりました。書きかけの内容を一時保管する仕組みを足して防ぎました。</p></li></ol>
+<p>どれも「実際に別の環境で触る人」にならないと見つけにくい、とても貴重な発見でした。ほかにも、危険なURL（<code>https://</code> で始まらない文字列）を弾くチェックや、画面更新に失敗したときの正直な通知表示まで一緒に整えられました。</p>
+<h2>3. 記事と画像でも見つけた「ちょっとしたズレ3つ」</h2>
+<p>記事と画像のチームからも、読者の信頼を守る細かな指摘が届きました。</p>
+<ul><li><p><strong>表紙の上端にできた約26ピクセルの白い帯</strong>：他の記事は5ピクセル前後にそろっているのに、第46回の表紙だけ上にすき間が広く空いていました。すぐ余白を詰めて統一しました。</p></li><li><p><strong>表紙と図解でキャラの顔アイコンが別もの</strong>：第49回の表紙と本文図解2・3枚目で、右上のミニアイコンが違うイラストになっていました。表紙と同じ承認済み立ち絵にそろえ、呼び方も「個別ペーパー」へ統一しました。</p></li><li><p><strong>リンク末尾に入り込んだ「余計な記号1文字」</strong>：第13回の編集リンクの後ろに、飾りの記号（バッククォート：<code>`</code>）が1つだけくっついており、自動抽出するとリンクが壊れる状態でした。文字を直すだけでなく、リンク抽出ルール側でも記号を外すように再発防止を入れました。</p></li></ul>
+<p>さらに、図解の中の「…」と切れた文字を書き直したり、容量の単位KB（キロバイト：<code>26KB</code> → <code>24.3KB</code>）や専門語（音質の細かさ <code>48kHz</code>・まとめ圧縮形式 <code>ZIP</code>）にやさしい補足を入れたりして、細部まで整えました。</p>
+<p>すべての修正のあと、もう一度自動で動作確認をして <strong>当時の有料10本の無料側への漏れゼロ・X告知46件ルール適合・危険なURLやフォルダ外参照のブロック</strong> まで確認しています。</p>
+<h2>4. 今日からできるセルフチェック3つ</h2>
+<ol><li><p><strong>自分で作った画面は、必ず「明るい背景・暗い背景・細いスマホ幅」の3パターンで見ましょう。</strong></p></li><li><p><strong>日本語の検索窓は、漢字変換の途中で切れないか実際に打って試しましょう。</strong></p></li><li><p><strong>大事な公開物の前だけは、作り方を知らない別目線（別のAI部屋や友人）に「気になる点だけ遠慮なく書いて」と頼んでみましょう。</strong></p></li></ol>
+<p>次回はいよいよ <strong>第54回（有料300円）</strong> です。第50〜53回で登場したような「食べ物・着物・複数人」の落とし穴をまとめて防ぐ <strong>誤爆ワード20組の言い換え辞典＆崩れ防止プロンプト設計</strong> を、そのまま使える形で一挙公開します！</p>
+<p>最後まで読んでくれてありがとう！役に立ったり「わかる！」と思ったりしたら、<strong>スキ（ハート）やフォロー</strong>で応援してもらえるとすごく嬉しいです🍯（スキを押すと10ヒロインの誰かがお礼を言いに来るよ！感想コメントも大歓迎です）</p>
+<hr>
+<p>👉 <strong>公式X（最新動画・実験メモ）</strong>：<a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">https://x.com/haneyspise</a></p>
+<p>※本記事のイラスト・画像はすべてAI技術を用いて制作したAI生成作品です。登場キャラクターはすべてオリジナルの成人女性設定（全年齢向け）です。</p>
+<p><strong>公式リンクまとめ</strong></p>
+<ul><li><p>公式ポータル（10人図鑑・無料ミニゲーム）：<a href="https://honeyspise-byte.github.io/" target="_blank" rel="noopener noreferrer">https://honeyspise-byte.github.io/</a></p></li><li><p>note 総合案内・全記事の目次（第00回）：<a href="https://note.com/haneyspise/n/nee13769cf31f" target="_blank" rel="noopener noreferrer">https://note.com/haneyspise/n/nee13769cf31f</a></p></li></ul>
+
+
+      <div class="article-cta-bar">
+        <a class="btn primary" href="./ep54.html">次の記事（第54回）</a>
+        <a class="btn" href="./index.html">記事一覧へ戻る</a>
+        <a class="btn" href="./glossary.html">制作辞典を見る</a>
+      </div>
+        <div class="tag-row" aria-label="タグ">
+        <span class="badge badge-neutral">#AIとやってみた</span>
+        <span class="badge badge-neutral">#生成AI</span>
+        <span class="badge badge-neutral">#個人開発</span>
+        <span class="badge badge-neutral">#品質管理</span>
+        <span class="badge badge-neutral">#失敗談</span>
+        <span class="badge badge-neutral">#ハニースパイス</span>
+        <span class="badge badge-neutral">#AI生成</span>
+        </div>
+      </div>
+
+
+    <section class="related-section" aria-label="この記事に関係する用語">
+      <h2>この記事に関係する制作辞典（1語）</h2>
+      <div class="related-list">
+        <a class="related-row" href="./glossary.html#blind_qa"><strong>別チーム検品（ブラインド検品）</strong><span>作った経緯を知らない別の目が、初見の読者としてチェックすること</span></a>
+      </div>
+    </section>
+
+      <nav class="pager-nav" aria-label="前後の記事">
+        <a class="pager-link" href="./ep52.html"><span class="pager-label">前の記事（第52回）</span><span class="pager-title">日本語50Pから約1分！英語版＆海外ストア安全画像を一気に出す流れ🌍</span></a>
+        <a class="pager-link next" href="./ep54.html"><span class="pager-label">次の記事（第54回）</span><span class="pager-title">AI絵の「誤爆ワード辞典20組」＆着物右前・4人同時管理レシピ📖</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

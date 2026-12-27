@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第04回｜AIで100枚生成→崩れ6枚を自動退避！お気に入り絵バンクの作り方🎨｜ハニースパイス</title>
+  <meta name="description" content="100枚生成→崩れ6枚退避＆イラストバンク（#AI生成・全年齢向け）">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/ep04.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="第04回｜AIで100枚生成→崩れ6枚を自動退避！お気に入り絵バンクの作り方🎨｜ハニースパイス">
+  <meta property="og:description" content="100枚生成→崩れ6枚退避＆イラストバンク（#AI生成・全年齢向け）">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/ep04.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="第04回｜AIで100枚生成→崩れ6枚を自動退避！お気に入り絵バンクの作り方🎨｜ハニースパイス">
+  <meta name="twitter:description" content="100枚生成→崩れ6枚退避＆イラストバンク（#AI生成・全年齢向け）">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AIで100枚生成→崩れ6枚を自動退避！お気に入り絵バンクの作り方🎨",
+  "description": "100枚生成→崩れ6枚退避＆イラストバンク",
+  "url": "https://honeyspise-byte.github.io/articles/ep04.html",
+  "mainEntityOfPage": "https://honeyspise-byte.github.io/articles/ep04.html",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+  "keywords": "ハニースパイス, AIとやってみた, 生成AI, AI生成",
+  "author": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  }
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link active" href="./index.html">記事一覧</a>
+        <a class="nav-link" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>第04回</span>
+    </nav>
+
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge badge-neutral">第04回</span>
+          <span class="badge badge-neutral">イラスト・キャラ</span>
+          <span class="badge badge-ok">無料</span>
+          <span class="badge badge-ok">note公開済</span>
+          <span class="num">更新日: 2026-12-27</span> · <span class="num">初期公開保護枠（note本編へ案内）</span>
+        </div>
+        <h1>AIで100枚生成→崩れ6枚を自動退避！お気に入り絵バンクの作り方🎨</h1>
+        <p class="hero-lead">100枚生成→崩れ6枚退避＆イラストバンク</p>
+        <div class="guide-line">
+          <img class="guide-avatar" src="../assets/heroines/thumb_05.webp" width="38" height="38" alt="白雪 紬">
+          <span>案内役: 白雪 紬（Honey &amp; Spice 公式オリジナル成人キャラクター・#AI生成）</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>100枚生成→崩れ6枚退避＆イラストバンク</p>
+<p>この初期回は公式note上で公開されているオリジナル記事をそのまま保護しています。全文・当時の画像・制作記録はnote本編でご覧いただけます。</p>
+
+
+      <div class="article-cta-bar">
+        <a class="btn primary" href="https://note.com/haneyspise/n/n275ab367ff06" target="_blank" rel="noopener noreferrer">noteで読む</a>
+        <a class="btn" href="./index.html">記事一覧へ戻る</a>
+        <a class="btn" href="./glossary.html">制作辞典を見る</a>
+      </div>
+        <div class="tag-row" aria-label="タグ">
+        <span class="badge badge-neutral">#ハニースパイス</span>
+        <span class="badge badge-neutral">#AIとやってみた</span>
+        <span class="badge badge-neutral">#生成AI</span>
+        <span class="badge badge-neutral">#AI生成</span>
+        </div>
+      </div>
+
+
+
+      <nav class="pager-nav" aria-label="前後の記事">
+        <a class="pager-link" href="./ep03.html"><span class="pager-label">前の記事（第03回）</span><span class="pager-title">全身AI立ち絵の顔ぼけは「設定1つ」が原因！画質＆モデル比較🔍</span></a>
+        <a class="pager-link next" href="./ep05.html"><span class="pager-label">次の記事（第05回）</span><span class="pager-title">オリキャラ10人に「声」がついた！AIボイス選出＆BGM・動画実験🎙️</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

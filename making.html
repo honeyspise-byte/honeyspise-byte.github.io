@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🧪 AI制作ラボ＆進化アーカイブ｜Honey &amp; Spice (HSGs)</title>
   <meta name="description" content="Google Flow動画v0→v4の進化比較、商用OK・5モデル画質比較、全10ヒロイン身長差＆Ver. 3.1外見固定ルール、役割別AIチーム＆独立ブラインド検品3人組の仕組みを公開中！（AI生成・成人キャラ設定・全年齢向け）" />
+  <link rel="canonical" href="https://honeyspise-byte.github.io/making.html" />
+  <link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/making.html" />
+  <link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/making.html" />
+  <link rel="alternate" hreflang="x-default" href="https://honeyspise-byte.github.io/making.html" />
   <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=8" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
@@ -12,8 +16,32 @@
   <meta property="og:description" content="Flow動画進化比較・5モデル画質検証・全10ヒロイン外見固定ルール・独立3人検品チームを実測データつきで紹介！（AI生成・全年齢向け）" />
   <meta property="og:url" content="https://honeyspise-byte.github.io/making.html" />
   <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@haneyspise" />
+  <meta name="twitter:title" content="HSGs AI制作ラボ＆進化アーカイブ｜Honey &amp; Spice" />
+  <meta name="twitter:description" content="Flow動画進化比較・5モデル画質検証・全10ヒロイン外見固定ルール・独立3人検品チームを実測データつきで紹介！（AI生成・全年齢向け）" />
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "HSGs AI制作ラボ＆進化アーカイブ｜Honey & Spice",
+      "url": "https://honeyspise-byte.github.io/making.html",
+      "description": "Google Flow動画v0→v4進化比較、商用OK5モデル監査、全10ヒロイン外見固定ルール、役割別AIチーム＆独立ブラインド検品3人組の仕組みを公開中（AI生成・全年齢向け）。",
+      "isAccessibleForFree": true,
+      "inLanguage": ["ja", "en"],
+      "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Honey & Spice (HSGs)",
+        "url": "https://honeyspise-byte.github.io/"
+      }
+    }
+  ]
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
@@ -48,13 +76,17 @@
       <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold text-slate-600">
         <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-rose-50 hover:text-rose-700 transition">🎬 動画</a>
         <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📱 ライブ</a>
-        <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-xs">🧪 ラボ</a>
+        <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-sm">🧪 ラボ</a>
+        <a href="./articles/index.html" id="nav-articles" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📰 記事</a>
         <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 transition">🗺️ ワークフロー</a>
         <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
       </nav>
-      <div class="order-2 md:order-3 inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold shrink-0">
-        <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition cursor-pointer">JP</button>
-        <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer">EN</button>
+      <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
+        <a href="./en/making.html" id="nav-en-page" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200/80 text-[11px] font-bold text-slate-600 transition whitespace-nowrap" hreflang="en">/en/</a>
+        <div class="inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold shrink-0">
+          <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition cursor-pointer">JP</button>
+          <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -179,7 +211,7 @@
            class="group relative rounded-2xl overflow-hidden border border-purple-200 bg-white cursor-zoom-in shadow-sm mb-5">
         <img id="img-lineup" src="./assets/gallery/10_heroines_lineup.webp?v=8" alt="All 10 heroines comparison poster" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
-        <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-950/75 text-white text-xs font-bold backdrop-blur-xs">
+        <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-950/75 text-white text-xs font-bold backdrop-blur-sm">
           🔍 <span id="zoom-lbl-2">高画質で拡大</span>
         </span>
       </div>
@@ -210,7 +242,7 @@
 
         <div class="rounded-2xl bg-rose-50/70 border border-rose-200/80 p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <h3 id="team-qa-title" class="text-sm sm:text-base font-black text-rose-950">🔍 独立ブラインド検品3人組</h3>
+            <h3 id="team-qa-title" class="text-sm sm:text-base font-black text-rose-950">🔍 独立ブラインド検品3人組＋学び監視役</h3>
             <span id="team-qa-badge" class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 whitespace-nowrap">BLIND QA</span>
           </div>
           <div id="team-qa-grid" class="space-y-2.5 text-xs"></div>
@@ -222,7 +254,7 @@
         <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全16冊公開済・全33曲対応）</span>
+          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全22冊公開済・全33曲対応）</span>
           <span class="font-extrabold text-amber-300 whitespace-nowrap">🔍 <span id="zoom-lbl-3">高画質で拡大</span></span>
         </div>
       </div>
@@ -268,6 +300,18 @@
       </div>
 
       <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Section 7: Cross-Navigation CTA Cards -->
+    <section id="cross-nav-section" class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold tracking-widest uppercase text-rose-500">EXPLORE MORE · HSGs PORTAL</span>
+          <h2 id="cross-title" class="text-base sm:text-lg font-black text-slate-900 mt-0.5">🍯 ラボから公式サイトの音楽・ゲーム・記録へ</h2>
+        </div>
+        <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
+      </div>
+      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
     </section>
 
     <footer class="pt-6 border-t border-rose-200/60 text-center pb-6">
@@ -442,19 +486,25 @@
         titleJa: '検品③：コード＆全10名データ整合検品', titleEn: 'QA 3: Code & Canon Integrity',
         descJa: '重複ID 0・全10名正本データ一致・英語モード日本語残り0・自動再生なしを確認。',
         descEn: 'Audits unique IDs, 10-heroine canon sync, zero JP leftovers in EN & no autoplay.'
+      },
+      {
+        icon: '🧭',
+        titleJa: '第4の目：学びを得る監視役（品質格差＆再発防止）', titleEn: '4th Eye: Learning Quality Monitor',
+        descJa: '1人目と2人目以降の動き・画質の格差を見張り、過去の失敗や指摘を台帳化して着工前に再発を防ぐ。',
+        descEn: 'Guards against quality gaps between #01 and later heroines, logging lessons to prevent repeat mistakes.'
       }
     ];
 
     const MILESTONES = [
       { valueJa: '10名', valueEn: '10', labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
-      { valueJa: '16冊', valueEn: '16', labelJa: '日英写真集ライブ', labelEn: 'JP/EN Books Live', cls: 'text-amber-600' },
+      { valueJa: '22冊', valueEn: '22', labelJa: '日英写真集ライブ', labelEn: 'JP/EN Books Live', cls: 'text-amber-600' },
       { valueJa: '33曲', valueEn: '33', labelJa: '10人×3種＋全員合唱', labelEn: 'Tracks (10×3 + Chorus)', cls: 'text-sky-600' },
-      { valueJa: '4モード', valueEn: '4', labelJa: '無料ブラウザゲーム', labelEn: 'Free Mini-Games', cls: 'text-purple-600' },
-      { valueJa: '3人組', valueEn: '3', labelJa: '独立ブラインド検品', labelEn: 'Blind QA Reviewers', cls: 'text-emerald-600' }
+      { valueJa: '30枚', valueEn: '30', labelJa: '全10名無料オフショット', labelEn: 'Free Offshots (All 10)', cls: 'text-purple-600' },
+      { valueJa: '3+1名', valueEn: '3+1', labelJa: '独立検品＋学び監視役', labelEn: 'Blind QA + Monitor', cls: 'text-emerald-600' }
     ];
 
     const EVOLUTION_FILTERS = [
-      { key: 'all', ja: '✨ すべて', en: '✨ All' },
+      { key: 'all', ja: 'すべて', en: 'All' },
       { key: 'quality', ja: '🎨 画質・規約', en: '🎨 Quality & License' },
       { key: 'media', ja: '🎵 音楽・動画', en: '🎵 Music & Video' },
       { key: 'team', ja: '🤖 AIチーム＆検品', en: '🤖 AI Team & QA' },
@@ -462,6 +512,28 @@
     ];
 
     const EVOLUTION_LOGS = [
+      {
+        date: '2026-12-28', cat: 'media',
+        badgeJa: '🎵 音楽・動画', badgeEn: '🎵 Music & Video',
+        badgeCls: 'bg-sky-100 text-sky-800',
+        titleJa: 'ライブ待機室「第1期4名・動画ループ」へ拡張＆学びを得る監視役を導入',
+        titleEn: 'Expanded Live Lounge to Gen 1 Quartet & Added Learning Quality Monitor',
+        descJa: '#01だけ動画で#02以降が静止画だと体験の落差が大きいという指摘を受け、静止画の仮公開を見送って「学びを得る監視役（第4の目）」を恒久導入。紗夜・める・ゆあの第1便ループ動画3本を組み込んで第1期4名＋公式ボイス体制へ拡張し、#05〜#10は動画完成まで予告枠へ分離しました。',
+        descEn: 'After spotting the gap between #01 real video and static posters for #02–#10, we held the mixed release and added a permanent Learning Quality Monitor. Gen 1 expanded to 4 voiced heroines with Batch 1 video loops while #05–#10 stay honestly separated in an upcoming section until their loops are ready.',
+        tipJa: '学び：エラー0でも「1人目と2人目の体感クオリティ差」がある枠は混ぜず、本物品質が揃った順に解放する。',
+        tipEn: 'Takeaway: Zero bugs is not enough — never mix placeholder stills next to real video; release heroines as real loops finish.'
+      },
+      {
+        date: '2026-12-28', cat: 'site',
+        badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
+        badgeCls: 'bg-indigo-100 text-indigo-800',
+        titleJa: '第9〜11号公開（日英22冊ライブ）＆全10ヒロイン無料オフショット30枚コンプリート',
+        titleEn: 'Vol.09–11 Live (22 JP/EN Books) & All 30 Free Offshots Completed',
+        descJa: '紅林ももか（Vol.09）・お正月4人特別号（Vol.10）・黒瀬雫（Vol.11）の日英6冊が公開完了し、全11巻・計22冊体制へ到達。あわせて#09雫・#10愛莉の商用OK原版オフショット6枚を追加し、全10名×3枚＝30枚の無料オフショットを完走しました。',
+        descEn: 'Vol.09 Momoka, Vol.10 New Year Quartet & Vol.11 Shizuku went live in JP/EN (22 books total), alongside 6 commercial-OK offshots for Shizuku (#09) and Airi (#10) — completing all 30 free portal offshots across the full 10-heroine cast.',
+        tipJa: '学び：無料オフショットも全カット高解像度で目視し、装飾紐やロゴ似エンブレムの混入を事前に除外する。',
+        tipEn: 'Takeaway: Inspect every candidate offshot at full resolution before publishing to filter stray straps or emblem artifacts.'
+      },
       {
         date: '2026-12-27', cat: 'site',
         badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
@@ -615,7 +687,8 @@
     const COPY = {
       ja: {
         pageTitle: '🧪 AI制作ラボ＆進化アーカイブ｜Honey & Spice (HSGs)',
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
+        docTitle: '🧪 AI制作ラボ＆進化アーカイブ｜Honey & Spice (HSGs)',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navArticles: '📰 記事', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
         title: 'AI制作ラボ＆進化アーカイブ',
         sub: '動画のBefore/After比較・商用OK5モデル監査・全10ヒロイン外見固定ルール・AI制作チーム＆独立ブラインド検品3人組の仕組みまで、実測データそのまま公開する実験室です。',
         ctaWorkflow: 'ワークフロー図を見る', ctaVideo: '動画シアターへ',
@@ -629,8 +702,8 @@
         sec4Title: '役割別AIチーム＆独立ブラインド検品3人組',
         sec4Desc: '制作担当と検品担当を切り分け、作り手の思い込みを渡さずに別モデルの3人チームが同時チェックする安全運用体制です。',
         teamBuildTitle: '🛠️ 作る側の省エネ4役',
-        teamQaTitle: '🔍 独立ブラインド検品3人組',
-        roadmapCap: 'ハニースパイス ワークフロー＆ロードマップ（全16冊公開済・全33曲対応）',
+        teamQaTitle: '🔍 独立ブラインド検品3人組＋学び監視役',
+        roadmapCap: 'ハニースパイス ワークフロー＆ロードマップ（全22冊公開済・全33曲対応）',
         sec5Title: '最新＆面白い発見・進化タイムライン',
         sec5Desc: '制作中に見つけた工夫・失敗からの学び・自動化の進化記録を、あとで見返せるように時系列でまとめています。',
         sec6Title: '公式 note ＆ X記事 制作記アーカイブ',
@@ -640,11 +713,21 @@
         altModels: 'テイスト別5モデル比較シート',
         altLineup: '全10ヒロイン比較一覧ポスター',
         altRoadmap: 'ハニースパイス ワークフロー＆ロードマップ図',
-        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
+        crossTitle: '🍯 ラボから公式サイトの音楽・ゲーム・記録へ',
+        crossAiBadge: '#AI生成 · 全年齢無料案内',
+        crossCards: [
+          { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
+          { icon: '𝕏', title: '公式X (@haneyspise)', desc: '毎日の4コマ＆制作メモ無料公開', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
+          { icon: '✍️', title: '公式 note 制作記', desc: 'AI創作の裏話と検証レポート', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
+          { icon: '📚', title: '応援アーカイブ', desc: 'BOOTH 50P写真集（全11巻公開中）', href: 'https://honey-spice.booth.pm/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+        ],
+        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です（#AI生成）。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
       en: {
         pageTitle: '🧪 AI Making Lab & Evolution Archive | Honey & Spice (HSGs)',
-        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
+        docTitle: '🧪 AI Making Lab & Evolution Archive | Honey & Spice (HSGs)',
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navArticles: '📰 Articles', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
         title: 'AI Making Lab & Evolution Archive',
         sub: 'Explore Before/After motion clips, 5 commercial-OK model audits, all 10 heroine consistency specs, and our 4-role AI team + 3-person blind QA workflow — all backed by real logs.',
         ctaWorkflow: 'View Roadmap', ctaVideo: 'Video Theater',
@@ -658,8 +741,8 @@
         sec4Title: 'Role-Based AI Team & 3-Person Blind QA',
         sec4Desc: 'Builders and reviewers are strictly separated: three independent reviewers inspect layout, safety/visuals, and code/canon in parallel without seeing builder self-scores.',
         teamBuildTitle: '🛠️ Lean 4-Role Build Team',
-        teamQaTitle: '🔍 Independent 3-Person Blind QA',
-        roadmapCap: 'Honey & Spice Workflow & Roadmap (16 Books Live · 33 Tracks)',
+        teamQaTitle: '🔍 Independent 3-Person Blind QA + Monitor',
+        roadmapCap: 'Honey & Spice Workflow & Roadmap (22 Books Live · 33 Tracks)',
         sec5Title: 'Latest Finds & Evolution Timeline',
         sec5Desc: 'A living archive of practical tips, lessons from mistakes, and automation upgrades you can browse anytime.',
         sec6Title: 'Official note & X Articles Devlog Archive',
@@ -669,7 +752,16 @@
         altModels: '5 commercial-OK SDXL model comparison sheet',
         altLineup: 'All 10 heroines height and turnaround poster',
         altRoadmap: 'Honey & Spice project workflow and roadmap slide',
-        footer: '*All illustrations and videos are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
+        crossTitle: '🍯 Jump to Official 33-Track Music, Free Games & Archives',
+        crossAiBadge: '#AIGenerated · All-Ages Free Guide',
+        crossCards: [
+          { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
+          { icon: '𝕏', title: 'Official X (@haneyspise)', desc: 'Daily free 4-koma & AI tips', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
+          { icon: '✍️', title: 'Official note Logs', desc: 'Behind-the-scenes AI reports', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
+          { icon: '📚', title: 'Support Archive', desc: 'Gumroad 50P Digital Artbooks (11 Vols)', href: 'https://honeyspice.gumroad.com/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+        ],
+        footer: '*All illustrations and videos are AI-generated works (#AIGenerated).<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
       }
     };
 
@@ -747,13 +839,13 @@
 
       document.getElementById('evo-filter-bar').innerHTML = EVOLUTION_FILTERS.map(f => {
         const on = evoCat === f.key;
-        return `<button type="button" onclick="setEvoFilter('${f.key}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${on ? 'bg-slate-900 text-white shadow-xs' : 'bg-white text-slate-600 border border-rose-200/80 hover:bg-rose-50'}">${isJa ? f.ja : f.en}</button>`;
+        return `<button type="button" onclick="setEvoFilter('${f.key}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${on ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-rose-200/80 hover:bg-rose-50'}">${isJa ? f.ja : f.en}</button>`;
       }).join('');
 
       const evoList = evoCat === 'all' ? EVOLUTION_LOGS : EVOLUTION_LOGS.filter(e => e.cat === evoCat);
       document.getElementById('evo-count').textContent = isJa ? `${evoList.length}件表示中` : `Showing ${evoList.length} logs`;
       document.getElementById('evo-grid').innerHTML = evoList.map(e => `
-        <article class="rounded-2xl bg-white/95 border border-slate-200/90 p-4 flex flex-col justify-between gap-2.5 shadow-xs hover:shadow-md transition">
+        <article class="rounded-2xl bg-white/95 border border-slate-200/90 p-4 flex flex-col justify-between gap-2.5 shadow-sm hover:shadow-md transition">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${e.badgeCls}">${isJa ? e.badgeJa : e.badgeEn}</span>
@@ -780,11 +872,12 @@
     function render() {
       const t = COPY[lang];
       document.documentElement.lang = lang;
-      document.title = t.pageTitle;
+      document.title = t.docTitle || t.pageTitle;
       document.getElementById('lbl-home').textContent = t.home;
       document.getElementById('nav-video').textContent = t.navVideo;
       document.getElementById('nav-live').textContent = t.navLive;
       document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-articles').textContent = t.navArticles;
       document.getElementById('nav-workflow').textContent = t.navWorkflow;
       document.getElementById('nav-game').textContent = t.navGame;
       document.getElementById('page-title').textContent = t.title;
@@ -815,17 +908,32 @@
       const rmImg = document.getElementById('img-roadmap');
       rmImg.src = getRoadmapSrc();
       rmImg.alt = t.altRoadmap;
+      document.getElementById('cross-title').textContent = t.crossTitle;
+      document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
+      document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
+        <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl border p-3.5 transition flex items-start gap-2.5 min-w-0 ${c.cls}">
+          <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-black text-slate-900 truncate">${c.title}</div>
+            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">${c.desc}</p>
+          </div>
+        </a>
+      `).join('');
       document.getElementById('footer-note').innerHTML = t.footer;
 
       renderTablesAndGrids();
 
       const jaB = document.getElementById('btn-ja'), enB = document.getElementById('btn-en');
-      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition cursor-pointer' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer';
-      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition cursor-pointer' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer';
+      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition cursor-pointer' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer';
+      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition cursor-pointer' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition cursor-pointer';
     }
     function setEvoFilter(k) { evoCat = k; renderTablesAndGrids(); }
     document.getElementById('btn-ja').addEventListener('click', () => { lang = 'ja'; render(); });
     document.getElementById('btn-en').addEventListener('click', () => { lang = 'en'; render(); });
+    try {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      if (qLang === 'en' || qLang === 'ja') lang = qLang;
+    } catch (e) {}
     render();
   </script>
 </body>

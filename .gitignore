@@ -4,3 +4,17 @@
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# === HSGs Security & Isolation Guardrails ===
+github_pat_*.txt
+*.env
+.env*
+*secret*
+*token*.txt
+*.key
+*.pem
+*.p12
+*.keystore
+spice_lounge/
+00_HSGs_*.html
+99_アーカイブ倉庫/

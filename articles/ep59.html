@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第59回｜スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️｜ハニースパイス</title>
+  <meta name="description" content="スマホ2段ナビ・共有音声ガード・辞典タブ実装レシピ（#AI生成・全年齢向け）">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/ep59.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="第59回｜スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️｜ハニースパイス">
+  <meta property="og:description" content="スマホ2段ナビ・共有音声ガード・辞典タブ実装レシピ（#AI生成・全年齢向け）">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/ep59.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="第59回｜スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️｜ハニースパイス">
+  <meta name="twitter:description" content="スマホ2段ナビ・共有音声ガード・辞典タブ実装レシピ（#AI生成・全年齢向け）">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️",
+  "description": "スマホ2段ナビ・共有音声ガード・辞典タブ実装レシピ",
+  "url": "https://honeyspise-byte.github.io/articles/ep59.html",
+  "mainEntityOfPage": "https://honeyspise-byte.github.io/articles/ep59.html",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "ja",
+  "isAccessibleForFree": false,
+  "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+  "keywords": "AIとやってみた, 生成AI, 個人開発, Web制作, JavaScript, ハニースパイス, AI生成",
+  "author": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": ".paywall-card"
+  }
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link active" href="./index.html">記事一覧</a>
+        <a class="nav-link" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>第59回</span>
+    </nav>
+
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge badge-neutral">第59回</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+          <span class="badge badge-warn">有料プレビュー ¥300</span>
+          <span class="badge badge-warn">公開準備中</span>
+          <span class="num">更新日: 2026-12-27</span>
+        </div>
+        <h1>スマホ崩れ・音声競合・検索チラつきを防ぐ個人サイト実装レシピ🛠️</h1>
+        <p class="hero-lead">スマホ2段ナビ・共有音声ガード・辞典タブ実装レシピ</p>
+        <div class="guide-line">
+          <img class="guide-avatar" src="../assets/heroines/thumb_10.webp" width="38" height="38" alt="星宮 愛莉">
+          <span>案内役: 星宮 愛莉（Honey &amp; Spice 公式オリジナル成人キャラクター・#AI生成）</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>🍯 ハニスパ制作メモ 第59回（無料導入＋そのまま使える有料レシピ）</p>
+<p>こんにちは！個人AI創作室『ハニースパイス（@haneyspise）』の 橘 琥珀（たちばな こはく）です。</p>
+<p>第56回の「公式サイト4点セット更新」と、第58回の「1つの辞典データで3か所同時更新」の仕組み、読んでいただけましたか？</p>
+<p>個人サイトや自分用ボードを作っていると、こんな小さな地雷に必ず出会います。</p>
+<ul><li><p>スマホで開くと上のボタンが押しつぶされて読めない</p></li><li><p>曲を切り替えた瞬間に、前の曲の「終了イベント」が飛んできてボタン表示が固まる</p></li><li><p>辞典ページと記事一覧を分けて作ると、日本語の変換中に検索結果がチラついて使いにくい</p></li></ul>
+<p>今回は、実際にハニースパイスの公開前チェック＆独立検品を通過した <strong>3つの実践レシピ</strong> を、コピペで応用しやすい形にまとめました。</p>
+<h2>1. まずは全体像！よくある3つの地雷と解決の地図</h2>
+<p>実際に私たちの公式サイトや管理ボードでも、公開前のスマホ確認や別チーム検品で次のような困りごとが次々に見つかりました。</p>
+<ul><li><p><strong>スマホ360pxの悲劇</strong>：パソコン画面ではきれいだった上部ナビを狭いスマホ幅で開いた瞬間、ボタン文字が2文字ずつ折り返されて縦に伸び、メインの写真やプレイヤーが押し出されてしまいました。</p></li><li><p><strong>音楽プレイヤーのすれ違い</strong>：同じ曲の「日本語版→英語版→オルゴール版」とテンポよく切り替えた時、前に流れていた曲の終了通知がほんの一瞬遅れて届き、いま鳴っている曲の再生表示が勝手に止まる危険が潜んでいました。</p></li><li><p><strong>日本語検索のストレス</strong>：辞典タブで「ぷろんぷと」と打って変換しようとした瞬間、1文字打つたびに裏で画面が描き直されて変換候補が途切れてしまい、調べるつもりが逆にイライラしてしまう罠もありました。</p></li></ul>
+<p>どれも「ちょっとした1〜2行の書き忘れ」で起きるのに、気づかずに公開すると読者さんの体験を一気に下げてしまいます。まずは無料パートで、3つの地雷の正体と解決の方向性を整理しておきますね。</p>
+<p>無料で読めるここまででは、まず「どこが危なくて、どう直すか」の考え方だけサッと整理しておきます。</p>
+<ol><li><p><strong>スマホ幅360pxのナビ崩れ</strong>：横1列に全部並べず、<code>flex-wrap</code> と2段レイアウトで最初からゆとりを作る。</p></li><li><p><strong>共有オーディオの高速切替バグ</strong>：リクエスト番号（<code>audioReqId</code>）を毎回カウントアップし、<code>onended</code> / <code>onerror</code> の中で「今の最新番号か？」を必ず確認する。</p></li><li><p><strong>辞典データの単一正本＆IME安全検索</strong>：JSONを1つだけ持ち、記事一覧ボードと単体HTMLの両方へ同じ構造で流し込む。日本語入力中は <code>compositionstart</code> / <code>compositionend</code> で再描画を待つ。</p></li></ol>
+<p>ここから先は、実際にコピペして自分のサイトや管理ボードにそのまま組み込める <strong>CSS・JavaScriptの最小サンプル、辞典JSONの設計ルール、SVG重複IDを防ぐ命名ルール、そして公開前の8項目チェックリスト</strong> をまとめてお届けします。よかったら制作のお供にどうぞ！</p>
+<p>※有料エリアの内容はすべて表（全年齢向け）の制作・実装レシピです。</p>
+
+      <section class="paywall-card" aria-label="有料エリアのご案内">
+        <h2>有料エリアのご案内（¥300）</h2>
+        <p>この記事の後半はnote有料エリア限定コンテンツです。本ページでは著作権・ご購入者保護のため、無料プレビュー導入部のみを掲載しています。</p>
+        <div class="paywall-actions">
+          <a class="btn primary" href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">noteで公開状況を見る（¥300予定）</a>
+          <a class="btn" href="./index.html">記事一覧へ戻る</a>
+        </div>
+      </section>
+
+        <div class="tag-row" aria-label="タグ">
+        <span class="badge badge-neutral">#AIとやってみた</span>
+        <span class="badge badge-neutral">#生成AI</span>
+        <span class="badge badge-neutral">#個人開発</span>
+        <span class="badge badge-neutral">#Web制作</span>
+        <span class="badge badge-neutral">#JavaScript</span>
+        <span class="badge badge-neutral">#ハニースパイス</span>
+        <span class="badge badge-neutral">#AI生成</span>
+        </div>
+      </div>
+
+
+
+      <nav class="pager-nav" aria-label="前後の記事">
+        <a class="pager-link" href="./ep58.html"><span class="pager-label">前の記事（第58回）</span><span class="pager-title">AI創作が辛くなった日の処方箋｜「お休み・絞る・辞典化」3つのコツ📖</span></a>
+        <a class="pager-link next" href="./ep60.html"><span class="pager-label">次の記事（第60回）</span><span class="pager-title">削除ゼロでスッキリ！AI8部屋の年末大掃除＆日本語倉庫統一術🧹</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

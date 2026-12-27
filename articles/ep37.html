@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第37回｜写真1枚より軽い21枚ギャラリー＆音楽プレイヤーの作り方🌐｜ハニースパイス</title>
+  <meta name="description" content="軽量21枚ギャラリー＆音楽プレイヤー実装（#AI生成・全年齢向け）">
+  <link rel="canonical" href="https://honeyspise-byte.github.io/articles/ep37.html">
+  <link rel="icon" type="image/webp" href="../assets/heroines/thumb_01.webp">
+  <link rel="alternate" type="application/rss+xml" title="ハニースパイス 制作記事 RSS" href="https://honeyspise-byte.github.io/articles/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice">
+  <meta property="og:title" content="第37回｜写真1枚より軽い21枚ギャラリー＆音楽プレイヤーの作り方🌐｜ハニースパイス">
+  <meta property="og:description" content="軽量21枚ギャラリー＆音楽プレイヤー実装（#AI生成・全年齢向け）">
+  <meta property="og:url" content="https://honeyspise-byte.github.io/articles/ep37.html">
+  <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@haneyspise">
+  <meta name="twitter:title" content="第37回｜写真1枚より軽い21枚ギャラリー＆音楽プレイヤーの作り方🌐｜ハニースパイス">
+  <meta name="twitter:description" content="軽量21枚ギャラリー＆音楽プレイヤー実装（#AI生成・全年齢向け）">
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "写真1枚より軽い21枚ギャラリー＆音楽プレイヤーの作り方🌐",
+  "description": "軽量21枚ギャラリー＆音楽プレイヤー実装",
+  "url": "https://honeyspise-byte.github.io/articles/ep37.html",
+  "mainEntityOfPage": "https://honeyspise-byte.github.io/articles/ep37.html",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+  "keywords": "AIとやってみた, 生成AI, 個人開発, Web制作, AI音楽, ハニースパイス, AI生成",
+  "author": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honey & Spice (HSGs)",
+    "url": "https://honeyspise-byte.github.io/"
+  }
+}
+  </script>
+  <link rel="stylesheet" href="./articles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="../assets/heroines/thumb_01.webp" width="32" height="32" alt="緋月 恋羽">
+        <span>ハニースパイス 記事書庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイトナビゲーション">
+        <a class="nav-link" href="../index.html">ポータル</a>
+        <a class="nav-link" href="../en/">EN</a>
+        <a class="nav-link active" href="./index.html">記事一覧</a>
+        <a class="nav-link" href="./glossary.html">制作辞典</a>
+        <a class="nav-link" href="./feed.xml">RSS</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">ダーク表示</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ポータル</a>
+      <span>/</span>
+      <a href="./index.html">記事一覧</a>
+      <span>/</span>
+      <span>第37回</span>
+    </nav>
+
+    <article class="article-shell">
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge badge-neutral">第37回</span>
+          <span class="badge badge-neutral">サイト・ストア・公開</span>
+          <span class="badge badge-ok">無料</span>
+          <span class="badge badge-warn">note下書き</span>
+          <span class="num">更新日: 2026-12-27</span>
+        </div>
+        <h1>写真1枚より軽い21枚ギャラリー＆音楽プレイヤーの作り方🌐</h1>
+        <p class="hero-lead">軽量21枚ギャラリー＆音楽プレイヤー実装</p>
+        <div class="guide-line">
+          <img class="guide-avatar" src="../assets/heroines/thumb_08.webp" width="38" height="38" alt="紅林 ももか">
+          <span>案内役: 紅林 ももか（Honey &amp; Spice 公式オリジナル成人キャラクター・#AI生成）</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>🍯 ハニスパ制作メモ 第37回（どの回から読んでもOK！）</p>
+<p>こんにちは！個人AI創作室『ハニースパイス（@haneyspise）』の看板娘、緋月 恋羽（ひづき こはね）です🍯</p>
+<p>みなさんは、SNSのプロフィールから誰かの公式サイトを開いたのに、<strong>画面が真っ白のままクルクル読み込みが終わらなくて、つい「もういいや」と閉じちゃった経験</strong> ありませんか？</p>
+<p>特に月末でスマホのギガ（通信量）がピンチなときほど、開いた瞬間に大きな音楽や写真をドバッと読み込むサイトはツラいですよね…。</p>
+<p>そこで今回、私たちの公式ポータルサイトに <strong>3つの新機能</strong> を追加しつつ、<strong>「スマホのいちばん小さな画面（幅360ピクセル）でもサクサク・通信ムダゼロ・リンク切れエラーゼロ」</strong> で動くように徹底ダイエットしました🌐</p>
+<ol><li><p>各キャラの紹介ページ（推しロッカー）で聴ける <strong>「音楽ミニプレイヤー」</strong></p></li><li><p>気になった子を試し見できる <strong>「無料オフショット3枚」の3列ギャラリー</strong></p></li><li><p>売り込み感なしで案内できる <strong>日英自動切替の「応援アーカイブ」リンク</strong></p></li></ol>
+<p>専門的なWebの言葉を知らなくても「なるほど、そういう気配りができると嬉しい！」と感じられる工夫を、順番に紹介していきますね</p>
+<h2>1. 押すまで通信ゼロ！音楽ミニプレイヤーのギガ節約ワザ</h2>
+<p>第1号の私の公式テーマ曲（約3分31秒）が完成したので、サイトでそのまま聴ける小さなプレイヤーを付けました！ただ、普通に音楽を置くと「開いた瞬間に曲のデータを読み始めて重くなる」「ページを移ったら2曲が同時に鳴ってビックリする」という事故が起きやすいんです。</p>
+<p>そこで取り入れたのが、<strong>徹底した「読者さんにやさしい4つの工夫」</strong> です！</p>
+<ul><li><p><strong>ファイル名をシンプルな英数字に整える</strong>：名前にスペースや &amp; 記号が入っていると、ブラウザによってURLが迷子になって再生できないことがあります。元の曲データは大切にそのまま残しつつ、Web用にスッキリした名前のコピーを作って読み込みました。</p></li><li><p><strong>開いただけでは通信「0バイト」！</strong>：自動再生はオフにして、さらに「再生ボタンを押されるまで音楽ファイルを取りに行かない」設定にしました。まだ曲が準備できていないキャラのページでは「準備中」の文字だけを出して、裏でもエラーが出ないようにしています。</p></li><li><p><strong>ボイスと音楽が同時に鳴らない安心設計</strong>：たとえばBGMを聴いている途中で「こんにちは！」のボイスボタンを押したら、自動でBGMがピタッと止まるようにしました。イヤホンで聴いていても音がぶつかりません！</p></li><li><p><strong>わかりやすいAI生成表記</strong>：画面のそばにきちんと「#AI生成」と書いて、安心して楽しんでもらえるようにしました。</p></li></ul>
+<h2>2. 無料オフショット21枚が、なんと「スマホ写真1枚分より軽い」！</h2>
+<p>「どんな絵の雰囲気なのかな？」と初めて遊びに来てくれた方に安心して見てもらえるよう、完成済みの7人分のページに、それぞれ <strong>3枚ずつの「無料オフショット」</strong> を並べました（合計 <strong>21枚</strong>！）。</p>
+<p>でも高画質な画像を21枚そのまま貼ると、ページが一気に重たくなっちゃいますよね。そこで今回は、海外ストアの審査もクリアした上品で安心なカットだけを選び、<strong>「見た目はきれいなまま、容量だけ小さくするWeb用の画像形式（WebP）」</strong> に変換しました。</p>
+<p>結果はなんと……<strong>21枚ぜんぶ合計で 1.68MB（1枚あたり約80KB）！</strong></p>
+<p>最近のスマホで撮った普通の写真って1枚で2〜4MBくらいあるので、<strong>写真21枚ぜんぶ合わせても、スマホの写真1枚より軽い</strong> んです！</p>
+<p>さらに、</p>
+<ul><li><p>スマホの小さな画面でもきれいに収まる <strong>1行3列</strong> のデザイン</p></li><li><p>スクロールして <strong>画面に見えた瞬間だけ読み込む</strong> 省エネ設定</p></li><li><p>タップすると <strong>画面いっぱいの拡大表示</strong> でゆっくり見られる仕組み</p></li><li><p>まだ準備ができていないキャラは「準備中」の文字だけ出して、<strong>画像抜けエラーを完全ゼロ</strong> に！</p></li></ul>
+<p>と、細かいところまで「気持ちよさ」にこだわりました</p>
+<h2>3. 日本語と英語で勝手に切り替わる「控えめなストア案内」</h2>
+<p>私たちは「SNSや公式サイトは完全に無料で楽しんでほしい！」と思っているので、画面に「今すぐ買って！」みたいなギラギラしたボタンや値段の連呼は置きたくないんですよね。</p>
+<p>そこで、応援したいと思ってくれた人だけが迷わずたどり着けるように、<strong>落ち着いた小さな案内リンク1つ</strong> だけを追加しました。しかも、ページの言語切替とバッチリ連動しています！</p>
+<ul><li><p><strong>日本語で読んでいるとき</strong> → 日本のストア（BOOTH）の該当キャラのページへ</p></li><li><p><strong>英語で読んでいるとき</strong> → 海外のストア（Gumroad）の該当キャラのページへ</p></li><li><p><strong>まだ公開されていないキャラ</strong> → 自動でリンクそのものを隠して、開けないページへの案内（リンク切れ）をゼロに！</p></li></ul>
+<p>「言語ボタンを切り替えたら、リンク先まで自然に変わる」って、使っている側からするとすごく気持ちいい体験ですよね😊</p>
+<h2>4. Before → After でスマホ体験がここまで快適に！</h2>
+<ul><li><p><strong>リニューアル前</strong>：音もなく試し見ギャラリーもなく、案内文も古い巻数のまま。初めて来た人が「どんな雰囲気なのか」をつかみにくかった。</p></li><li><p><strong>リニューアル後</strong>：<strong>開いた瞬間は音楽の通信0バイト＋21枚ぜんぶで1.68MBの3列ギャラリー＋日英自動切替の控えめな導線</strong> が揃い、小さなスマホ画面（幅360px）でも横はみ出しゼロ・エラーゼロで動作確認完了！</p></li></ul>
+<h2>5. まとめ：いいサイトは「引き算」と「先回りの優しさ」</h2>
+<p>サイトを作っていると「あれもこれも豪華に載せたい！」って思っちゃいますが、本当に読者さんに喜ばれるのは <strong>「必要な瞬間まで読み込まない気配り」</strong> でした。これからも遊びに来てくれた人がホッとできる軽いサイトを目指していくので、ぜひスマホからのぞいてみてくださいね🍯</p>
+<p>最後まで読んでくれてありがとう！役に立ったり「わかる！」と思ったりしたら、<strong>スキ（ハート）やフォロー</strong>で応援してもらえるとすごく嬉しいです🍯（スキを押すと10ヒロインの誰かがお礼を言いに来るよ！感想コメントも大歓迎です）</p>
+<hr>
+<p>🏠 <strong>目次（全記事）</strong>：<a href="https://note.com/haneyspise/n/nee13769cf31f" target="_blank" rel="noopener noreferrer">https://note.com/haneyspise/n/nee13769cf31f</a></p>
+<p>◀ <strong>前回（第36回）</strong>：<a href="https://note.com/haneyspise/n/n971c0160da2d" target="_blank" rel="noopener noreferrer">https://note.com/haneyspise/n/n971c0160da2d</a></p>
+<p>👉 <strong>公式ポータル（図鑑・無料ゲーム）</strong>：<a href="https://honeyspise-byte.github.io/" target="_blank" rel="noopener noreferrer">https://honeyspise-byte.github.io/</a></p>
+<p>👉 <strong>公式X（最新動画・実験メモ）</strong>：<a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">https://x.com/haneyspise</a></p>
+<p>※本記事に掲載しているイラスト・画像はすべてAI技術を用いて制作したAI生成作品です。登場キャラクターはすべてオリジナルの成人女性設定（全年齢向け）です。</p>
+
+
+      <div class="article-cta-bar">
+        <a class="btn primary" href="./ep38.html">次の記事（第38回）</a>
+        <a class="btn" href="./index.html">記事一覧へ戻る</a>
+        <a class="btn" href="./glossary.html">制作辞典を見る</a>
+      </div>
+        <div class="tag-row" aria-label="タグ">
+        <span class="badge badge-neutral">#AIとやってみた</span>
+        <span class="badge badge-neutral">#生成AI</span>
+        <span class="badge badge-neutral">#個人開発</span>
+        <span class="badge badge-neutral">#Web制作</span>
+        <span class="badge badge-neutral">#AI音楽</span>
+        <span class="badge badge-neutral">#ハニースパイス</span>
+        <span class="badge badge-neutral">#AI生成</span>
+        </div>
+      </div>
+
+
+    <section class="related-section" aria-label="この記事に関係する用語">
+      <h2>この記事に関係する制作辞典（1語）</h2>
+      <div class="related-list">
+        <a class="related-row" href="./glossary.html#ai_music"><strong>AI作曲（テーマ曲づくり）</strong><span>曲の雰囲気や歌詞からオリジナルのBGM・歌を作る方法</span></a>
+      </div>
+    </section>
+
+      <nav class="pager-nav" aria-label="前後の記事">
+        <a class="pager-link" href="./ep36.html"><span class="pager-label">前の記事（第36回）</span><span class="pager-title">公開後の前髪切れ絶望をゼロへ！ミスを自動停止する「3重安心ロック」🛡️</span></a>
+        <a class="pager-link next" href="./ep38.html"><span class="pager-label">次の記事（第38回）</span><span class="pager-title">昼のPCを止めない！夜間の自動下準備とX予約投稿のコツ🌙</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">公式ポータル（日本語）</a>
+        <a href="../en/">Official Portal (EN)</a>
+        <a href="./index.html">記事一覧</a>
+        <a href="./glossary.html">制作辞典</a>
+        <a href="./feed.xml">RSSフィード</a>
+        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer">公式note</a>
+        <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer">公式X</a>
+      </div>
+      <p class="footer-note">掲載しているイラスト・動画・音声はすべてAI技術を用いて制作した #AI生成 作品です。登場キャラクターは全員オリジナルの成人女性（20〜24歳設定・全年齢向け）です。</p>
+      <p class="footer-note">Honey &amp; Spice (HSGs) 公式制作記事アーカイブ</p>
+    </div>
+  </footer>
+  <script src="./articles.js"></script>
+</body>
+</html>

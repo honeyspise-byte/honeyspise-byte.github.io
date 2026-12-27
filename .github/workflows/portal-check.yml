@@ -1,0 +1,111 @@
+name: HSGs Portal Pre-Publish Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run HSGs Portal Quality & Security Gate
+        run: |
+          python - << 'EOF'
+          import pathlib
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path(".")
+          errors = []
+
+          required = [
+              "index.html",
+              "video.html",
+              "live.html",
+              "game.html",
+              "making.html",
+              "en/index.html",
+              "en/video.html",
+              "en/live.html",
+              "en/game.html",
+              "en/making.html",
+              "articles/index.html",
+              "articles/glossary.html",
+              "articles/feed.xml",
+              "assets/ogp_card_en.jpg",
+              "robots.txt",
+              "sitemap.xml",
+          ]
+          for rel in required:
+              if not (root / rel).is_file():
+                  errors.append(f"Missing required file: {rel}")
+
+          # Validate sitemap.xml
+          try:
+              tree = ET.parse(root / "sitemap.xml")
+              ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              locs = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text]
+              if len(locs) < 10:
+                  errors.append(f"sitemap.xml has too few URLs: {len(locs)}")
+              for u in locs:
+                  if not u.startswith("https://honeyspise-byte.github.io/"):
+                      errors.append(f"Invalid sitemap URL: {u}")
+              print(f"[OK] sitemap.xml valid ({len(locs)} URLs)")
+          except Exception as exc:
+              errors.append(f"sitemap.xml parse failed: {exc}")
+
+          # Validate RSS feed.xml
+          try:
+              ET.parse(root / "articles/feed.xml")
+              print("[OK] articles/feed.xml XML valid")
+          except Exception as exc:
+              errors.append(f"articles/feed.xml parse failed: {exc}")
+
+          # Security, isolation, and UI-10 checks on public web files
+          secret_pat = re.compile(
+              r"(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{20,})"
+          )
+          isolated_pat = re.compile(
+              r"(?:spice_lounge|SPICE LOUNGE|FANZA|DLsite\s*R18|BOOTH\s*R18)",
+              re.IGNORECASE,
+          )
+
+          html_count = 0
+          for p in root.rglob("*"):
+              if ".git" in p.parts or ".github" in p.parts or not p.is_file():
+                  continue
+              if p.name.startswith("github_pat") or p.name.startswith("00_HSGs_"):
+                  errors.append(f"Forbidden file present: {p.as_posix()}")
+              ext = p.suffix.lower()
+              if ext in {".html", ".xml", ".txt", ".css", ".js", ".json"}:
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  if ext == ".html":
+                      html_count += 1
+                      if "\u2728" in txt:
+                          errors.append(f"Sparkle icon found in {p.as_posix()}")
+                  if secret_pat.search(txt):
+                      errors.append(f"Potential secret detected in {p.as_posix()}")
+                  if isolated_pat.search(txt):
+                      errors.append(f"Isolated brand reference found in {p.as_posix()}")
+
+          print(f"[OK] Scanned {html_count} HTML files")
+          if errors:
+              for e in errors:
+                  print(f"[FAIL] {e}")
+              sys.exit(1)
+          print("[PASS] All HSGs Portal CI checks passed.")
+          EOF

@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎬 ショート動画＆MVシアター｜Honey &amp; Spice (HSGs)</title>
   <meta name="description" content="ハニースパイス（HSGs）のGoogle Flowシネマ・瞬き・ダンス動画、Grok 5秒高速メドレー、ビフォーアフター動画を無料公開中！（AI生成作品・全年齢向け）" />
+  <link rel="canonical" href="https://honeyspise-byte.github.io/video.html" />
+  <link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/video.html" />
+  <link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/video.html" />
+  <link rel="alternate" hreflang="x-default" href="https://honeyspise-byte.github.io/video.html" />
   <link rel="icon" type="image/webp" href="./assets/heroines/thumb_01.webp?v=8" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ハニースパイス｜Honey &amp; Spice" />
@@ -12,8 +16,32 @@
   <meta property="og:description" content="Google FlowやGrokで制作したHSGsのショート動画・5秒ダンスメドレーを無料鑑賞！（AI生成・全年齢向け）" />
   <meta property="og:url" content="https://honeyspise-byte.github.io/video.html" />
   <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@haneyspise" />
+  <meta name="twitter:title" content="HSGs ショート動画＆MVシアター｜Honey &amp; Spice" />
+  <meta name="twitter:description" content="Google FlowやGrokで制作したHSGsのショート動画・5秒ダンスメドレーを無料鑑賞！（AI生成・全年齢向け）" />
+  <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card.jpg" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "HSGs ショート動画＆MVシアター｜Honey & Spice",
+      "url": "https://honeyspise-byte.github.io/video.html",
+      "description": "Google FlowやGrokで制作したHSGsのショート動画・5秒ダンスメドレー・ビフォーアフター動画を無料公開中（AI生成・全年齢向け）。",
+      "isAccessibleForFree": true,
+      "inLanguage": ["ja", "en"],
+      "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Honey & Spice (HSGs)",
+        "url": "https://honeyspise-byte.github.io/"
+      }
+    }
+  ]
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
@@ -46,15 +74,19 @@
         🍯 <span id="lbl-home">ポータル</span>
       </a>
       <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold text-slate-600">
-        <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-xs">🎬 動画</a>
+        <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-sm">🎬 動画</a>
         <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📱 ライブ</a>
         <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">🧪 ラボ</a>
+        <a href="./articles/index.html" id="nav-articles" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-amber-50 hover:text-amber-800 transition">📰 記事</a>
         <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200/80 text-purple-800 transition">🗺️ ワークフロー</a>
         <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
       </nav>
-      <div class="order-2 md:order-3 inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold shrink-0">
-        <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition">JP</button>
-        <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition">EN</button>
+      <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
+        <a href="./en/video.html" id="nav-en-page" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200/80 text-[11px] font-bold text-slate-600 transition whitespace-nowrap" hreflang="en">/en/</a>
+        <div class="inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[11px] font-bold shrink-0">
+          <button id="btn-ja" type="button" class="px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition">JP</button>
+          <button id="btn-en" type="button" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -109,10 +141,27 @@
       <div id="wide-grid" class="grid grid-cols-1 gap-5"></div>
     </section>
 
+    <!-- YouTube Full Medleys Theater (3 Published Tracks, Free / No Ads / #AI生成) -->
+    <section id="youtube-medley-section" class="mb-9">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-bold tracking-wider uppercase text-slate-500">YOUTUBE FULL MEDLEYS · FREE BGM</span>
+          <h2 id="medley-heading" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            YouTube 公式フルメドレー（全3本）
+          </h2>
+          <p id="medley-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
+            全10ヒロイン＋全員合唱の公式テーマソング33曲を、作業・勉強・リラックス用の約38分メドレー3本にまとめました（完全無料・#AI生成・全年齢向け）。
+          </p>
+        </div>
+        <span id="medley-note-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 whitespace-nowrap tabular-nums">3本 · 各約38分</span>
+      </div>
+      <div id="medley-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
     <!-- External SNS Channels Strip -->
-    <section class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <section class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mb-7">
       <div>
-        <h3 id="sns-strip-title" class="text-base font-black text-slate-900">✨ 新作ショート動画はSNSでも毎日無料公開中！</h3>
+        <h3 id="sns-strip-title" class="text-base font-black text-slate-900">新作ショート動画はSNSでも毎日無料公開中！</h3>
         <p id="sns-strip-desc" class="text-xs text-slate-500 mt-0.5">フォローして最新のダンスMV・AI検証クリップをのぞいてみてくださいね🍯</p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -120,6 +169,18 @@
         <a href="https://www.youtube.com/channel/UCz1gHvRnNPOtn4AuuI_lbFg" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">YouTube Shorts</a>
         <a href="https://x.com/haneyspise" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold border border-slate-200 transition">X (@haneyspise)</a>
       </div>
+    </section>
+
+    <!-- Cross-Navigation CTA Cards -->
+    <section id="cross-nav-section" class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[10px] font-extrabold tracking-widest uppercase text-rose-500">EXPLORE MORE · HSGs PORTAL</span>
+          <h2 id="cross-title" class="text-base sm:text-lg font-black text-slate-900 mt-0.5">🍯 ハニスパの音楽・無料ゲーム・制作記録ものぞいてみよう</h2>
+        </div>
+        <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
+      </div>
+      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
     </section>
 
     <footer class="mt-8 pt-6 border-t border-rose-200/60 text-center pb-6">
@@ -148,6 +209,54 @@
         titleEn: 'Close-Up Café "Blink & Smile" Loop (8s)',
         descJa: 'バストアップ構図でまつ毛クローズ・柔らかい微笑み・体のゆる揺れを追求した1080p元画質の軽量Web版。',
         descEn: 'Tuned close-up framing for gentle blinks, soft lip shifts, and natural breathing motion.'
+      },
+      {
+        id: 'flow_live_02_saya',
+        cat: 'flow',
+        orient: 'vertical',
+        src: './assets/videos/flow_live_02_saya.mp4',
+        poster: './assets/videos/poster_live_02.webp',
+        mutedNote: true,
+        badgeJa: 'Google Flow · ライブ待機ループ',
+        badgeEn: 'Google Flow · Live Loop',
+        heroJa: '#02 氷室 紗夜',
+        heroEn: '#02 Saya Himuro',
+        titleJa: '書斎の光・艶黒姫カット待機ループ (8s)',
+        titleEn: 'Study Sunlight · Jet-Black Hime Loop (8s)',
+        descJa: '左目下の泣きぼくろ・インナーブルー・落ち着いた微笑みを固定カメラで再現した第1期ライブ待機ループ。',
+        descEn: 'Locked-camera live lounge loop preserving her beauty mark, blue inner highlights & calm smile.'
+      },
+      {
+        id: 'flow_live_03_meru',
+        cat: 'flow',
+        orient: 'vertical',
+        src: './assets/videos/flow_live_03_meru.mp4',
+        poster: './assets/videos/poster_live_03.webp',
+        mutedNote: true,
+        badgeJa: 'Google Flow · ライブ待機ループ',
+        badgeEn: 'Google Flow · Live Loop',
+        heroJa: '#03 陽向 める',
+        heroEn: '#03 Meru Hinata',
+        titleJa: '陽だまりカフェ・片編み込み待機ループ (8s)',
+        titleEn: 'Sunny Café · Side-Braid Live Loop (8s)',
+        descJa: '片側編み込みと琥珀瞳、冬マフラー姿の温かな微笑みがゆるやかに揺れる第1期ライブ待機ループ。',
+        descEn: 'Warm winter sweater & scarf live loop highlighting her signature side braid and amber eyes.'
+      },
+      {
+        id: 'flow_live_04_yua',
+        cat: 'flow',
+        orient: 'vertical',
+        src: './assets/videos/flow_live_04_yua.mp4',
+        poster: './assets/videos/poster_live_04.webp',
+        mutedNote: true,
+        badgeJa: 'Google Flow · ライブ待機ループ',
+        badgeEn: 'Google Flow · Live Loop',
+        heroJa: '#04 桜庭 ゆあ',
+        heroEn: '#04 Yua Sakuraba',
+        titleJa: '木漏れ日テラス・桜ウェーブ待機ループ (8s)',
+        titleEn: 'Sunlit Terrace · Sakura Waves Loop (8s)',
+        descJa: '桜ピンクのゆる巻きロングとローズ瞳、風にそよぐ木漏れ日の柔らかな表情を楽しめる第1期ライブ待機ループ。',
+        descEn: 'Soft outdoor breeze loop with her sakura-pink waves, rose eyes & sakura pendant.'
       },
       {
         id: 'flow_wallpaper',
@@ -247,8 +356,47 @@
       }
     ];
 
+    const YOUTUBE_MEDLEYS = [
+      {
+        id: 'seCevHKVmwM',
+        duration: '38:26',
+        tracks: 11,
+        cover: './assets/gallery/playlist_cover_jp.webp',
+        badgeJa: '日本語版',
+        badgeEn: 'Japanese',
+        titleJa: 'HONEY & SPICE 日本語版フルメドレー',
+        titleEn: 'HONEY & SPICE JP Full Medley',
+        descJa: '全10ヒロインのソロ曲＋全員合唱の計11曲を連続再生。作業用・勉強用BGMとして無料で聴けます。',
+        descEn: 'All 10 heroine solos plus the All-10 Grand Chorus in Japanese (11 tracks). Free focus and study BGM.'
+      },
+      {
+        id: 'IAIb2Q2hpTE',
+        duration: '38:19',
+        tracks: 11,
+        cover: './assets/gallery/playlist_cover_en.webp',
+        badgeJa: '英語版',
+        badgeEn: 'English',
+        titleJa: 'HONEY & SPICE 英語版フルメドレー',
+        titleEn: 'HONEY & SPICE EN Full Medley',
+        descJa: 'キャラ別オリジナル英語歌詞で歌う全11曲メドレー。洋楽気分で聴ける無料BGMです。',
+        descEn: 'Original character-specific English lyrics across all 11 tracks. Free full-length background music.'
+      },
+      {
+        id: 'HJebzlvPu3I',
+        duration: '38:41',
+        tracks: 11,
+        cover: './assets/gallery/playlist_cover_inst.webp',
+        badgeJa: 'オルゴール版',
+        badgeEn: 'Music Box',
+        titleJa: 'HONEY & SPICE オルゴール版メドレー（歌なし）',
+        titleEn: 'HONEY & SPICE Music Box Medley (Inst.)',
+        descJa: 'ボーカル抜きの穏やかなオルゴール編曲11曲。読書・睡眠・集中作業のお供にどうぞ。',
+        descEn: 'Calm instrumental music-box arrangements of all 11 tracks — gentle for reading, focus, or rest.'
+      }
+    ];
+
     const FILTERS = [
-      { key: 'all', ja: '✨ すべて', en: '✨ All' },
+      { key: 'all', ja: 'すべて', en: 'All' },
       { key: 'flow', ja: '🌊 Google Flow', en: '🌊 Google Flow' },
       { key: 'grok', ja: '🪐 Grok 5秒ダンス', en: '🪐 Grok 5s Dance' },
       { key: 'beforeafter', ja: '🎞️ ビフォーアフター', en: '🎞️ Before / After' }
@@ -257,27 +405,55 @@
     const COPY = {
       ja: {
         docTitle: '🎬 ショート動画＆MVシアター｜Honey & Spice (HSGs)',
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navArticles: '📰 記事', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
+        medleyHead: 'YouTube 公式フルメドレー（全3本）',
+        medleySub: '全10ヒロイン＋全員合唱の公式テーマソング33曲を、作業・勉強・リラックス用の約38分メドレー3本にまとめました（完全無料・#AI生成・全年齢向け）。',
+        medleyNote: '3本 · 各約38分',
+        medleyCta: 'YouTubeで聴く →',
+        medleyTracksSuffix: '曲',
         title: 'ショート動画＆MVシアター',
         sub: 'Google Flowで動かした「瞬き・ゆる揺れ壁紙・15秒ダンス」や、Grok専任Botの「5秒高速ダンスメドレー」、静止画からのビフォーアフター動画をまとめて鑑賞できます🍯（すべて無料・AI生成作品）',
         ctaLive: 'ライブ待機室へ', ctaMaking: 'v0→v4進化比較を見る',
         vHead: '縦型 9:16 ショート動画', wHead: '横長 16:9 ワイド動画',
         silent: '🔇 無音ループ', audio: '🔊 音声あり',
-        snsTitle: '✨ 新作ショート動画はSNSでも毎日無料公開中！',
+        snsTitle: '新作ショート動画はSNSでも毎日無料公開中！',
         snsDesc: 'フォローして最新のダンスMV・AI検証クリップをのぞいてみてくださいね🍯',
-        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
+        crossTitle: '🍯 ハニスパの音楽・無料ゲーム・制作記録ものぞいてみよう',
+        crossAiBadge: '#AI生成 · 全年齢無料案内',
+        crossCards: [
+          { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
+          { icon: '𝕏', title: '公式X (@haneyspise)', desc: '毎日の4コマ＆制作メモ無料公開', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
+          { icon: '✍️', title: '公式 note 制作記', desc: 'AI創作の裏話と検証レポート', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
+          { icon: '📚', title: '応援アーカイブ', desc: 'BOOTH 50P写真集（全11巻公開中）', href: 'https://honey-spice.booth.pm/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+        ],
+        footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です（#AI生成）。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
       en: {
         docTitle: '🎬 Short Video & MV Theater | Honey & Spice (HSGs)',
-        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
+        home: 'Portal', navVideo: '🎬 Videos', navLive: '📱 Live', navMaking: '🧪 Lab', navArticles: '📰 Articles', navWorkflow: '🗺️ Workflow', navGame: '🎮 Games',
+        medleyHead: 'Official YouTube Full Medleys (3)',
+        medleySub: 'All 33 official theme tracks arranged into three ~38-minute playlists for focus, study, and relaxation (free, #AIGenerated, all ages).',
+        medleyNote: '3 videos · ~38m each',
+        medleyCta: 'Listen on YouTube →',
+        medleyTracksSuffix: ' tracks',
         title: 'Short Video & MV Theater',
         sub: 'Watch Google Flow animated loops (blinks, static wallpapers, 15s dance), Grok 5-second rapid dance medleys, and Before→After showcases — all free & AI-generated 🍯',
         ctaLive: 'Open Live Lounge', ctaMaking: 'Compare v0→v4 in Lab',
         vHead: 'Vertical 9:16 Shorts', wHead: 'Wide 16:9 Cinema',
         silent: '🔇 Silent Loop', audio: '🔊 Audio Included',
-        snsTitle: '✨ Daily free short clips on SNS!',
+        snsTitle: 'Daily free short clips on SNS!',
         snsDesc: 'Follow us for the newest dance MVs and behind-the-scenes AI video tests 🍯',
-        footer: '*All illustrations and videos are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
+        crossTitle: '🍯 Explore Official 33-Track Music, Free Games & Devlogs',
+        crossAiBadge: '#AIGenerated · All-Ages Free Guide',
+        crossCards: [
+          { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
+          { icon: '𝕏', title: 'Official X (@haneyspise)', desc: 'Daily free 4-koma & AI tips', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
+          { icon: '✍️', title: 'Official note Logs', desc: 'Behind-the-scenes AI reports', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
+          { icon: '📚', title: 'Support Archive', desc: 'Gumroad 50P Digital Artbooks (11 Vols)', href: 'https://honeyspice.gumroad.com/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+        ],
+        footer: '*All illustrations and videos are AI-generated works (#AIGenerated).<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
       }
     };
 
@@ -318,6 +494,36 @@
       document.getElementById('nav-video').textContent = t.navVideo;
       document.getElementById('nav-live').textContent = t.navLive;
       document.getElementById('nav-making').textContent = t.navMaking;
+      document.getElementById('nav-articles').textContent = t.navArticles;
+      document.getElementById('medley-heading').textContent = t.medleyHead;
+      document.getElementById('medley-sub').textContent = t.medleySub;
+      document.getElementById('medley-note-pill').textContent = t.medleyNote;
+      document.getElementById('medley-grid').innerHTML = YOUTUBE_MEDLEYS.map(m => {
+        const isJa = lang === 'ja';
+        const url = `https://www.youtube.com/watch?v=${m.id}`;
+        return `
+          <a href="${url}" target="_blank" rel="noopener noreferrer"
+             class="glass-card rounded-2xl overflow-hidden flex flex-col hover:bg-rose-50/80 transition group">
+            <div class="flex items-center gap-3.5 p-4 border-b border-slate-200/70">
+              <img src="${m.cover}" alt="${isJa ? m.titleJa : m.titleEn}" width="84" height="84" loading="lazy"
+                   class="w-20 h-20 rounded-xl object-cover shrink-0 shadow-sm" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${isJa ? m.badgeJa : m.badgeEn}</span>
+                  <span class="text-xs font-bold text-slate-600 tabular-nums text-right">${m.duration}</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 leading-snug">${isJa ? m.titleJa : m.titleEn}</h3>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <p class="text-xs text-slate-600 leading-relaxed">${isJa ? m.descJa : m.descEn}</p>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <span class="text-slate-500 tabular-nums">${m.tracks}${t.medleyTracksSuffix} · #AI生成</span>
+                <span class="font-bold text-rose-700 group-hover:text-rose-900 whitespace-nowrap">${t.medleyCta}</span>
+              </div>
+            </div>
+          </a>`;
+      }).join('');
       document.getElementById('nav-workflow').textContent = t.navWorkflow;
       document.getElementById('nav-game').textContent = t.navGame;
       document.getElementById('page-title').textContent = t.title;
@@ -328,6 +534,17 @@
       document.getElementById('wide-heading').innerHTML = `<span>🖥️</span><span>${t.wHead}</span>`;
       document.getElementById('sns-strip-title').textContent = t.snsTitle;
       document.getElementById('sns-strip-desc').textContent = t.snsDesc;
+      document.getElementById('cross-title').textContent = t.crossTitle;
+      document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
+      document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
+        <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl border p-3.5 transition flex items-start gap-2.5 min-w-0 ${c.cls}">
+          <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-black text-slate-900 truncate">${c.title}</div>
+            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">${c.desc}</p>
+          </div>
+        </a>
+      `).join('');
       document.getElementById('footer-note').innerHTML = t.footer;
 
       document.getElementById('filter-bar').innerHTML = FILTERS.map(f => {
@@ -346,13 +563,17 @@
       document.getElementById('wide-grid').innerHTML = wides.map(renderCard).join('');
 
       const jaB = document.getElementById('btn-ja'), enB = document.getElementById('btn-en');
-      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
-      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-xs transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+      jaB.className = lang === 'ja' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
+      enB.className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-slate-900 shadow-sm transition' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
     }
 
     function setFilter(k) { activeCat = k; render(); }
     document.getElementById('btn-ja').addEventListener('click', () => { lang = 'ja'; render(); });
     document.getElementById('btn-en').addEventListener('click', () => { lang = 'en'; render(); });
+    try {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      if (qLang === 'en' || qLang === 'ja') lang = qLang;
+    } catch (e) {}
     render();
   </script>
 </body>
