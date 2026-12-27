@@ -219,10 +219,10 @@
 
       <div onclick="openLightbox(getRoadmapSrc(), document.getElementById('roadmap-cap').textContent)"
            class="group relative rounded-2xl overflow-hidden border border-purple-200 bg-white cursor-zoom-in shadow-sm">
-        <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
+        <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全16冊公開済）</span>
+          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全16冊公開済・全33曲対応）</span>
           <span class="font-extrabold text-amber-300 whitespace-nowrap">🔍 <span id="zoom-lbl-3">高画質で拡大</span></span>
         </div>
       </div>
@@ -448,7 +448,7 @@
     const MILESTONES = [
       { valueJa: '10名', valueEn: '10', labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
       { valueJa: '16冊', valueEn: '16', labelJa: '日英写真集ライブ', labelEn: 'JP/EN Books Live', cls: 'text-amber-600' },
-      { valueJa: '30曲', valueEn: '30', labelJa: '10人×3種テーマ曲', labelEn: 'Theme Tracks (10×3)', cls: 'text-sky-600' },
+      { valueJa: '33曲', valueEn: '33', labelJa: '10人×3種＋全員合唱', labelEn: 'Tracks (10×3 + Chorus)', cls: 'text-sky-600' },
       { valueJa: '4モード', valueEn: '4', labelJa: '無料ブラウザゲーム', labelEn: 'Free Mini-Games', cls: 'text-purple-600' },
       { valueJa: '3人組', valueEn: '3', labelJa: '独立ブラインド検品', labelEn: 'Blind QA Reviewers', cls: 'text-emerald-600' }
     ];
@@ -462,6 +462,39 @@
     ];
 
     const EVOLUTION_LOGS = [
+      {
+        date: '2026-12-27', cat: 'site',
+        badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
+        badgeCls: 'bg-indigo-100 text-indigo-800',
+        titleJa: '全員合唱3曲＋公開3リスト（全33曲）＆無料オフショット24枚へ拡張',
+        titleEn: 'Expanded to 33 Tracks, 3 Public Playlists & 24 Free Offshots',
+        descJa: '公式サイトに全員合唱スペシャル3種とFlow Music公開3リスト、さらに#08 紅林ももかの無料オフショット3枚を追加しました。独立検品の再検証で、再生中バリアント切替時の停止表示バグとSVG重複ID 18件も公開前に解消しています。',
+        descEn: 'Added 3 All-10 chorus tracks, 3 public Flow Music playlists, and 3 free Momoka (#08) offshots. Re-verification by blind QA also fixed a track-switch stop-button race bug and 18 duplicate SVG IDs before release.',
+        tipJa: '学び：共有プレイヤーで非同期再生を切り替えるときは、終了・エラー通知も毎回新しい識別子で結び直す。',
+        tipEn: 'Takeaway: Rebind onended/onerror handlers with the new request token whenever switching tracks mid-play.'
+      },
+      {
+        date: '2026-12-27', cat: 'quality',
+        badgeJa: '🎨 画質・規約', badgeEn: '🎨 Quality',
+        badgeCls: 'bg-amber-100 text-amber-800',
+        titleJa: '単語の隣り合わせを離すだけで黒髪混入60%→0%に解消した発見',
+        titleEn: 'Spacing Two Words Apart Cut Black-Hair Bleed From 60% to 0%',
+        descJa: 'ピンク髪キャラの黒リボン指定で色移りが起きていた原因が、文字列の隣接（black hair ribbon）にあると特定。small black ribbon と切り離しただけで色移りが消え、安定再現できました。',
+        descEn: 'Color bleed on a pink-haired heroine traced back to adjacent words ("black hair ribbon"). Rewriting it as "small black ribbon" removed the bleed across the entire retake batch.',
+        tipJa: '学び：色名＋hairが意図せず並ぶ言い回しを避けると、髪色の安定度が大きく上がる。',
+        tipEn: 'Takeaway: Check prompts for accidental "&lt;color&gt; hair" adjacencies when styling dark accessories.'
+      },
+      {
+        date: '2026-12-27', cat: 'team',
+        badgeJa: '🤖 AIチーム＆検品', badgeEn: '🤖 Team & QA',
+        badgeCls: 'bg-rose-100 text-rose-800',
+        titleJa: '約6KBの「1枚全体地図」でトークン消費を大幅削減＆重複ゼロ運用へ',
+        titleEn: 'A 6 KB Single-Sheet Map Cut Token Use & Prevented Duplicate Work',
+        descJa: '複数のAI部屋が同じ作業をしないよう、再開ピン3行・番号予約欄・1行ネタ索引をまとめた超軽量の共通地図を導入しました。毎回長いログを読まずに数秒で続きから動ける体制です。',
+        descEn: 'Introduced a lightweight 6 KB map with resume pins, reservation slots, and 1-line topic indexes so separate AI rooms avoid overlapping tasks and skip reading bulky logs.',
+        tipJa: '学び：長い引き継ぎ書を毎回読むより、索引1枚＋必要な1話だけ開く方が速くてミスも少ない。',
+        tipEn: 'Takeaway: Keep a tiny index map and open only the single file needed for the current task.'
+      },
       {
         date: '2026-12-27', cat: 'site',
         badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
@@ -568,8 +601,8 @@
       {
         badgeJa: '音楽・動画', badgeEn: 'Music & Video',
         badgeCls: 'bg-sky-100 text-sky-800', cardCls: 'border-slate-200',
-        titleJa: '全10人×3種（30曲）テーマ曲＆1080pメドレー制作',
-        titleEn: '30 Theme Tracks (10×3) & 1080p Medleys'
+        titleJa: '全33曲（10人×3種＋全員合唱）テーマ曲＆1080pメドレー制作',
+        titleEn: '33 Theme Tracks (10×3 + Chorus) & 1080p Medleys'
       },
       {
         badgeJa: '検品・サイト', badgeEn: 'QA & Portal',
@@ -597,7 +630,7 @@
         sec4Desc: '制作担当と検品担当を切り分け、作り手の思い込みを渡さずに別モデルの3人チームが同時チェックする安全運用体制です。',
         teamBuildTitle: '🛠️ 作る側の省エネ4役',
         teamQaTitle: '🔍 独立ブラインド検品3人組',
-        roadmapCap: 'ハニースパイス ワークフロー＆ロードマップ（全16冊公開済）',
+        roadmapCap: 'ハニースパイス ワークフロー＆ロードマップ（全16冊公開済・全33曲対応）',
         sec5Title: '最新＆面白い発見・進化タイムライン',
         sec5Desc: '制作中に見つけた工夫・失敗からの学び・自動化の進化記録を、あとで見返せるように時系列でまとめています。',
         sec6Title: '公式 note ＆ X記事 制作記アーカイブ',
@@ -626,7 +659,7 @@
         sec4Desc: 'Builders and reviewers are strictly separated: three independent reviewers inspect layout, safety/visuals, and code/canon in parallel without seeing builder self-scores.',
         teamBuildTitle: '🛠️ Lean 4-Role Build Team',
         teamQaTitle: '🔍 Independent 3-Person Blind QA',
-        roadmapCap: 'Honey & Spice Workflow & Roadmap (16 Artbooks Live)',
+        roadmapCap: 'Honey & Spice Workflow & Roadmap (16 Books Live · 33 Tracks)',
         sec5Title: 'Latest Finds & Evolution Timeline',
         sec5Desc: 'A living archive of practical tips, lessons from mistakes, and automation upgrades you can browse anytime.',
         sec6Title: 'Official note & X Articles Devlog Archive',
@@ -647,8 +680,8 @@
 
     function getRoadmapSrc() {
       return lang === 'ja'
-        ? './assets/gallery/hsgs_workflow_roadmap_ja.webp'
-        : './assets/gallery/hsgs_workflow_roadmap.webp';
+        ? './assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33'
+        : './assets/gallery/hsgs_workflow_roadmap.webp?v=33';
     }
 
     function syncPlay() { v0.play().catch(() => {}); v4.play().catch(() => {}); }
