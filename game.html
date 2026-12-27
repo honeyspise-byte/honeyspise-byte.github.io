@@ -161,9 +161,9 @@
           <span>←</span>
           <span id="lbl-back">ポータルへ戻る</span>
         </a>
-        <a href="./video.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
-        <a href="./live.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 ライブ</a>
-        <a href="./making.html" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 ラボ</a>
+        <a href="./video.html" id="nav-video" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
+        <a href="./live.html" id="nav-live" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 ライブ</a>
+        <a href="./making.html" id="nav-making" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 ラボ</a>
         <a href="./index.html?workflow=1" id="nav-workflow" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200/80 transition whitespace-nowrap">🗺️ ワークフロー</a>
       </div>
 
@@ -782,9 +782,9 @@
       <div class="px-4 py-3 bg-black/60 flex items-center justify-between gap-2 border-t border-white/10">
         <button type="button" onclick="toggleGameVoice(1)"
                 class="px-3.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black cursor-pointer">
-          🔊 恋羽の声を聴く
+          🔊 <span id="reward-voice-lbl">恋羽の声を聴く</span>
         </button>
-        <a href="./live.html" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">
+        <a id="reward-live-link" href="./live.html" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">
           📱 ライブ待機室へ →
         </a>
       </div>
@@ -1855,7 +1855,11 @@
        ========================================================================= */
     const COPY = {
       ja: {
+        docTitle: 'HSGs ミニゲームラボ｜相性診断クイズ＆おしゃべりミニノベル — Honey & Spice',
         back: 'ポータルへ戻る',
+        navVideo: '🎬 動画',
+        navLive: '📱 ライブ',
+        navMaking: '🧪 ラボ',
         navWorkflow: '🗺️ ワークフロー',
         tabQuiz: '相性診断',
         tabNovel: 'ミニノベル',
@@ -1872,6 +1876,7 @@
         resKicker: '🎉 YOUR PERFECT MATCH',
         resReasonLbl: '✨ あなたとの相性ポイント',
         resNovel: 'この子とおしゃべりノベルへ',
+        resMotion: '動く恋羽カード',
         resCafe: 'カフェ会話へ',
         resShare: '結果をXでシェア',
         resCopy: '結果をコピー',
@@ -1888,6 +1893,10 @@
         clickHint: '▼ クリックで全文表示',
         endUnlocked: '🏆 エンブレム獲得！',
         novelShare: 'クリアをXでシェア',
+        novelMotion: '動くご褒美カード',
+        rewardModalTitle: 'スペシャル動く恋羽カード',
+        rewardVoiceLbl: '恋羽の声を聴く',
+        rewardLiveLink: '📱 ライブ待機室へ →',
         novelReplay: 'もう一度遊ぶ',
         novelOthers: '他のヒロインを選ぶ',
         clearedBadge: 'CLEAR済',
@@ -1916,7 +1925,11 @@
         rank2: '2位', rank3: '3位'
       },
       en: {
+        docTitle: 'HSGs Mini-Game Lab | Compatibility Quiz & Visual Novel — Honey & Spice',
         back: 'Back to Portal',
+        navVideo: '🎬 Videos',
+        navLive: '📱 Live',
+        navMaking: '🧪 Lab',
         navWorkflow: '🗺️ Workflow',
         tabQuiz: 'Quiz',
         tabNovel: 'Novel',
@@ -1933,6 +1946,7 @@
         resKicker: '🎉 YOUR PERFECT MATCH',
         resReasonLbl: '✨ Why You Two Click',
         resNovel: 'Chat in Her Mini-Novel',
+        resMotion: 'Kohane Motion Card',
         resCafe: 'Café Chat',
         resShare: 'Share on X',
         resCopy: 'Copy Result',
@@ -1949,6 +1963,10 @@
         clickHint: '▼ Click to reveal line',
         endUnlocked: '🏆 Emblem Unlocked!',
         novelShare: 'Share on X',
+        novelMotion: 'Reward Motion Card',
+        rewardModalTitle: 'Special Kohane Motion Card',
+        rewardVoiceLbl: 'Hear Kohane\'s Voice',
+        rewardLiveLink: '📱 Open Live Lounge →',
         novelReplay: 'Replay Story',
         novelOthers: 'Pick Another',
         clearedBadge: 'CLEARED',
@@ -2909,8 +2927,8 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 text-xs font-extrabold text-rose-600">
               <span class="flex items-center gap-1">
-                <span class="w-4 h-4 inline-block">${emblemSvg(ha, 'pc')}</span>
-                <span class="w-4 h-4 inline-block">${emblemSvg(hb, 'pc')}</span>
+                <span class="w-4 h-4 inline-block">${emblemSvg(ha, 'pc' + p.num + 'a')}</span>
+                <span class="w-4 h-4 inline-block">${emblemSvg(hb, 'pc' + p.num + 'b')}</span>
               </span>
               <span>${isJa ? '劇場であそぶ →' : 'Watch Skit →'}</span>
             </div>
@@ -3229,8 +3247,15 @@
       currentLang = lang;
       const t = COPY[lang];
       document.documentElement.lang = lang;
+      document.title = t.docTitle;
 
       document.getElementById('lbl-back').textContent = t.back;
+      const vNavEl = document.getElementById('nav-video');
+      if (vNavEl) vNavEl.textContent = t.navVideo;
+      const lNavEl = document.getElementById('nav-live');
+      if (lNavEl) lNavEl.textContent = t.navLive;
+      const mNavEl = document.getElementById('nav-making');
+      if (mNavEl) mNavEl.textContent = t.navMaking;
       const wfNavEl = document.getElementById('nav-workflow');
       if (wfNavEl) wfNavEl.textContent = t.navWorkflow;
       document.getElementById('lbl-tab-quiz').textContent = t.tabQuiz;
@@ -3248,6 +3273,8 @@
       document.getElementById('res-kicker').textContent = t.resKicker;
       document.getElementById('lbl-res-reason').textContent = t.resReasonLbl;
       document.getElementById('lbl-res-novel').textContent = t.resNovel;
+      const resMotionEl = document.getElementById('lbl-res-motion');
+      if (resMotionEl) resMotionEl.textContent = t.resMotion;
       document.getElementById('lbl-res-cafe').textContent = t.resCafe;
       document.getElementById('lbl-res-share').textContent = t.resShare;
       document.getElementById('lbl-res-copy').textContent = t.resCopy;
@@ -3260,6 +3287,14 @@
       document.getElementById('novel-click-hint').textContent = t.clickHint;
       document.getElementById('novel-end-unlocked').textContent = t.endUnlocked;
       document.getElementById('lbl-novel-share').textContent = t.novelShare;
+      const novelMotionEl = document.getElementById('lbl-novel-motion');
+      if (novelMotionEl) novelMotionEl.textContent = t.novelMotion;
+      const rewardTitleEl = document.getElementById('reward-modal-title');
+      if (rewardTitleEl) rewardTitleEl.textContent = t.rewardModalTitle;
+      const rewardVoiceEl = document.getElementById('reward-voice-lbl');
+      if (rewardVoiceEl) rewardVoiceEl.textContent = t.rewardVoiceLbl;
+      const rewardLiveEl = document.getElementById('reward-live-link');
+      if (rewardLiveEl) rewardLiveEl.textContent = t.rewardLiveLink;
       document.getElementById('lbl-novel-replay').textContent = t.novelReplay;
       document.getElementById('lbl-novel-others').textContent = t.novelOthers;
       document.getElementById('pair-sel-title').textContent = t.pairSelTitle;

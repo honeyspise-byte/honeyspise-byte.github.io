@@ -164,6 +164,7 @@
           <div id="pc-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white/95 backdrop-blur-xl border border-rose-200/80 shadow-xl p-2 z-50 text-xs font-bold text-slate-700">
             <a href="#showcase-section" id="nav-showcase" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">✨ ヒロイン特大図鑑</a>
             <a href="#gallery-section" id="nav-gallery" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">📖 無料4コマ＆ギャラリー</a>
+            <a href="#music-section" id="nav-music" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition">🎵 全員合唱＆音楽リスト</a>
             <a href="#pairs-section" id="nav-pairs" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">💞 14ペア相性マップ</a>
             <a href="#roster-section" id="nav-roster" onclick="closePcMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition">🎀 全10メンバー</a>
             <div class="my-1.5 border-t border-rose-100"></div>
@@ -187,6 +188,7 @@
       <a href="./live.html" id="mnav-live" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">📱 ライブ</a>
       <a href="./making.html" id="mnav-making" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">🧪 ラボ</a>
       <a href="#gallery-section" id="mnav-gallery" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">📖 4コマ</a>
+      <a href="#music-section" id="mnav-music" class="shrink-0 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 whitespace-nowrap">🎵 音楽</a>
       <a href="#pairs-section" id="mnav-pairs" class="shrink-0 px-2.5 py-1.5 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap">💞 ペア</a>
       <a href="./game.html" id="mnav-game" class="shrink-0 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 whitespace-nowrap shadow-xs">🎮 ゲーム</a>
     </div>
@@ -816,6 +818,97 @@
     </section>
 
     <!-- =======================================================================
+         OFFICIAL MUSIC: ALL-10 CHORUS MINI-PLAYER & FLOW MUSIC PLAYLISTS (33 TRACKS)
+         ======================================================================= -->
+    <section id="music-section" class="mt-8 lg:mt-12">
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <span id="music-kicker" class="text-[11px] font-extrabold tracking-widest uppercase text-amber-600">FREE OFFICIAL SOUNDTRACK · 33 TRACKS</span>
+            <h2 id="music-heading" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+              🎵 公式テーマ曲・全員合唱＆音楽リスト
+            </h2>
+            <p id="music-sub" class="text-[13px] sm:text-sm text-slate-500 mt-1 leading-relaxed">
+              10人それぞれのソロ30曲は上のステージから試聴OK！ここでは全員合唱スペシャル3種と、音楽アプリの公開リスト3本（全33曲）を楽しめます。
+            </p>
+          </div>
+          <span id="music-ai-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 whitespace-nowrap">
+            #AI生成（Lyria 4 / SynthID）
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left: All-10 Chorus Special Mini-Player (Shares #theme-song-audio with preload="none") -->
+          <article class="lg:col-span-6 rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-slate-900 via-[#2a1228] to-[#1d1836] text-white shadow-xl border border-amber-300/30 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="honeycomb-bg absolute inset-0 opacity-30 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="special-badge" class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35">
+                  ★ SPECIAL CHORUS · ALL 10 HEROINES
+                </span>
+                <span id="special-free-note" class="text-[10px] font-bold text-white/70 whitespace-nowrap">無料ポータル試聴</span>
+              </div>
+              <h3 id="special-title" class="text-lg sm:text-xl font-black tracking-tight text-white">
+                HONEY &amp; SPICE — 全10ヒロイン合唱
+              </h3>
+              <p id="special-desc" class="text-xs sm:text-sm text-white/75 leading-relaxed mt-1.5">
+                日本語版・英語版・グランドオルゴール（歌なし）の3バージョンをその場で切り替え試聴できます。自動再生はされません。
+              </p>
+            </div>
+            <div id="special-music-box" class="relative z-10 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 px-3.5 py-3"></div>
+          </article>
+
+          <!-- Right: Flow Music Public Playlists (3 Lists / 33 Tracks Total, Free) -->
+          <article class="lg:col-span-6 rounded-3xl p-5 sm:p-6 bg-white/90 border border-rose-100/90 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <span id="playlist-badge" class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80">
+                FLOW MUSIC PLAYLISTS · FREE
+              </span>
+              <h3 id="playlist-title" class="text-base sm:text-lg font-black text-slate-900 mt-2">
+                🎧 音楽アプリ公開リスト（全3本・33曲）
+              </h3>
+              <p id="playlist-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
+                作業やリラックスタイムにまとめて流したいときは、公開中の3プレイリストからどうぞ。
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <a href="https://www.flowmusic.app/playlist/0afd8355-3a7d-4ba2-aeb7-df94e2676b10" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200/80">
+                <span class="w-10 h-10 rounded-xl bg-rose-500 text-white text-base font-black flex items-center justify-center shrink-0">JP</span>
+                <div class="min-w-0 flex-1">
+                  <div id="pl-jp-title" class="text-sm font-black text-slate-900 truncate">日本語版プレイリスト（全11曲）</div>
+                  <div id="pl-jp-desc" class="text-[11px] text-slate-500 truncate">10ヒロイン＋全員合唱（Flow Musicで開く）</div>
+                </div>
+                <span class="text-xs font-extrabold text-rose-600 whitespace-nowrap shrink-0" id="pl-open-1">開く ↗</span>
+              </a>
+
+              <a href="https://www.flowmusic.app/playlist/bb195d8b-b11e-420a-af64-756a0afa2ed7" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200/80">
+                <span class="w-10 h-10 rounded-xl bg-sky-600 text-white text-base font-black flex items-center justify-center shrink-0">EN</span>
+                <div class="min-w-0 flex-1">
+                  <div id="pl-en-title" class="text-sm font-black text-slate-900 truncate">英語版プレイリスト（全11曲）</div>
+                  <div id="pl-en-desc" class="text-[11px] text-slate-500 truncate">キャラ別英語歌詞＋全員合唱（Flow Musicで開く）</div>
+                </div>
+                <span class="text-xs font-extrabold text-sky-700 whitespace-nowrap shrink-0" id="pl-open-2">開く ↗</span>
+              </a>
+
+              <a href="https://www.flowmusic.app/playlist/2d4e8742-f432-4210-baa8-7f27764525da" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-purple-50 to-amber-50 border border-purple-200/80">
+                <span class="w-10 h-10 rounded-xl bg-purple-600 text-white text-lg flex items-center justify-center shrink-0">🎼</span>
+                <div class="min-w-0 flex-1">
+                  <div id="pl-inst-title" class="text-sm font-black text-slate-900 truncate">オルゴール版プレイリスト（全11曲）</div>
+                  <div id="pl-inst-desc" class="text-[11px] text-slate-500 truncate">歌なし作業・おやすみ用（Flow Musicで開く）</div>
+                </div>
+                <span class="text-xs font-extrabold text-purple-700 whitespace-nowrap shrink-0" id="pl-open-3">開く ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
          ALL 14 CUTE PAIR COMPATIBILITY & 4-KOMA PREVIEW MAP (Compact 3 + Expand!)
          ======================================================================= -->
     <section id="pairs-section" class="mt-10 lg:mt-14">
@@ -1298,6 +1391,7 @@
         pcTopbarSub: '看板娘・緋月（ひづき）が案内する個人AI創作実験室 ＆ HSGs 10ヒロイン特大ショーケース',
         navShowcase: '✨ ヒロイン特大図鑑',
         navGallery: '📖 無料4コマ＆ギャラリー',
+        navMusic: '🎵 全員合唱＆音楽リスト',
         navPairs: '💞 14ペア相性マップ',
         navVideo: '🎬 動画シアター',
         navLive: '📱 推しライブ待機室',
@@ -1317,7 +1411,7 @@
         workflowSteps: [
           ['✅ 01', '設計・10人統一', '全10人の設定・身長差（151〜167cm）・外見ルールを統一して土台を完成。'],
           ['✅ 02', '出版・SNS無料発信', '第1〜8号（特別号含む日英16冊）の写真集を公開＆4コマ・ショート動画を発信中。'],
-          ['✅ 03', '公式サイト＆推し機能', '4つの無料ミニゲーム、全10人×3種のテーマ曲、無料オフショット21枚が稼働中。'],
+          ['✅ 03', '公式サイト＆推し機能', '4つの無料ミニゲーム、全33曲（10人×3種＋全員合唱3種）、無料オフショット24枚が稼働中。'],
           ['🚧 04', 'これからの拡大予定', '第9〜12号の完成と、全10人分のボイス収録を順次追加予定。'],
           ['🚀 05', '動画・3D・音楽へ大展開', 'ショートMV・3Dモデル展示・テーマ曲・裏話4コマまで、表現の世界を大きく広げていきます。']
         ],
@@ -1340,6 +1434,7 @@
         mnavLive: '📱 ライブ',
         mnavMaking: '🧪 ラボ',
         mnavGallery: '📖 4コマ',
+        mnavMusic: '🎵 音楽',
         mnavPairs: '💞 ペア',
         mnavGame: '🎮 ゲーム',
         mobileGamePill: '🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）',
@@ -1438,6 +1533,30 @@
         pairsExpand: '✨ ほかの11ペアをすべて見る（全14組）',
         pairsCollapse: '▲ おすすめ3ペアにたたむ',
         pairCardPlay: '🎭 劇場で見る →',
+        musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
+        musicHeading: '🎵 公式テーマ曲・全員合唱＆音楽リスト',
+        musicSub: '10人それぞれのソロ30曲は上のステージから試聴OK！ここでは全員合唱スペシャル3種と、音楽アプリの公開リスト3本（全33曲）を楽しめます。',
+        musicAiPill: '#AI生成（Lyria 4 / SynthID）',
+        specialBadge: '★ SPECIAL CHORUS · ALL 10 HEROINES',
+        specialFreeNote: '無料ポータル試聴',
+        specialTitle: 'HONEY & SPICE — 全10ヒロイン合唱',
+        specialDesc: '日本語版・英語版・グランドオルゴール（歌なし）の3バージョンをその場で切り替え試聴できます。自動再生はされません。',
+        specialMoodJa: '全員合唱・グランドフィナーレ',
+        specialMoodEn: 'All-10 Grand Finale Chorus',
+        specialInstMoodJa: 'グランドオルゴール（歌なし）',
+        specialInstMoodEn: 'Grand Music Box (Instrumental)',
+        specialPlayAria: '全員合唱曲を再生',
+        specialStopAria: '全員合唱曲を停止',
+        playlistBadge: 'FLOW MUSIC PLAYLISTS · FREE',
+        playlistTitle: '🎧 音楽アプリ公開リスト（全3本・33曲）',
+        playlistDesc: '作業やリラックスタイムにまとめて流したいときは、公開中の3プレイリストからどうぞ。',
+        plJpTitle: '日本語版プレイリスト（全11曲）',
+        plJpDesc: '10ヒロイン＋全員合唱（Flow Musicで開く）',
+        plEnTitle: '英語版プレイリスト（全11曲）',
+        plEnDesc: 'キャラ別英語歌詞＋全員合唱（Flow Musicで開く）',
+        plInstTitle: 'オルゴール版プレイリスト（全11曲）',
+        plInstDesc: '歌なし作業・おやすみ用（Flow Musicで開く）',
+        plOpenLbl: '開く ↗',
         rosterNovelCta: '💬 ノベル',
         rosterHeading: '🎀 ハニスパガールズ（HSGs）全10メンバー図鑑',
         rosterHint: 'カードをクリックすると上の特大ステージに切り替わります✨',
@@ -1448,6 +1567,7 @@
         pcTopbarSub: 'Indie AI Creative Lab Guided by Mascot Kohane Hizuki & HSGs 10-Heroine Jumbo Showcase',
         navShowcase: '✨ Heroine Showcase',
         navGallery: '📖 Free 4-Koma & Art',
+        navMusic: '🎵 Chorus & Playlists',
         navPairs: '💞 14 Pair Map',
         navVideo: '🎬 Video Theater',
         navLive: '📱 Cozy Live Lounge',
@@ -1467,7 +1587,7 @@
         workflowSteps: [
           ['✅ 01', 'Design & Ver. 3.1 Cast', 'Unified character bible, eyes, outfits, and 151–167cm heights across all 10 heroines.'],
           ['✅ 02', 'Publish & Free SNS', '16 JP/EN digital artbooks live (Vol.01–08 incl. Special) plus free 4-koma comics & shorts.'],
-          ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, 30 theme tracks (all 10 × JP/EN/Music Box), and 21 free offshots live.'],
+          ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, 33 tracks (all 10 × JP/EN/Music Box + All-10 Chorus), and 24 free offshots live.'],
           ['🚧 04', 'Expand (Next)', 'Complete Vol.09–12 and roll out character voices for all 10 heroines.'],
           ['🚀 05', 'Video, 3D & Music Expansion', 'Expanding into short MVs, 3D model showcases, original music, and backstage 4-koma worldwide.']
         ],
@@ -1490,6 +1610,7 @@
         mnavLive: '📱 Live',
         mnavMaking: '🧪 Lab',
         mnavGallery: '📖 Comic',
+        mnavMusic: '🎵 Music',
         mnavPairs: '💞 Pairs',
         mnavGame: '🎮 Play',
         mobileGamePill: '🎮 Free Mini-Games: Quiz, Novel, Pairs & Café',
@@ -1588,6 +1709,30 @@
         pairsExpand: '✨ View all 14 cute pairs',
         pairsCollapse: '▲ Collapse to featured 3',
         pairCardPlay: '🎭 Watch →',
+        musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
+        musicHeading: '🎵 Official All-10 Chorus & Playlists',
+        musicSub: 'Solo tracks (30) live on each heroine spotlight above! Enjoy the 3 All-10 Chorus editions and 3 public Flow Music playlists (33 tracks total) below.',
+        musicAiPill: '#AIGenerated (Lyria 4 / SynthID)',
+        specialBadge: '★ SPECIAL CHORUS · ALL 10 HEROINES',
+        specialFreeNote: 'Free portal preview',
+        specialTitle: 'HONEY & SPICE — All 10 Heroines Chorus',
+        specialDesc: 'Switch between Japanese, English, and Grand Music Box (instrumental) right here. No autoplay.',
+        specialMoodJa: '全員合唱・グランドフィナーレ',
+        specialMoodEn: 'All-10 Grand Finale Chorus',
+        specialInstMoodJa: 'グランドオルゴール（歌なし）',
+        specialInstMoodEn: 'Grand Music Box (Instrumental)',
+        specialPlayAria: 'Play All-10 chorus',
+        specialStopAria: 'Stop All-10 chorus',
+        playlistBadge: 'FLOW MUSIC PLAYLISTS · FREE',
+        playlistTitle: '🎧 Public Flow Music Playlists (3 Lists · 33 Tracks)',
+        playlistDesc: 'Stream full collections while studying, working, or relaxing with these 3 free playlists.',
+        plJpTitle: 'Japanese Playlist (11 Tracks)',
+        plJpDesc: '10 Heroines + All-10 Chorus (opens Flow Music)',
+        plEnTitle: 'English Playlist (11 Tracks)',
+        plEnDesc: 'Unique EN Lyrics + All-10 Chorus (opens Flow Music)',
+        plInstTitle: 'Music Box Playlist (11 Tracks)',
+        plInstDesc: 'Instrumental Study & Sleep (opens Flow Music)',
+        plOpenLbl: 'Open ↗',
         rosterNovelCta: '💬 Novel',
         rosterHeading: '🎀 Honey & Spice Girls (HSGs) — Full 10-Heroine Roster',
         rosterHint: 'Click any heroine card to spotlight her on the Jumbo Stage above✨',
@@ -1617,7 +1762,8 @@
       4: ['./assets/offshots/offshot_04_1.webp', './assets/offshots/offshot_04_2.webp', './assets/offshots/offshot_04_3.webp'],
       5: ['./assets/offshots/offshot_05_1.webp', './assets/offshots/offshot_05_2.webp', './assets/offshots/offshot_05_3.webp'],
       6: ['./assets/offshots/offshot_06_1.webp', './assets/offshots/offshot_06_2.webp', './assets/offshots/offshot_06_3.webp'],
-      7: ['./assets/offshots/offshot_07_1.webp', './assets/offshots/offshot_07_2.webp', './assets/offshots/offshot_07_3.webp']
+      7: ['./assets/offshots/offshot_07_1.webp', './assets/offshots/offshot_07_2.webp', './assets/offshots/offshot_07_3.webp'],
+      8: ['./assets/offshots/offshot_08_1.webp', './assets/offshots/offshot_08_2.webp', './assets/offshots/offshot_08_3.webp']
     };
 
     function renderOffshotsBox() {
@@ -1825,6 +1971,140 @@
     let activeThemeVariant = 'jp'; // 'jp' | 'en' | 'inst'
     let isThemePlaying = false;
 
+    const SPECIAL_SONG = {
+      title: 'HONEY & SPICE (All 10 Chorus)',
+      variants: {
+        jp: { url: './assets/audio/theme_special_all10_jp.mp3', durationSec: 212 },
+        en: { url: './assets/audio/theme_special_all10_en.mp3', durationSec: 202 },
+        inst: { url: './assets/audio/theme_special_all10_inst.mp3', durationSec: 211 }
+      }
+    };
+    let activeSpecialVariant = 'jp';
+    let isSpecialPlaying = false;
+    let audioReqId = 0;
+
+    function stopSpecialSong() {
+      if (isSpecialPlaying) {
+        audioReqId++;
+        const audioEl = document.getElementById('theme-song-audio');
+        if (audioEl) {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch (e) {}
+        }
+      }
+      isSpecialPlaying = false;
+      renderSpecialMusicBox();
+    }
+
+    function renderSpecialMusicBox() {
+      const box = document.getElementById('special-music-box');
+      if (!box) return;
+      const t = COPY[currentLang];
+      const isJa = currentLang === 'ja';
+      const v = SPECIAL_SONG.variants[activeSpecialVariant] || SPECIAL_SONG.variants.jp;
+      const moodLabel = activeSpecialVariant === 'inst'
+        ? (isJa ? t.specialInstMoodJa : t.specialInstMoodEn)
+        : (isJa ? t.specialMoodJa : t.specialMoodEn);
+
+      const chipHtml = (key, label) => {
+        const on = activeSpecialVariant === key;
+        return `<button type="button" onclick="selectSpecialVariant('${key}')" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.24] border border-white/20'}">${label}</button>`;
+      };
+
+      box.innerHTML = `
+        <div class="flex items-center gap-3">
+          <button type="button" id="btn-toggle-special-song" onclick="toggleSpecialSong()" aria-label="${isSpecialPlaying ? t.specialStopAria : t.specialPlayAria}"
+                  class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-sm font-black shadow-sm transition cursor-pointer ${isSpecialPlaying ? 'bg-rose-500 hover:bg-rose-400 text-white' : 'bg-amber-300 hover:bg-amber-200 text-slate-950'}">
+            ${isSpecialPlaying ? '⏹' : '▶'}
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs sm:text-sm font-black text-white truncate">🎵 ${SPECIAL_SONG.title}</span>
+              <span class="text-[11px] font-bold text-white/70 shrink-0 whitespace-nowrap">${formatDuration(v.durationSec)}</span>
+            </div>
+            <div class="text-[11px] text-white/75 truncate">${moodLabel}</div>
+          </div>
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${chipHtml('jp', t.themeChipJp)}
+            ${chipHtml('en', t.themeChipEn)}
+            ${chipHtml('inst', t.themeChipInst)}
+          </div>
+          <span class="text-[10px] font-bold text-amber-200/85 whitespace-nowrap shrink-0">${t.aiSongLabel}</span>
+        </div>
+      `;
+    }
+
+    function selectSpecialVariant(variant) {
+      if (activeSpecialVariant === variant || !SPECIAL_SONG.variants[variant]) return;
+      activeSpecialVariant = variant;
+      if (isSpecialPlaying) {
+        const audioEl = document.getElementById('theme-song-audio');
+        const url = SPECIAL_SONG.variants[variant].url;
+        if (audioEl && url) {
+          const reqId = ++audioReqId;
+          audioEl.dataset.activeUrl = url;
+          audioEl.src = url;
+          audioEl.onended = () => {
+            if (audioReqId === reqId && isSpecialPlaying) {
+              isSpecialPlaying = false;
+              renderSpecialMusicBox();
+            }
+          };
+          audioEl.onerror = () => {
+            if (audioReqId === reqId) {
+              delete audioEl.dataset.activeUrl;
+              stopSpecialSong();
+            }
+          };
+          audioEl.load();
+          audioEl.play().catch(() => { if (audioReqId === reqId && isSpecialPlaying) stopSpecialSong(); });
+        }
+      }
+      renderSpecialMusicBox();
+    }
+
+    function toggleSpecialSong() {
+      const audioEl = document.getElementById('theme-song-audio');
+      const v = SPECIAL_SONG.variants[activeSpecialVariant] || SPECIAL_SONG.variants.jp;
+      if (!audioEl || !v || !v.url) return;
+
+      if (isSpecialPlaying) {
+        stopSpecialSong();
+        return;
+      }
+      if (autoPlayTimer) toggleAutoPlay(false);
+      stopHeroVoice();
+      if (isThemePlaying || activeThemeHeroId) {
+        isThemePlaying = false;
+        activeThemeHeroId = 0;
+        renderThemeSongBox();
+      }
+      const reqId = ++audioReqId;
+      if (audioEl.dataset.activeUrl !== v.url) {
+        audioEl.dataset.activeUrl = v.url;
+        audioEl.src = v.url;
+      }
+      isSpecialPlaying = true;
+      audioEl.onended = () => {
+        if (audioReqId === reqId && isSpecialPlaying) {
+          isSpecialPlaying = false;
+          renderSpecialMusicBox();
+        }
+      };
+      audioEl.onerror = () => {
+        if (audioReqId === reqId) {
+          delete audioEl.dataset.activeUrl;
+          stopSpecialSong();
+        }
+      };
+      audioEl.play().then(() => { if (audioReqId === reqId) renderSpecialMusicBox(); }).catch(() => { if (audioReqId === reqId) stopSpecialSong(); });
+      renderSpecialMusicBox();
+    }
+
     function getThemeVariantUrl(song, variant) {
       if (!song) return '';
       if (variant === 'en') return song.enAudioUrl || '';
@@ -1833,12 +2113,15 @@
     }
 
     function stopThemeSong() {
-      const audioEl = document.getElementById('theme-song-audio');
-      if (audioEl) {
-        try {
-          audioEl.pause();
-          audioEl.currentTime = 0;
-        } catch (e) {}
+      if (isThemePlaying || activeThemeHeroId) {
+        audioReqId++;
+        const audioEl = document.getElementById('theme-song-audio');
+        if (audioEl) {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch (e) {}
+        }
       }
       isThemePlaying = false;
       activeThemeHeroId = 0;
@@ -1897,7 +2180,7 @@
         if (!available) {
           return `<button type="button" disabled class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-white/35 border border-white/10 cursor-not-allowed">${label}</button>`;
         }
-        return `<button type="button" onclick="selectThemeVariant('${key}')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/12 text-white/90 hover:bg-white/25 border border-white/20'}">${label}</button>`;
+        return `<button type="button" onclick="selectThemeVariant('${key}')" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-black transition cursor-pointer ${on ? 'bg-amber-300 text-slate-950 shadow-xs' : 'bg-white/[0.12] text-white/90 hover:bg-white/[0.25] border border-white/20'}">${label}</button>`;
       };
 
       box.innerHTML = `
@@ -1935,10 +2218,24 @@
       if (isThemePlaying && activeThemeHeroId === h.id) {
         const audioEl = document.getElementById('theme-song-audio');
         if (audioEl) {
+          const reqId = ++audioReqId;
           audioEl.dataset.activeUrl = url;
           audioEl.src = url;
+          audioEl.onended = () => {
+            if (audioReqId === reqId && activeThemeHeroId === h.id) {
+              isThemePlaying = false;
+              activeThemeHeroId = 0;
+              renderThemeSongBox();
+            }
+          };
+          audioEl.onerror = () => {
+            if (audioReqId === reqId) {
+              delete audioEl.dataset.activeUrl;
+              stopThemeSong();
+            }
+          };
           audioEl.load();
-          audioEl.play().catch(() => stopThemeSong());
+          audioEl.play().catch(() => { if (audioReqId === reqId && isThemePlaying) stopThemeSong(); });
         }
       }
       renderThemeSongBox();
@@ -1958,6 +2255,11 @@
       }
       if (autoPlayTimer) toggleAutoPlay(false);
       stopHeroVoice();
+      if (isSpecialPlaying) {
+        isSpecialPlaying = false;
+        renderSpecialMusicBox();
+      }
+      const reqId = ++audioReqId;
       if (audioEl.dataset.activeUrl !== url) {
         audioEl.dataset.activeUrl = url;
         audioEl.src = url;
@@ -1965,17 +2267,19 @@
       activeThemeHeroId = h.id;
       isThemePlaying = true;
       audioEl.onended = () => {
-        if (activeThemeHeroId === h.id) {
+        if (audioReqId === reqId && activeThemeHeroId === h.id) {
           isThemePlaying = false;
           activeThemeHeroId = 0;
           renderThemeSongBox();
         }
       };
       audioEl.onerror = () => {
-        delete audioEl.dataset.activeUrl;
-        stopThemeSong();
+        if (audioReqId === reqId) {
+          delete audioEl.dataset.activeUrl;
+          stopThemeSong();
+        }
       };
-      audioEl.play().then(renderThemeSongBox).catch(() => stopThemeSong());
+      audioEl.play().then(() => { if (audioReqId === reqId) renderThemeSongBox(); }).catch(() => { if (audioReqId === reqId) stopThemeSong(); });
       renderThemeSongBox();
     }
 
@@ -2039,6 +2343,7 @@
       }
       if (autoPlayTimer) toggleAutoPlay(false);
       stopThemeSong();
+      stopSpecialSong();
       stopHeroVoice();
       const audio = new Audio(src);
       activeVoiceAudio = audio;
@@ -2459,6 +2764,9 @@
         autoPlayTimer = null;
       }
       if (nextState) {
+        stopThemeSong();
+        stopSpecialSong();
+        stopHeroVoice();
         autoPlayTimer = setInterval(() => {
           currentHeroIdx = (currentHeroIdx + 1) % HEROINES.length;
           updateStage(true);
@@ -2628,17 +2936,18 @@
         ['footer-about', 'footerAbout'],
         ['nav-showcase', 'navShowcase'],
         ['nav-gallery', 'navGallery'],
+        ['nav-music', 'navMusic'],
         ['nav-pairs', 'navPairs'],
         ['nav-video', 'navVideo'],
         ['nav-live', 'navLive'],
         ['nav-making', 'navMaking'],
         ['nav-roster', 'navRoster'],
         ['nav-game', 'navGame'],
-        ['mnav-showcase', 'mnavShowcase'],
         ['mnav-video', 'mnavVideo'],
         ['mnav-live', 'mnavLive'],
         ['mnav-making', 'mnavMaking'],
         ['mnav-gallery', 'mnavGallery'],
+        ['mnav-music', 'mnavMusic'],
         ['mnav-pairs', 'mnavPairs'],
         ['mnav-game', 'mnavGame'],
         ['mobile-game-pill', 'mobileGamePill'],
@@ -2708,6 +3017,26 @@
         ['pairs-heading', 'pairsHeading'],
         ['pairs-sub', 'pairsSub'],
         ['pairs-play-all', 'pairsPlayAll'],
+        ['music-kicker', 'musicKicker'],
+        ['music-heading', 'musicHeading'],
+        ['music-sub', 'musicSub'],
+        ['music-ai-pill', 'musicAiPill'],
+        ['special-badge', 'specialBadge'],
+        ['special-free-note', 'specialFreeNote'],
+        ['special-title', 'specialTitle'],
+        ['special-desc', 'specialDesc'],
+        ['playlist-badge', 'playlistBadge'],
+        ['playlist-title', 'playlistTitle'],
+        ['playlist-desc', 'playlistDesc'],
+        ['pl-jp-title', 'plJpTitle'],
+        ['pl-jp-desc', 'plJpDesc'],
+        ['pl-en-title', 'plEnTitle'],
+        ['pl-en-desc', 'plEnDesc'],
+        ['pl-inst-title', 'plInstTitle'],
+        ['pl-inst-desc', 'plInstDesc'],
+        ['pl-open-1', 'plOpenLbl'],
+        ['pl-open-2', 'plOpenLbl'],
+        ['pl-open-3', 'plOpenLbl'],
         ['roster-heading', 'rosterHeading'],
         ['roster-hint', 'rosterHint']
       ];
@@ -2721,6 +3050,7 @@
       document.getElementById('footer-note').innerHTML = t.footerNote;
       renderAbout();
       renderWorkflow();
+      renderSpecialMusicBox();
 
       const btnJa = document.getElementById('btn-ja');
       const btnEn = document.getElementById('btn-en');
