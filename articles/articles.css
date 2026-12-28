@@ -843,6 +843,122 @@ h1 {
   text-decoration: none;
 }
 
+/* Unified site cross-link & starter store guide (flat, zero nested borders) */
+.guide-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.guide-strip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.guide-strip-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.guide-strip a {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guide-strip a:hover {
+  color: var(--accent);
+}
+
+.crosslink-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 24px 0 36px;
+}
+
+.crosslink-section h2 {
+  font-size: 16px;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+.crosslink-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.crosslink-group-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.crosslink-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.crosslink-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  transition: background 0.12s ease;
+}
+
+.crosslink-item:last-child { border-bottom: none; }
+
+.crosslink-item:hover {
+  background: var(--surface-hover);
+  text-decoration: none;
+}
+
+.crosslink-item strong { font-weight: 600; }
+
+.crosslink-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crosslink-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.crosslink-sublinks a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.crosslink-sublinks a:hover { color: var(--accent); }
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -891,6 +1007,8 @@ h1 {
   .article-header, .article-body { padding: 18px 16px; }
   .pager-nav { grid-template-columns: minmax(0, 1fr); }
   .pager-link.next { text-align: left; }
+  .crosslink-grid { grid-template-columns: minmax(0, 1fr); }
+  .crosslink-section { padding: 18px 16px; }
 }
 
 @media (max-width: 480px) {

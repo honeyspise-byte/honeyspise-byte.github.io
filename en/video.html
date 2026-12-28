@@ -186,6 +186,16 @@
         <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
       </div>
       <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="store-strip-label" class="font-bold text-slate-600">Starter Sampler, Season 1 Bundle &amp; Articles Hub</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
+          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
+          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
+          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99 · 25% OFF)</a>
+          <a href="../articles/index.html" class="text-slate-800 hover:underline">Articles Hub</a>
+        </div>
+      </div>
     </section>
 
     <footer class="mt-8 pt-6 border-t border-rose-200/60 text-center pb-6">
@@ -425,6 +435,7 @@
         snsDesc: 'フォローして最新のダンスMV・AI検証クリップをのぞいてみてくださいね🍯',
         crossTitle: '🍯 ハニスパの音楽・無料ゲーム・制作記録ものぞいてみよう',
         crossAiBadge: '#AI生成 · 全年齢無料案内',
+        storeStripLabel: '入門サンプラー・まとめ割＆公式記事書庫',
         crossCards: [
           { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -451,6 +462,7 @@
         snsDesc: 'Follow us for the newest dance MVs and behind-the-scenes AI video tests 🍯',
         crossTitle: '🍯 Explore Official 33-Track Music, Free Games & Devlogs',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
+        storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
         crossCards: [
           { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -541,6 +553,8 @@
       document.getElementById('sns-strip-desc').textContent = t.snsDesc;
       document.getElementById('cross-title').textContent = t.crossTitle;
       document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
+      const ssl = document.getElementById('store-strip-label');
+      if (ssl) ssl.textContent = t.storeStripLabel;
       document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
         <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl border p-3.5 transition flex items-start gap-2.5 min-w-0 ${c.cls}">
           <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>
