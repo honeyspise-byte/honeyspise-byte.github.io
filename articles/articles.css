@@ -585,6 +585,26 @@ h1 {
 .article-body li { margin-bottom: 6px; }
 .article-body li > p { margin-bottom: 4px; }
 
+.article-figure {
+  margin: 16px 0 20px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.article-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.article-figure figcaption {
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .article-body blockquote {
   margin: 16px 0;
   padding: 12px 16px;

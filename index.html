@@ -452,8 +452,26 @@
               🎮 無料ミニゲーム（診断・ノベル・14ペア・カフェ）
             </a>
             <p id="archive-note" class="mt-2.5 text-[11px] text-slate-500 bg-slate-50/90 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed text-center">
-              📚 応援アーカイブ：Vol.01〜11（特別号2冊含む日英22冊）公開中 ／ Vol.12 準備中
+              📚 応援アーカイブ：Vol.01〜11（日英22冊）＋入門サンプラー・第1期まとめ割（全26点）公開中
             </p>
+            <div id="starter-bundle-links" class="mt-2 grid grid-cols-1 gap-1.5">
+              <a id="link-free-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center justify-between gap-2 rounded-xl bg-emerald-50/85 hover:bg-emerald-100/80 px-3 py-2 text-left transition">
+                <span class="min-w-0">
+                  <span id="sampler-title" class="block text-xs font-bold text-emerald-900 leading-tight">無料入門サンプラー（15P）</span>
+                  <span id="sampler-sub" class="block text-[11px] text-emerald-700 leading-tight mt-0.5">全10人早見ガイド・厳選カット</span>
+                </span>
+                <span id="sampler-price" class="shrink-0 text-[11px] font-bold tabular-nums text-emerald-800 whitespace-nowrap">¥0 · BOOTH →</span>
+              </a>
+              <a id="link-season1-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center justify-between gap-2 rounded-xl bg-rose-50/85 hover:bg-rose-100/80 px-3 py-2 text-left transition">
+                <span class="min-w-0">
+                  <span id="bundle-title" class="block text-xs font-bold text-rose-900 leading-tight">第1期4巻まとめ割（200P）</span>
+                  <span id="bundle-sub" class="block text-[11px] text-rose-700 leading-tight mt-0.5">Vol.01〜04 一式（25%OFF）</span>
+                </span>
+                <span id="bundle-price" class="shrink-0 text-[11px] font-bold tabular-nums text-rose-800 whitespace-nowrap">¥900 · BOOTH →</span>
+              </a>
+            </div>
           </section>
         </div>
       </aside>
@@ -1642,7 +1660,13 @@
         roleHimuro: 'クール優等生×甘え',
         roleHinata: '陽だまり後輩×小悪魔',
         roleSakuraba: '王道モデル×あざと系',
-        archiveNote: '📚 応援アーカイブ：Vol.01〜11（特別号2冊含む日英22冊）公開中 ／ Vol.12 準備中',
+        archiveNote: '📚 応援アーカイブ：Vol.01〜11（日英22冊）＋入門サンプラー・第1期まとめ割（全26点）公開中',
+        samplerTitle: '無料入門サンプラー（15P）',
+        samplerSub: '全10人早見ガイド・厳選カット',
+        samplerPrice: '¥0 · BOOTH →',
+        bundleTitle: '第1期4巻まとめ割（200P）',
+        bundleSub: 'Vol.01〜04 一式（25%OFF）',
+        bundlePrice: '¥900 · BOOTH →',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: '特大アップ',
         lblFull: '全身立ち絵',
@@ -1848,7 +1872,13 @@
         roleHimuro: 'Cool Honor Student',
         roleHinata: 'Sunny Junior',
         roleSakuraba: 'Classic Model',
-        archiveNote: '📚 Support Archive: Vol.01–11 incl. 2 Specials live (22 JP/EN editions) / Vol.12 coming soon',
+        archiveNote: '📚 Support Archive: Vol.01–11 (22 editions) + Free Sampler & Season 1 Bundle (26 live)',
+        samplerTitle: 'Free Starter Sampler (15P)',
+        samplerSub: '10-heroine guide & curated cuts',
+        samplerPrice: '$0+ · Gumroad →',
+        bundleTitle: 'Season 1 Bundle (200P)',
+        bundleSub: 'Vol.01–04 complete (25% OFF)',
+        bundlePrice: '$14.99 · Gumroad →',
         stageKicker: 'HSGs HEROINE SPOTLIGHT',
         lblCloseup: 'Close-Up',
         lblFull: 'Full Body',
@@ -3373,7 +3403,13 @@
         ['badge-hashtag', 'badgeHashtag'],
         ['badge-booth-lang', 'badgeBoothLang'],
         ['badge-note-free', 'badgeNoteFree'],
-        ['koma-hashtags', 'komaHashtags']
+        ['koma-hashtags', 'komaHashtags'],
+        ['sampler-title', 'samplerTitle'],
+        ['sampler-sub', 'samplerSub'],
+        ['sampler-price', 'samplerPrice'],
+        ['bundle-title', 'bundleTitle'],
+        ['bundle-sub', 'bundleSub'],
+        ['bundle-price', 'bundlePrice']
       ];
 
       textBindings.forEach(([id, key]) => {
@@ -3437,6 +3473,18 @@
         nyArch.href = lang === 'ja'
           ? 'https://honey-spice.booth.pm/items/9541325'
           : 'https://honeyspice.gumroad.com/l/weekly-honey-spice-vol10-newyear-special';
+      }
+      const samplerLink = document.getElementById('link-free-sampler');
+      if (samplerLink) {
+        samplerLink.href = lang === 'ja'
+          ? 'https://honey-spice.booth.pm/items/9542753'
+          : 'https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler';
+      }
+      const bundleLink = document.getElementById('link-season1-bundle');
+      if (bundleLink) {
+        bundleLink.href = lang === 'ja'
+          ? 'https://honey-spice.booth.pm/items/9542811'
+          : 'https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle';
       }
 
       document.getElementById('lbl-auto').textContent = autoPlayTimer ? t.lblAutoOn : t.lblAutoOff;
