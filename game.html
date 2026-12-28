@@ -39,7 +39,7 @@
       "inLanguage": ["ja", "en"],
       "image": "https://honeyspise-byte.github.io/assets/ogp_card.jpg",
       "publisher": {
-        "@type": "Organization",
+        "@type": "Person",
         "name": "Honey & Spice (HSGs)",
         "url": "https://honeyspise-byte.github.io/"
       }
@@ -278,7 +278,7 @@
 
             <!-- Kohane Host Bubble -->
             <div class="mt-5 rounded-2xl bg-black/35 border border-amber-300/30 p-3.5 flex items-center gap-3 max-w-xl">
-              <img src="./assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
+              <img id="img-quiz-host" src="./assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
               <div class="text-xs sm:text-sm leading-snug">
                 <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 案内役：緋月</span>
                 <span id="quiz-host-line" class="text-white/95">「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」</span>
@@ -301,7 +301,7 @@
           <div class="lg:col-span-5 flex items-end justify-center h-[320px] sm:h-[400px] lg:h-[540px] relative">
             <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                  style="background: radial-gradient(circle, #f43f5e 0%, transparent 72%);"></div>
-            <img src="./assets/heroines/closeup_01.webp?v=8" alt="#01 緋月 恋羽"
+            <img id="img-quiz-intro-hero" src="./assets/heroines/closeup_01.webp?v=8" alt="#01 緋月 恋羽"
                  class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
           </div>
         </div>
@@ -331,7 +331,7 @@
           <!-- Kohane Reaction Footer -->
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70">
             <div class="flex items-center gap-2.5">
-              <img src="./assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
+              <img id="img-quiz-react-host" src="./assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
               <p id="quiz-reaction" class="text-xs sm:text-sm font-medium text-slate-600"></p>
             </div>
             <button id="btn-quiz-back" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 transition">
@@ -820,10 +820,10 @@
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">入門サンプラー・まとめ割</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
-          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
-          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
-          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
-          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
+          <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
+          <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
+          <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a id="store-gumroad-bundle" href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
         </div>
       </div>
     </section>
@@ -2012,6 +2012,20 @@
         crossMakingT: 'AI制作ラボ', crossMakingD: '検証比較・独立検品の記録',
         crossArtT: '公式記事書庫', crossArtD: '制作メモ・辞典アーカイブ',
         storeStripLabel: '入門サンプラー・まとめ割',
+        storeBoothSampler: 'BOOTH 無料サンプラー (¥0)',
+        storeBoothBundle: 'BOOTH 第1期4巻 (¥900・25%OFF)',
+        storeGumroadSampler: 'Gumroad サンプラー ($0+)',
+        storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
+        bgmTitle: 'まったりBGM ON/OFF',
+        seTitle: '効果音 ON/OFF',
+        altKohane: '緋月 恋羽',
+        altQuizIntro: '#01 緋月 恋羽',
+        altResHero: '診断結果ヒロイン',
+        altNovelHero: 'ヒロイン立ち絵',
+        altPairLeft: '左ヒロイン',
+        altPairRight: '右ヒロイン',
+        ariaCafeTap: '立ち絵をタップしておしゃべり',
+        altCafeHero: 'カフェのヒロイン',
         copiedToast: 'シェア用テキストをコピーしました！',
         matchWord: '相性',
         rank2: '2位', rank3: '3位'
@@ -2092,6 +2106,20 @@
         crossMakingT: 'AI Making Lab', crossMakingD: 'Tests & blind QA archive',
         crossArtT: 'Articles Hub', crossArtD: 'Making logs & glossary',
         storeStripLabel: 'Starter Sampler & Season 1 Bundle',
+        storeBoothSampler: 'BOOTH Free Sampler (¥0)',
+        storeBoothBundle: 'BOOTH Season 1 (¥900 · 25% OFF)',
+        storeGumroadSampler: 'Gumroad Sampler ($0+)',
+        storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
+        bgmTitle: 'Toggle Chill BGM',
+        seTitle: 'Toggle Sound Effects',
+        altKohane: 'Kohane Hizuki',
+        altQuizIntro: '#01 Kohane Hizuki',
+        altResHero: 'Quiz result heroine',
+        altNovelHero: 'Heroine portrait',
+        altPairLeft: 'Left heroine',
+        altPairRight: 'Right heroine',
+        ariaCafeTap: 'Tap portrait to chat',
+        altCafeHero: 'Heroine at the café',
         copiedToast: 'Share text copied!',
         matchWord: 'Match',
         rank2: '#2', rank3: '#3'
@@ -2679,7 +2707,8 @@
        ========================================================================= */
     function renderIntroMedallions() {
       const wrap = document.getElementById('quiz-intro-medallions');
-      wrap.innerHTML = HEROINES.map(h => `<div class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-md" title="${h.nameJa}">${emblemSvg(h, 'intro')}</div>`).join('');
+      const isJa = currentLang === 'ja';
+      wrap.innerHTML = HEROINES.map(h => `<div class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-md" title="${isJa ? h.nameJa : h.nameEn}">${emblemSvg(h, 'intro')}</div>`).join('');
     }
 
     function startQuiz() {
@@ -2773,13 +2802,13 @@
 
       const img = document.getElementById('res-main-img');
       img.src = `./assets/heroines/${resViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=8`;
-      img.alt = h.nameJa;
+      img.alt = isJa ? h.nameJa : h.nameEn;
       document.getElementById('lbl-res-toggle').textContent = resViewMode === 'closeup' ? t.resToFull : t.resToClose;
 
       const shareText = isJa
         ? `🍯 HSGs 10ヒロイン相性診断の結果…\n私の運命の推しは【${h.no} ${h.nameJa}】（相性${lastMatch.topPct}%）でした！\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=quiz`
-        : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)!\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=quiz`;
-      document.getElementById('btn-res-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)!\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=quiz`;
+      document.getElementById('btn-res-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
       document.getElementById('btn-res-copy').onclick = () => copyText(shareText);
       syncGameVoiceButtons();
 
@@ -2791,7 +2820,7 @@
       ].map(([rankLbl, rh, pct]) => `
         <button type="button" onclick="openNovelForHero(${rh.id - 1})"
                 class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200/80 hover:border-rose-300 flex items-center gap-3 transition">
-          <img src="./assets/heroines/thumb_${rh.pad}.webp?v=8" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
+          <img src="./assets/heroines/thumb_${rh.pad}.webp?v=8" alt="${isJa ? rh.nameJa : rh.nameEn}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${rankLbl}</span>
@@ -2828,7 +2857,7 @@
                 <span class="text-xs font-black text-slate-900">${h.no}</span>
               </div>
               <div class="rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2">
-                <img src="./assets/heroines/closeup_${h.pad}.webp?v=8" alt="${h.nameJa}" loading="lazy"
+                <img src="./assets/heroines/closeup_${h.pad}.webp?v=8" alt="${isJa ? h.nameJa : h.nameEn}" loading="lazy"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />
               </div>
               <div class="font-black text-sm text-slate-900">${isJa ? h.nameJa : h.nameEn}</div>
@@ -2873,7 +2902,7 @@
 
       const img = document.getElementById('novel-main-img');
       img.src = `./assets/heroines/${novelViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=8`;
-      img.alt = h.nameJa;
+      img.alt = isJa ? h.nameJa : h.nameEn;
       document.getElementById('lbl-novel-view').textContent = novelViewMode === 'closeup' ? t.novelViewFull : t.novelViewClose;
     }
 
@@ -2972,8 +3001,8 @@
         document.getElementById('novel-end-summary').textContent = isJa ? sc.endJa : sc.endEn;
         const shareText = isJa
           ? `💬 HSGs おしゃべりミニノベル\n【${h.no} ${h.nameJa}】編クリア！（ときめき度 ${novelMeter}%）🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=novel`
-          : `💬 Cleared【${h.no} ${h.nameEn}】in the HSGs Mini Visual Novel! (${novelMeter}% Bond) 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=novel`;
-        document.getElementById('btn-novel-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+          : `💬 Cleared【${h.no} ${h.nameEn}】in the HSGs Mini Visual Novel! (${novelMeter}% Bond) 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=novel`;
+        document.getElementById('btn-novel-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
         playChime('win');
       }
     }
@@ -3018,8 +3047,8 @@
               </div>
               <div class="flex items-center gap-2 mb-2">
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
-                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${isJa ? ha.nameJa : ha.nameEn}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="./assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${isJa ? hb.nameJa : hb.nameEn}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <div class="font-black text-[15px] sm:text-base text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
@@ -3072,12 +3101,12 @@
       document.getElementById('pair-combo-title').textContent = isJa ? p.nameJa : p.nameEn;
 
       document.getElementById('pair-img-left').src = `./assets/heroines/closeup_${ha.pad}.webp?v=8`;
-      document.getElementById('pair-img-left').alt = ha.nameJa;
+      document.getElementById('pair-img-left').alt = isJa ? ha.nameJa : ha.nameEn;
       document.getElementById('pair-med-left').innerHTML = emblemSvg(ha, 'pl');
       document.getElementById('pair-name-left').textContent = isJa ? ha.nameJa : ha.surnameEn;
 
       document.getElementById('pair-img-right').src = `./assets/heroines/closeup_${hb.pad}.webp?v=8`;
-      document.getElementById('pair-img-right').alt = hb.nameJa;
+      document.getElementById('pair-img-right').alt = isJa ? hb.nameJa : hb.nameEn;
       document.getElementById('pair-med-right').innerHTML = emblemSvg(hb, 'pr');
       document.getElementById('pair-name-right').textContent = isJa ? hb.nameJa : hb.surnameEn;
     }
@@ -3217,8 +3246,8 @@
       document.getElementById('pair-end-summary').textContent = isJa ? p.endJa : p.endEn;
       const shareText = isJa
         ? `🎀 HSGs ペア掛け合い劇場\n【PAIR ${String(p.num).padStart(2, '0')}：${p.nameJa}】（${ha.surnameJa}×${hb.surnameJa}）クリア！🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`
-        : `🎀 Cleared【PAIR ${String(p.num).padStart(2, '0')}: ${p.nameEn}】in HSGs Pair Theater! 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`;
-      document.getElementById('btn-pair-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        : `🎀 Cleared【PAIR ${String(p.num).padStart(2, '0')}: ${p.nameEn}】in HSGs Pair Theater! 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`;
+      document.getElementById('btn-pair-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
       playChime('win');
     }
 
@@ -3278,7 +3307,7 @@
           const active = idx === cafeHeroIdx;
           return `<button type="button" onclick="selectCafeHero(${idx})"
                           class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition cursor-pointer ${active ? 'bg-white text-slate-900 border-amber-300 shadow-md' : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'}">
-            <img src="./assets/heroines/thumb_${item.pad}.webp?v=8" alt="${item.nameJa}" class="w-6 h-6 rounded-full object-cover object-center" />
+            <img src="./assets/heroines/thumb_${item.pad}.webp?v=8" alt="${isJa ? item.nameJa : item.nameEn}" class="w-6 h-6 rounded-full object-cover object-center" />
             <span class="text-[11px] font-extrabold whitespace-nowrap">${isJa ? item.surnameJa : item.surnameEn}</span>
           </button>`;
         }).join('');
@@ -3287,7 +3316,7 @@
       const img = document.getElementById('cafe-main-img');
       if (img) {
         img.src = `./assets/heroines/closeup_${h.pad}.webp?v=8`;
-        img.alt = h.nameJa;
+        img.alt = isJa ? h.nameJa : h.nameEn;
         if (bounce) {
           img.classList.remove('cafe-bounce');
           void img.offsetWidth;
@@ -3430,9 +3459,36 @@
         ['cross-live-t', 'crossLiveT'], ['cross-live-d', 'crossLiveD'],
         ['cross-making-t', 'crossMakingT'], ['cross-making-d', 'crossMakingD'],
         ['cross-art-t', 'crossArtT'], ['cross-art-d', 'crossArtD'],
-        ['store-strip-label', 'storeStripLabel']
+        ['store-strip-label', 'storeStripLabel'],
+        ['store-booth-sampler', 'storeBoothSampler'],
+        ['store-booth-bundle', 'storeBoothBundle'],
+        ['store-gumroad-sampler', 'storeGumroadSampler'],
+        ['store-gumroad-bundle', 'storeGumroadBundle']
       ];
       gPairs.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t[key]; });
+      const bgmBtn = document.getElementById('btn-bgm');
+      if (bgmBtn) bgmBtn.title = t.bgmTitle;
+      const seBtn = document.getElementById('btn-se');
+      if (seBtn) seBtn.title = t.seTitle;
+      const qHost = document.getElementById('img-quiz-host');
+      if (qHost) qHost.alt = t.altKohane;
+      const qIntroH = document.getElementById('img-quiz-intro-hero');
+      if (qIntroH) qIntroH.alt = t.altQuizIntro;
+      const qReactH = document.getElementById('img-quiz-react-host');
+      if (qReactH) qReactH.alt = t.altKohane;
+      const resImgEl = document.getElementById('res-main-img');
+      if (resImgEl && !lastMatch) resImgEl.alt = t.altResHero;
+      const novImgEl = document.getElementById('novel-main-img');
+      if (novImgEl) novImgEl.alt = t.altNovelHero;
+      const pLeftEl = document.getElementById('pair-img-left');
+      if (pLeftEl) pLeftEl.alt = t.altPairLeft;
+      const pRightEl = document.getElementById('pair-img-right');
+      if (pRightEl) pRightEl.alt = t.altPairRight;
+      const cafeBtn = document.getElementById('btn-cafe-tap-art');
+      if (cafeBtn) cafeBtn.setAttribute('aria-label', t.ariaCafeTap);
+      const cafeImgEl = document.getElementById('cafe-main-img');
+      if (cafeImgEl) cafeImgEl.alt = t.altCafeHero;
+      renderIntroMedallions();
 
       const btnJa = document.getElementById('btn-ja');
       const btnEn = document.getElementById('btn-en');

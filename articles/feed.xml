@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>ハニースパイス 制作記事アーカイブ</title>
-    <link>https://honeyspise-byte.github.io/articles/index.html</link>
+    <link>https://honeyspise-byte.github.io/articles/</link>
     <description>個人AI創作室ハニースパイス（HSGs）の制作メモ・記事書庫（#AI生成・全年齢向け）。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:59:11 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 20:09:43 +0900</lastBuildDate>
     <atom:link href="https://honeyspise-byte.github.io/articles/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>特設｜【無料配布】面倒な追加ソフト不要＆AI利用枠の消費ゼロ！Antigravityの右画面に「自分専用の進捗バー」を置けるスターターパック📊</title>
@@ -339,7 +339,7 @@
       <title>第25回｜AI混雑でも数秒で完成！立ち絵×手元テンプレで文字化けゼロ図解術📱</title>
       <link>https://honeyspise-byte.github.io/articles/ep25.html</link>
       <guid isPermaLink="true">https://honeyspise-byte.github.io/articles/ep25.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
       <category>イラスト・キャラ</category>
       <description>立ち絵×手元テンプレで図解カード高速化 #AI生成</description>
     </item>
@@ -379,7 +379,7 @@
       <title>第20回｜「後輩＝junior」で海外審査ストップ！？日英10冊公開の突破記🏪</title>
       <link>https://honeyspise-byte.github.io/articles/ep20.html</link>
       <guid isPermaLink="true">https://honeyspise-byte.github.io/articles/ep20.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
       <category>サイト・ストア・公開</category>
       <description>海外ストア英訳NG罠突破＆日英10冊公開 #AI生成</description>
     </item>
@@ -539,7 +539,7 @@
       <title>第00回｜はじめまして！AI創作室『ハニースパイス』総合案内＆目的別目次🍯</title>
       <link>https://honeyspise-byte.github.io/articles/ep00.html</link>
       <guid isPermaLink="true">https://honeyspise-byte.github.io/articles/ep00.html</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
       <category>総合案内・特設</category>
       <description>総合案内・目的別おすすめ目次 #AI生成</description>
     </item>

@@ -144,22 +144,22 @@
   <!-- Exit Immersive Floating Button -->
   <button id="btn-exit-immersive" type="button" onclick="toggleImmersive(false)"
           class="hidden fixed top-4 right-4 z-50 items-center gap-1.5 px-4 py-2 rounded-full bg-black/75 hover:bg-black border border-white/25 text-white text-xs font-extrabold backdrop-blur-md shadow-xl cursor-pointer">
-    ✕ <span id="lbl-exit-imm">UIを表示</span>
+    ✕ <span id="lbl-exit-imm">Show UI</span>
   </button>
 
   <!-- Common Top Bar (Dark Glass) -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-black/35 backdrop-blur-md">
     <div class="max-w-[1280px] mx-auto px-3.5 sm:px-6 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <a href="./index.html" class="order-1 shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold text-xs text-amber-200 bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-full transition">
-        🍯 <span id="lbl-home">ポータル</span>
+        🍯 <span id="lbl-home">Portal</span>
       </a>
       <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold text-white/80">
-        <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🎬 動画</a>
-        <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-amber-300 text-slate-950 font-black">📱 ライブ</a>
-        <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🧪 ラボ</a>
+        <a href="./video.html" id="nav-video" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🎬 Videos</a>
+        <a href="./live.html" id="nav-live" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-amber-300 text-slate-950 font-black">📱 Live</a>
+        <a href="./making.html" id="nav-making" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">🧪 Lab</a>
         <a href="../articles/index.html" id="nav-articles" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-white/10 transition">📰 Articles</a>
-        <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-400/15 hover:bg-purple-400/25 border border-purple-300/25 text-purple-200 transition">🗺️ ワークフロー</a>
-        <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 ゲーム</a>
+        <a href="./index.html?workflow=1" id="nav-workflow" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-400/15 hover:bg-purple-400/25 border border-purple-300/25 text-purple-200 transition">🗺️ Workflow</a>
+        <a href="./game.html" id="nav-game" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold hover:brightness-110 transition">🎮 Games</a>
       </nav>
       <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
         <a href="../live.html" id="nav-ja-page" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white/85 transition whitespace-nowrap" hreflang="ja">JP /</a>
@@ -177,13 +177,13 @@
     <section id="dock-section" class="glass-dark rounded-3xl p-3 sm:p-4 mb-5" aria-labelledby="dock-title">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <h1 id="dock-title" class="text-xs sm:text-sm font-black text-white tracking-wide">🎬 第1期4名 推しライブ切替（動画ループ＆公式ボイス対応）</h1>
-          <span id="dock-ai-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 whitespace-nowrap">#AI生成</span>
-          <span id="dock-age-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15 whitespace-nowrap">成人20〜24歳設定・全年齢向け</span>
+          <h1 id="dock-title" class="text-xs sm:text-sm font-black text-white tracking-wide">🎬 Gen 1 Quartet Switcher (Video Loops &amp; Official Voices)</h1>
+          <span id="dock-ai-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 whitespace-nowrap">#AIGenerated</span>
+          <span id="dock-age-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15 whitespace-nowrap">Original Adult Cast (20–24) · All Ages</span>
         </div>
         <span id="dock-live-pill" class="inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-300/35 whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="dock-live-pill-text">第1期4名 動画ループ公開中</span>
+          <span id="dock-live-pill-text">4 Live Loops Active</span>
         </span>
       </div>
       <div id="hero-dock" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
@@ -212,12 +212,12 @@
           <!-- Bottom Unified Pill Controls (Scene Pills + Common Play/Pause Toggle for All 4) -->
           <div class="absolute bottom-3.5 inset-x-3.5 z-10 flex items-center justify-between gap-1 bg-black/65 backdrop-blur-md border border-white/20 rounded-full p-1 text-[11px] font-extrabold">
             <button id="stage-btn-0" type="button" onclick="handleStageBtn(0)" class="flex-1 py-1.5 px-2 rounded-full bg-amber-300 text-slate-950 transition cursor-pointer truncate">
-              🌅 夕暮れ壁紙
+              🌅 Sunset Loop
             </button>
             <button id="stage-btn-1" type="button" onclick="handleStageBtn(1)" class="flex-1 py-1.5 px-2 rounded-full text-white/80 hover:text-white transition cursor-pointer truncate">
-              ☕ カフェ瞬き
+              ☕ Café Blink
             </button>
-            <button id="stage-btn-pause" type="button" onclick="toggleVideoPause()" aria-label="動画を一時停止"
+            <button id="stage-btn-pause" type="button" onclick="toggleVideoPause()" aria-label="Pause video"
                     class="shrink-0 py-1.5 px-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer whitespace-nowrap">
               ⏸
             </button>
@@ -232,26 +232,26 @@
         <div class="glass-dark rounded-3xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
             <div class="flex items-center gap-3 min-w-0">
-              <img id="hero-avatar" src="../assets/heroines/thumb_01.webp?v=8" alt="#01 緋月 恋羽"
+              <img id="hero-avatar" src="../assets/heroines/thumb_01.webp?v=8" alt="#01 Kohane Hizuki"
                    class="w-12 h-12 rounded-full object-cover border-2 shadow-sm shrink-0" style="border-color: var(--hero-accent);" />
               <div class="min-w-0">
                 <p id="hero-kicker" class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300 truncate">#01 · HSGs LIVE LOUNGE</p>
-                <h2 id="hero-name" class="text-lg sm:text-xl font-black text-white leading-tight truncate">緋月 恋羽</h2>
-                <p id="hero-occ" class="text-[11px] text-white/75 font-medium truncate">クリエイティブD＆広報リーダー</p>
+                <h2 id="hero-name" class="text-lg sm:text-xl font-black text-white leading-tight truncate">Kohane Hizuki</h2>
+                <p id="hero-occ" class="text-[11px] text-white/75 font-medium truncate">Creative Director &amp; PR Lead</p>
               </div>
             </div>
             <button type="button" onclick="toggleImmersive(true)"
                     class="shrink-0 px-3.5 py-2 rounded-full bg-white/[0.12] hover:bg-white/[0.22] border border-white/20 text-xs font-extrabold transition cursor-pointer">
-              🖼️ <span id="lbl-immersive">没入モード</span>
+              🖼️ <span id="lbl-immersive">Focus View</span>
             </button>
           </div>
 
           <!-- Compact Spec Chips -->
           <div class="flex flex-wrap gap-1.5 mb-3">
-            <span id="chip-motif" class="hero-accent-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white">★ 紅の星瞳・ピンク毛先の外ハネ</span>
-            <span id="chip-height" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">身長 161cm</span>
-            <span id="chip-age" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">24歳</span>
-            <span id="chip-cohort" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">第1期</span>
+            <span id="chip-motif" class="hero-accent-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white">★ Ruby Star Pupils &amp; Pink Flare</span>
+            <span id="chip-height" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">Height 161cm</span>
+            <span id="chip-age" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">24 yrs</span>
+            <span id="chip-cohort" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90">Gen 1</span>
           </div>
 
           <div class="rounded-2xl bg-black/35 border border-white/15 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -259,7 +259,7 @@
             <button id="btn-voice" type="button" onclick="toggleVoice()"
                     class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black shadow-sm transition cursor-pointer">
               <span id="voice-icon">🔊</span>
-              <span id="voice-lbl">声を聴く</span>
+              <span id="voice-lbl">Play Voice</span>
             </button>
           </div>
         </div>
@@ -269,11 +269,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="min-w-0">
               <span id="bgm-kicker" class="text-[10px] font-extrabold tracking-widest uppercase text-rose-300">LOUNGE BGM · ON DEMAND</span>
-              <h2 id="bgm-title" class="text-base font-black text-white truncate">作業用BGM＆推しテーマ曲</h2>
+              <h2 id="bgm-title" class="text-base font-black text-white truncate">Study BGM &amp; Theme Song</h2>
             </div>
             <button id="btn-bgm-toggle" type="button" onclick="toggleBgm()"
                     class="hero-accent-btn shrink-0 px-4 py-2 rounded-full hover:brightness-110 text-white text-xs font-black transition cursor-pointer">
-              <span id="bgm-btn-icon">▶</span> <span id="bgm-btn-lbl">再生</span>
+              <span id="bgm-btn-icon">▶</span> <span id="bgm-btn-lbl">Play</span>
             </button>
           </div>
 
@@ -285,11 +285,11 @@
             </button>
             <button id="bgm-mode-inst" type="button" onclick="selectBgmMode('inst')"
                     class="bgm-mode-btn py-1.5 px-1 sm:px-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 border border-white/15 text-[10.5px] sm:text-[11px] font-bold transition cursor-pointer whitespace-nowrap">
-              🎼 オルゴール
+              🎼 Music Box
             </button>
             <button id="bgm-mode-jp" type="button" onclick="selectBgmMode('jp')"
                     class="bgm-mode-btn py-1.5 px-1 sm:px-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 border border-white/15 text-[10.5px] sm:text-[11px] font-bold transition cursor-pointer whitespace-nowrap">
-              🎤 テーマ曲
+              🎤 Vocal
             </button>
           </div>
 
@@ -298,7 +298,7 @@
           <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
             <label class="flex items-center gap-2 text-white/85 font-bold cursor-pointer">
               <input id="bgm-loop" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
-              <span id="lbl-loop">ループ再生</span>
+              <span id="lbl-loop">Loop</span>
             </label>
             <label class="flex items-center gap-2 flex-1 min-w-[150px] text-white/80 font-bold">
               <span>🔉</span>
@@ -313,15 +313,15 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <span class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-300">FOCUS TIMER</span>
-              <h2 id="timer-title" class="text-base font-black text-white">恋羽といっしょに作業タイマー</h2>
+              <h2 id="timer-title" class="text-base font-black text-white">Study / Work Timer with Kohane</h2>
             </div>
-            <span id="timer-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/15">待機中</span>
+            <span id="timer-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/15">Ready</span>
           </div>
 
           <div class="grid grid-cols-3 gap-2 mb-3.5">
-            <button type="button" onclick="setPreset(25)" class="preset-btn py-2 rounded-xl bg-amber-300 text-slate-950 border border-amber-200 text-xs font-black transition cursor-pointer" data-min="25">25分 作業</button>
-            <button type="button" onclick="setPreset(15)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="15">15分 集中</button>
-            <button type="button" onclick="setPreset(5)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="5">5分 休憩</button>
+            <button type="button" onclick="setPreset(25)" class="preset-btn py-2 rounded-xl bg-amber-300 text-slate-950 border border-amber-200 text-xs font-black transition cursor-pointer" data-min="25">25m Focus</button>
+            <button type="button" onclick="setPreset(15)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="15">15m Sprint</button>
+            <button type="button" onclick="setPreset(5)" class="preset-btn py-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 text-xs font-extrabold transition cursor-pointer" data-min="5">5m Break</button>
           </div>
 
           <div class="text-center py-2.5 rounded-2xl bg-black/35 border border-white/15 mb-3.5">
@@ -331,17 +331,17 @@
           <div class="flex flex-wrap items-center gap-2.5 mb-3">
             <button id="btn-timer-start" type="button" onclick="toggleTimer()"
                     class="flex-1 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black shadow-sm transition cursor-pointer">
-              <span id="timer-start-icon">▶</span> <span id="lbl-timer-start">スタート</span>
+              <span id="timer-start-icon">▶</span> <span id="lbl-timer-start">Start</span>
             </button>
             <button type="button" onclick="resetTimer()"
                     class="px-5 py-2.5 rounded-full bg-white/[0.12] hover:bg-white/[0.22] border border-white/20 text-white text-xs font-extrabold transition cursor-pointer">
-              ↺ <span id="lbl-timer-reset">リセット</span>
+              ↺ <span id="lbl-timer-reset">Reset</span>
             </button>
           </div>
 
           <label class="flex items-center gap-2 text-xs text-white/75 font-bold cursor-pointer">
             <input id="chk-voice-cheer" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
-            <span id="lbl-voice-cheer">終了時にチャイム＆応援ボイスを鳴らす</span>
+            <span id="lbl-voice-cheer">Play chime &amp; voice cheer when timer finishes</span>
           </label>
           <div id="timer-cheer-box" class="hidden mt-3 rounded-xl bg-amber-400/20 border border-amber-300/40 px-3.5 py-2.5 text-xs font-bold text-amber-100"></div>
         </div>
@@ -353,14 +353,14 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="min-w-0">
           <span class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300">UPCOMING LIVE LOOPS · GEN 2 &amp; GEN 3</span>
-          <h2 id="upcoming-title" class="text-sm sm:text-base font-black text-white mt-0.5">🎬 第2期・第3期（#05〜#10）の動画ループも撮影準備中！</h2>
+          <h2 id="upcoming-title" class="text-sm sm:text-base font-black text-white mt-0.5">🎬 Gen 2 &amp; Gen 3 (#05–#10) Video Loops In Production!</h2>
           <p id="upcoming-desc" class="text-xs text-white/75 mt-0.5 leading-relaxed">
-            動画ループが完成したメンバーから順次ライブ待機室へ追加します。今すぐ会いたい方は図鑑＆テーマ曲へどうぞ。
+            Each member joins the Live Lounge as her video loop is completed. Meet all 10 right now in the portal showcase &amp; 33-track player.
           </p>
         </div>
         <a id="upcoming-portal-link" href="./index.html#roster-section"
            class="shrink-0 px-3.5 py-2 rounded-full bg-white/[0.12] hover:bg-white/[0.22] border border-white/20 text-xs font-extrabold text-amber-200 transition whitespace-nowrap">
-          🎀 全10名図鑑を見る →
+          🎀 Meet All 10 →
         </a>
       </div>
       <div id="upcoming-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
@@ -371,26 +371,26 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300">EXPLORE MORE · HSGs PORTAL</span>
-          <h2 id="cross-title" class="text-base sm:text-lg font-black text-white mt-0.5">🍯 作業の合間に、ハニスパの音楽・無料ゲーム・制作記もどうぞ</h2>
+          <h2 id="cross-title" class="text-base sm:text-lg font-black text-white mt-0.5">🍯 Take a break with Official 33-Track Music, Free Games &amp; Devlogs</h2>
         </div>
-        <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-amber-200 border border-white/20 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
+        <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-amber-200 border border-white/20 whitespace-nowrap">#AIGenerated · All-Ages Free</span>
       </div>
       <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       <div class="mt-4 pt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-white/80">Starter Sampler, Season 1 Bundle &amp; Articles Hub</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
-          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
-          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
-          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
-          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:underline tabular-nums">Gumroad Bundle ($14.99 · 25% OFF)</a>
-          <a href="../articles/index.html" class="text-amber-200 hover:underline">Articles Hub</a>
+          <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
+          <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
+          <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a id="store-gumroad-bundle" href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:underline tabular-nums">Gumroad Bundle ($14.99 · 25% OFF)</a>
+          <a id="store-articles-hub" href="../articles/index.html" class="text-amber-200 hover:underline">Articles Hub</a>
         </div>
       </div>
     </section>
 
     <footer class="mt-7 pt-5 border-t border-white/10 text-center pb-4">
       <p id="footer-note" class="text-xs text-white/55 leading-relaxed">
-        ※掲載・保管しているイラスト・動画・音声はすべてAI技術で制作したAI生成作品です（#AI生成）。登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
+        *All illustrations, videos, and voices are AI-generated works (#AIGenerated). All characters are original adult characters (ages 20–24, all-ages content).
       </p>
       <p class="text-xs text-white/40 mt-1.5">&copy; 2026 Honey &amp; Spice (HSGs Live Lounge)</p>
     </footer>
@@ -558,7 +558,7 @@
     const COPY = {
       ja: {
         docTitle: '📱 推しライブ待機室（第1期4名・動画ループ＆公式ボイス）｜Honey & Spice (HSGs)',
-        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navArticles: '📰 Articles', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
+        home: 'ポータル', navVideo: '🎬 動画', navLive: '📱 ライブ', navMaking: '🧪 ラボ', navArticles: '📰 記事', navWorkflow: '🗺️ ワークフロー', navGame: '🎮 ゲーム',
         dockTitle: '🎬 第1期4名 推しライブ切替（動画ループ＆公式ボイス対応）',
         dockAi: '#AI生成',
         dockAge: '成人20〜24歳設定・全年齢向け',
@@ -593,6 +593,11 @@
         crossTitle: '🍯 作業の合間に、ハニスパの音楽・無料ゲーム・制作記もどうぞ',
         crossAiBadge: '#AI生成 · 全年齢無料案内',
         storeStripLabel: '入門サンプラー・まとめ割＆公式記事書庫',
+        storeBoothSampler: 'BOOTH 無料サンプラー (¥0)',
+        storeBoothBundle: 'BOOTH 第1期4巻 (¥900・25%OFF)',
+        storeGumroadSampler: 'Gumroad サンプラー ($0+)',
+        storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
+        storeArticlesHub: '公式記事書庫',
         crossCards: [
           { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false },
@@ -639,6 +644,11 @@
         crossTitle: '🍯 Take a break with Official 33-Track Music, Free Games & Devlogs',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
         storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
+        storeBoothSampler: 'BOOTH Free Sampler (¥0)',
+        storeBoothBundle: 'BOOTH Season 1 (¥900 · 25% OFF)',
+        storeGumroadSampler: 'Gumroad Sampler ($0+)',
+        storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
+        storeArticlesHub: 'Articles Hub',
         crossCards: [
           { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false },
@@ -1151,6 +1161,14 @@
       document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
       const ssl = document.getElementById('store-strip-label');
       if (ssl) ssl.textContent = t.storeStripLabel;
+      const storeMap = [
+        ['store-booth-sampler', 'storeBoothSampler'],
+        ['store-booth-bundle', 'storeBoothBundle'],
+        ['store-gumroad-sampler', 'storeGumroadSampler'],
+        ['store-gumroad-bundle', 'storeGumroadBundle'],
+        ['store-articles-hub', 'storeArticlesHub']
+      ];
+      storeMap.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t[key]; });
       document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
         <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 p-3.5 transition flex items-start gap-2.5 min-w-0">
           <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>

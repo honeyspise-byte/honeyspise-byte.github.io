@@ -184,11 +184,11 @@
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">入門サンプラー・まとめ割＆公式記事書庫</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
-          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
-          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
-          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
-          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
-          <a href="./articles/index.html" class="text-slate-800 hover:underline">公式記事書庫</a>
+          <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
+          <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
+          <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a id="store-gumroad-bundle" href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
+          <a id="store-articles-hub" href="./articles/index.html" class="text-slate-800 hover:underline">公式記事書庫</a>
         </div>
       </div>
     </section>
@@ -431,6 +431,11 @@
         crossTitle: '🍯 ハニスパの音楽・無料ゲーム・制作記録ものぞいてみよう',
         crossAiBadge: '#AI生成 · 全年齢無料案内',
         storeStripLabel: '入門サンプラー・まとめ割＆公式記事書庫',
+        storeBoothSampler: 'BOOTH 無料サンプラー (¥0)',
+        storeBoothBundle: 'BOOTH 第1期4巻 (¥900・25%OFF)',
+        storeGumroadSampler: 'Gumroad サンプラー ($0+)',
+        storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
+        storeArticlesHub: '公式記事書庫',
         crossCards: [
           { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -458,6 +463,11 @@
         crossTitle: '🍯 Explore Official 33-Track Music, Free Games & Devlogs',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
         storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
+        storeBoothSampler: 'BOOTH Free Sampler (¥0)',
+        storeBoothBundle: 'BOOTH Season 1 (¥900 · 25% OFF)',
+        storeGumroadSampler: 'Gumroad Sampler ($0+)',
+        storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
+        storeArticlesHub: 'Articles Hub',
         crossCards: [
           { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -530,7 +540,7 @@
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <p class="text-xs text-slate-600 leading-relaxed">${isJa ? m.descJa : m.descEn}</p>
               <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-                <span class="text-slate-500 tabular-nums">${m.tracks}${t.medleyTracksSuffix} · #AI生成</span>
+                <span class="text-slate-500 tabular-nums">${m.tracks}${t.medleyTracksSuffix} · ${isJa ? '#AI生成' : '#AIGenerated'}</span>
                 <span class="font-bold text-rose-700 group-hover:text-rose-900 whitespace-nowrap">${t.medleyCta}</span>
               </div>
             </div>
@@ -550,6 +560,14 @@
       document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
       const ssl = document.getElementById('store-strip-label');
       if (ssl) ssl.textContent = t.storeStripLabel;
+      const storeMap = [
+        ['store-booth-sampler', 'storeBoothSampler'],
+        ['store-booth-bundle', 'storeBoothBundle'],
+        ['store-gumroad-sampler', 'storeGumroadSampler'],
+        ['store-gumroad-bundle', 'storeGumroadBundle'],
+        ['store-articles-hub', 'storeArticlesHub']
+      ];
+      storeMap.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t[key]; });
       document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
         <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl border p-3.5 transition flex items-start gap-2.5 min-w-0 ${c.cls}">
           <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>

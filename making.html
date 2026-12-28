@@ -254,7 +254,7 @@
         <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全22冊公開済・全33曲対応）</span>
+          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全28商品・日英24冊公開済・全33曲・オフショット30枚）</span>
           <span class="font-extrabold text-amber-300 whitespace-nowrap">🔍 <span id="zoom-lbl-3">高画質で拡大</span></span>
         </div>
       </div>
@@ -286,7 +286,7 @@
         <div>
           <span class="text-[11px] font-extrabold tracking-widest uppercase text-emerald-600">06 · ARTICLES &amp; DEVLOG</span>
           <h2 id="sec6-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
-            公式 note ＆ X記事 制作記アーカイブ
+            公式 制作記アーカイブ（記事書庫 ＆ note）
           </h2>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -315,11 +315,11 @@
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">入門サンプラー・まとめ割＆公式記事書庫</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
-          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
-          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
-          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
-          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
-          <a href="./articles/index.html" class="text-slate-800 hover:underline">公式記事書庫</a>
+          <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH 無料サンプラー (¥0)</a>
+          <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH 第1期4巻 (¥900・25%OFF)</a>
+          <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a id="store-gumroad-bundle" href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99・25%OFF)</a>
+          <a id="store-articles-hub" href="./articles/index.html" class="text-slate-800 hover:underline">公式記事書庫</a>
         </div>
       </div>
     </section>
@@ -345,6 +345,16 @@
   </div>
 
   <script>
+    // Single source of truth for live portal counts (synced with issues/store_tracker.json)
+    const SITE_STATS = {
+      heroines: 10,
+      volumesLive: 12,
+      booksLive: 24,
+      productsLive: 28,
+      tracksTotal: 33,
+      offshotsTotal: 30
+    };
+
     const MODEL_HEADERS = {
       ja: ['テイスト / 役割', 'モデル名', '特徴・強み', '規約区分'],
       en: ['Style / Role', 'Checkpoint Name', 'Strengths & Notes', 'License']
@@ -354,8 +364,8 @@
       {
         roleJa: '① 万能エース', roleEn: '1. All-Rounder',
         name: 'reedIllustrationIL v9.0',
-        noteJa: 'Vol.01〜08標準採用。瞳・線画・肌塗りのバランスが安定',
-        noteEn: 'Standard for Vol.01–08. Balanced eyes, lineart & shading',
+        noteJa: `Vol.01〜${SITE_STATS.volumesLive}標準採用。瞳・線画・肌塗りのバランスが安定`,
+        noteEn: `Standard for Vol.01–${SITE_STATS.volumesLive}. Balanced eyes, lineart & shading`,
         licJa: '✅ 商用OK', licEn: '✅ Commercial OK'
       },
       {
@@ -506,10 +516,10 @@
     ];
 
     const MILESTONES = [
-      { valueJa: '10名', valueEn: '10', labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
-      { valueJa: '22冊', valueEn: '22', labelJa: '日英写真集ライブ', labelEn: 'JP/EN Books Live', cls: 'text-amber-600' },
-      { valueJa: '33曲', valueEn: '33', labelJa: '10人×3種＋全員合唱', labelEn: 'Tracks (10×3 + Chorus)', cls: 'text-sky-600' },
-      { valueJa: '30枚', valueEn: '30', labelJa: '全10名無料オフショット', labelEn: 'Free Offshots (All 10)', cls: 'text-purple-600' },
+      { valueJa: `${SITE_STATS.heroines}名`, valueEn: `${SITE_STATS.heroines}`, labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
+      { valueJa: `${SITE_STATS.productsLive}商品`, valueEn: `${SITE_STATS.productsLive}`, labelJa: `日英${SITE_STATS.booksLive}冊＋入門＆まとめ割`, labelEn: `${SITE_STATS.booksLive} Books + Sampler & Bundle`, cls: 'text-amber-600' },
+      { valueJa: `${SITE_STATS.tracksTotal}曲`, valueEn: `${SITE_STATS.tracksTotal}`, labelJa: '10人×3種＋全員合唱', labelEn: 'Tracks (10×3 + Chorus)', cls: 'text-sky-600' },
+      { valueJa: `${SITE_STATS.offshotsTotal}枚`, valueEn: `${SITE_STATS.offshotsTotal}`, labelJa: '全10名無料オフショット', labelEn: 'Free Offshots (All 10)', cls: 'text-purple-600' },
       { valueJa: '3+1名', valueEn: '3+1', labelJa: '独立検品＋学び監視役', labelEn: 'Blind QA + Monitor', cls: 'text-emerald-600' }
     ];
 
@@ -522,6 +532,17 @@
     ];
 
     const EVOLUTION_LOGS = [
+      {
+        date: '2026-12-28', cat: 'site',
+        badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
+        badgeCls: 'bg-indigo-100 text-indigo-800',
+        titleJa: 'Vol.12 星宮愛莉を公開し全10ヒロイン1周目完走（全28商品ライブ到達）',
+        titleEn: 'Launched Vol.12 Airi Hoshimiya — Season 1 All-10 Complete (28 Live Store Items)',
+        descJa: 'Vol.01〜12（特別号2冊含む日英24冊）に加え、無料入門サンプラー（15P）と第1期4巻まとめ割（200P・25%OFF）をBOOTH・Gumroadの日英で公開し、全28商品ライブへ到達しました。',
+        descEn: 'With Vol.12 (Airi Hoshimiya) live alongside Vol.01–11, the Free Starter Sampler (15P), and Season 1 Bundle (200P, 25% OFF), all 10 heroines are complete across 28 live BOOTH & Gumroad listings.',
+        tipJa: '学び：1周目全10名の無料試読から個別巻・まとめ割までの導線がすべて1本の棚でつながった。',
+        tipEn: 'Takeaway: New readers can now flow cleanly from a free 15P starter to every solo volume and the Season 1 bundle.'
+      },
       {
         date: '2026-12-28', cat: 'media',
         badgeJa: '🎵 音楽・動画', badgeEn: '🎵 Music & Video',
@@ -669,28 +690,32 @@
 
     const ARTICLES = [
       {
-        badgeJa: '#00 固定記事', badgeEn: '#00 Pinned',
+        href: './articles/ep00.html',
+        badgeJa: '#00 総合案内', badgeEn: '#00 Guide',
         badgeCls: 'bg-emerald-100 text-emerald-800', cardCls: 'border-emerald-200/80',
         titleJa: 'ハニースパイス自己紹介＆全体図解',
         titleEn: 'Intro to Honey & Spice & Project Map'
       },
       {
+        href: './articles/ep14.html',
         badgeJa: '画質・規約', badgeEn: 'Quality & License',
         badgeCls: 'bg-amber-100 text-amber-800', cardCls: 'border-slate-200',
-        titleJa: '商用OKモデル監査＆全10ヒロイン外見統一',
-        titleEn: 'Commercial Model Audits & 10-Heroine Canon'
+        titleJa: '商用OKモデル監査＆5種類徹底比較',
+        titleEn: 'Commercial Model Audits & 5-Style Guide'
       },
       {
+        href: './articles/ep57.html',
         badgeJa: '音楽・動画', badgeEn: 'Music & Video',
         badgeCls: 'bg-sky-100 text-sky-800', cardCls: 'border-slate-200',
-        titleJa: '全33曲（10人×3種＋全員合唱）テーマ曲＆1080pメドレー制作',
-        titleEn: '33 Theme Tracks (10×3 + Chorus) & 1080p Medleys'
+        titleJa: '9名体制MV制作＆全33曲メドレー裏話',
+        titleEn: '9-Role MV Workflow & 33-Track Medleys'
       },
       {
+        href: './articles/ep62.html',
         badgeJa: '検品・サイト', badgeEn: 'QA & Portal',
         badgeCls: 'bg-purple-100 text-purple-800', cardCls: 'border-slate-200',
-        titleJa: '独立ブラインド検品3人組＆公式サイト進化ログ',
-        titleEn: '3-Person Blind QA Team & Portal Devlog'
+        titleJa: 'お正月4人展示＆公式サイト総仕上げ記録',
+        titleEn: 'New Year Showcase & Portal Final Polish'
       }
     ];
 
@@ -713,19 +738,23 @@
         sec4Desc: '制作担当と検品担当を切り分け、作り手の思い込みを渡さずに別モデルの3人チームが同時チェックする安全運用体制です。',
         teamBuildTitle: '🛠️ 作る側の省エネ4役',
         teamQaTitle: '🔍 独立ブラインド検品3人組＋学び監視役',
-        roadmapCap: 'ハニースパイス ワークフロー＆ロードマップ（全22冊公開済・全33曲対応）',
+        roadmapCap: `ハニースパイス ワークフロー＆ロードマップ（全${SITE_STATS.productsLive}商品・日英${SITE_STATS.booksLive}冊公開済・全${SITE_STATS.tracksTotal}曲・オフショット${SITE_STATS.offshotsTotal}枚）`,
         sec5Title: '最新＆面白い発見・進化タイムライン',
         sec5Desc: '制作中に見つけた工夫・失敗からの学び・自動化の進化記録を、あとで見返せるように時系列でまとめています。',
-        sec6Title: '公式 note ＆ X記事 制作記アーカイブ',
+        sec6Title: '公式 制作記アーカイブ（記事書庫 ＆ note）',
         openNote: 'note を開く →',
-        readNote: 'noteで読む →',
+        readNote: '記事書庫で読む →',
         zoom: '高画質で拡大',
-        altModels: 'テイスト別5モデル比較シート',
         altLineup: '全10ヒロイン比較一覧ポスター',
         altRoadmap: 'ハニースパイス ワークフロー＆ロードマップ図',
         crossTitle: '🍯 ラボから公式サイトの音楽・ゲーム・記録へ',
         crossAiBadge: '#AI生成 · 全年齢無料案内',
         storeStripLabel: '入門サンプラー・まとめ割＆公式記事書庫',
+        storeBoothSampler: 'BOOTH 無料サンプラー (¥0)',
+        storeBoothBundle: 'BOOTH 第1期4巻 (¥900・25%OFF)',
+        storeGumroadSampler: 'Gumroad サンプラー ($0+)',
+        storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
+        storeArticlesHub: '公式記事書庫',
         crossCards: [
           { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -753,19 +782,23 @@
         sec4Desc: 'Builders and reviewers are strictly separated: three independent reviewers inspect layout, safety/visuals, and code/canon in parallel without seeing builder self-scores.',
         teamBuildTitle: '🛠️ Lean 4-Role Build Team',
         teamQaTitle: '🔍 Independent 3-Person Blind QA + Monitor',
-        roadmapCap: 'Honey & Spice Workflow & Roadmap (22 Books Live · 33 Tracks)',
+        roadmapCap: `Honey & Spice Workflow & Roadmap (${SITE_STATS.productsLive} Store Items · ${SITE_STATS.booksLive} Books Live · ${SITE_STATS.tracksTotal} Tracks · ${SITE_STATS.offshotsTotal} Offshots)`,
         sec5Title: 'Latest Finds & Evolution Timeline',
         sec5Desc: 'A living archive of practical tips, lessons from mistakes, and automation upgrades you can browse anytime.',
-        sec6Title: 'Official note & X Articles Devlog Archive',
+        sec6Title: 'Official Articles Hub & note Devlog Archive',
         openNote: 'Open note →',
-        readNote: 'Read on note →',
+        readNote: 'Read in Archive →',
         zoom: 'Zoom HD',
-        altModels: '5 commercial-OK SDXL model comparison sheet',
         altLineup: 'All 10 heroines height and turnaround poster',
         altRoadmap: 'Honey & Spice project workflow and roadmap slide',
         crossTitle: '🍯 Jump to Official 33-Track Music, Free Games & Archives',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
         storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
+        storeBoothSampler: 'BOOTH Free Sampler (¥0)',
+        storeBoothBundle: 'BOOTH Season 1 (¥900 · 25% OFF)',
+        storeGumroadSampler: 'Gumroad Sampler ($0+)',
+        storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
+        storeArticlesHub: 'Articles Hub',
         crossCards: [
           { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
@@ -872,7 +905,7 @@
         </article>`).join('');
 
       document.getElementById('articles-grid').innerHTML = ARTICLES.map(a => `
-        <a href="https://note.com/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white hover:bg-emerald-50/50 border ${a.cardCls} p-4 transition flex flex-col justify-between gap-2">
+        <a href="${a.href}" class="rounded-2xl bg-white hover:bg-emerald-50/50 border ${a.cardCls} p-4 transition flex flex-col justify-between gap-2">
           <div>
             <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${a.badgeCls}">${isJa ? a.badgeJa : a.badgeEn}</span>
             <h3 class="text-sm font-black text-slate-900 mt-2 leading-snug">${isJa ? a.titleJa : a.titleEn}</h3>
@@ -924,6 +957,14 @@
       document.getElementById('cross-ai-badge').textContent = t.crossAiBadge;
       const ssl = document.getElementById('store-strip-label');
       if (ssl) ssl.textContent = t.storeStripLabel;
+      const storeMap = [
+        ['store-booth-sampler', 'storeBoothSampler'],
+        ['store-booth-bundle', 'storeBoothBundle'],
+        ['store-gumroad-sampler', 'storeGumroadSampler'],
+        ['store-gumroad-bundle', 'storeGumroadBundle'],
+        ['store-articles-hub', 'storeArticlesHub']
+      ];
+      storeMap.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t[key]; });
       document.getElementById('cross-nav-grid').innerHTML = t.crossCards.map(c => `
         <a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="rounded-2xl border p-3.5 transition flex items-start gap-2.5 min-w-0 ${c.cls}">
           <span class="text-lg leading-none mt-0.5 shrink-0">${c.icon}</span>

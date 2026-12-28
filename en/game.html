@@ -44,7 +44,7 @@
       ],
       "image": "https://honeyspise-byte.github.io/assets/ogp_card_en.jpg",
       "publisher": {
-        "@type": "Organization",
+        "@type": "Person",
         "name": "Honey & Spice (HSGs)",
         "url": "https://honeyspise-byte.github.io/en/"
       }
@@ -193,30 +193,30 @@
           <span>←</span>
           <span id="lbl-back">Back to Portal</span>
         </a>
-        <a href="./video.html" id="nav-video" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 動画</a>
-        <a href="./live.html" id="nav-live" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 ライブ</a>
-        <a href="./making.html" id="nav-making" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 ラボ</a>
+        <a href="./video.html" id="nav-video" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition whitespace-nowrap">🎬 Videos</a>
+        <a href="./live.html" id="nav-live" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition whitespace-nowrap">📱 Live</a>
+        <a href="./making.html" id="nav-making" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition whitespace-nowrap">🧪 Lab</a>
         <a href="../articles/index.html" id="nav-articles" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition whitespace-nowrap">📰 Articles</a>
-        <a href="./index.html?workflow=1" id="nav-workflow" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200/80 transition whitespace-nowrap">🗺️ ワークフロー</a>
+        <a href="./index.html?workflow=1" id="nav-workflow" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200/80 transition whitespace-nowrap">🗺️ Workflow</a>
       </div>
 
       <!-- Center: Mode Switcher Tabs (4 equal columns on mobile, inline on md+) -->
       <div class="order-3 md:order-2 w-full md:w-auto grid grid-cols-4 md:inline-flex items-center rounded-full bg-slate-100/95 p-1 border border-slate-200/80 text-[10px] sm:text-xs font-extrabold gap-0.5" role="tablist">
         <button id="tab-quiz" type="button" role="tab"
                 class="px-1.5 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-sm transition whitespace-nowrap text-center">
-          💘 <span id="lbl-tab-quiz">相性診断</span>
+          💘 <span id="lbl-tab-quiz">Quiz</span>
         </button>
         <button id="tab-novel" type="button" role="tab"
                 class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
-          💬 <span id="lbl-tab-novel">ミニノベル</span>
+          💬 <span id="lbl-tab-novel">Novel</span>
         </button>
         <button id="tab-pair" type="button" role="tab"
                 class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
-          🎀 <span id="lbl-tab-pair">ペア劇場</span>
+          🎀 <span id="lbl-tab-pair">Pairs</span>
         </button>
         <button id="tab-cafe" type="button" role="tab"
                 class="px-1.5 sm:px-3.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 transition whitespace-nowrap text-center">
-          ☕ <span id="lbl-tab-cafe">カフェ会話</span>
+          ☕ <span id="lbl-tab-cafe">Café Chat</span>
         </button>
       </div>
 
@@ -224,12 +224,12 @@
       <div class="order-2 md:order-3 flex flex-wrap sm:flex-nowrap items-center justify-end gap-1 sm:gap-1.5">
         <button id="btn-bgm" type="button"
                 class="px-2 sm:px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-[10px] sm:text-[11px] font-extrabold transition whitespace-nowrap cursor-pointer"
-                title="まったりBGM ON/OFF">
+                title="Toggle Chill BGM">
           🎵 <span id="lbl-bgm">BGM OFF</span>
         </button>
         <button id="btn-se" type="button"
                 class="px-2 sm:px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[10px] sm:text-[11px] font-extrabold transition whitespace-nowrap"
-                title="効果音 ON/OFF">
+                title="Toggle Sound Effects">
           🔊 <span id="lbl-se">SE ON</span>
         </button>
         <div class="inline-flex rounded-full bg-slate-100 p-0.5 border border-slate-200/80 text-[10px] sm:text-[11px] font-bold">
@@ -246,13 +246,13 @@
     <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-4">
       <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
         <a href="../articles/index.html" id="sub-nav-articles" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-amber-50 hover:text-amber-800 border border-slate-200/80 transition whitespace-nowrap">📰 Articles</a>
-        <a href="../game.html" id="nav-ja-page" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-rose-50 hover:text-rose-700 border border-slate-200/80 transition whitespace-nowrap" hreflang="ja">🌐 日本語版 (/)</a>
+        <a href="../game.html" id="nav-ja-page" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-rose-50 hover:text-rose-700 border border-slate-200/80 transition whitespace-nowrap" hreflang="ja">🌐 JP (/)</a>
       </div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-rose-200/70 shadow-sm text-[11px] font-extrabold text-slate-700">
         <span class="text-rose-500">🏆</span>
-        <span id="mini-prog-novel">💬 ノベル 0/10</span>
+        <span id="mini-prog-novel">💬 Novel 0/10</span>
         <span class="text-slate-300">|</span>
-        <span id="mini-prog-pair">🎀 ペア 0/14</span>
+        <span id="mini-prog-pair">🎀 Pairs 0/14</span>
         <span id="mini-prog-crown" class="hidden px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">👑 ALL CLEAR!</span>
       </div>
     </div>
@@ -272,10 +272,10 @@
               🍯 HSGs INTERACTIVE LAB · FREE MINI GAME
             </span>
             <h1 id="quiz-title" class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-tight">
-              Find Your Match!<br />10-Heroine Compatibility Quiz
+              Find Your HSGs Match!<br />10-Heroine Compatibility Quiz
             </h1>
             <p id="quiz-intro-desc" class="text-sm sm:text-base text-white/85 leading-relaxed mt-3.5 max-w-xl">
-              ちょっとした休日の過ごし方や好きなドリンクから、全10人のハニスパガールズ（HSGs）の中であなたにぴったりの相性No.1ヒロインを診断します！結果をそのままおしゃべりノベルやXシェアでも楽しめます！
+              Answer 6 fun questions about your ideal weekend, café order, and charm preferences to discover your #1 match among all 10 Honey &amp; Spice Girls.
             </p>
 
             <!-- Mini Medallion Strip -->
@@ -283,21 +283,21 @@
 
             <!-- Kohane Host Bubble -->
             <div class="mt-5 rounded-2xl bg-black/35 border border-amber-300/30 p-3.5 flex items-center gap-3 max-w-xl">
-              <img src="../assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
+              <img id="img-quiz-host" src="../assets/heroines/thumb_01.webp?v=8" alt="Kohane Hizuki" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0" />
               <div class="text-xs sm:text-sm leading-snug">
-                <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 案内役：緋月</span>
-                <span id="quiz-host-line" class="text-white/95">「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」</span>
+                <span id="quiz-host-name" class="font-extrabold text-amber-300 block text-[11px]">🍯 Host: Kohane Hizuki</span>
+                <span id="quiz-host-line" class="text-white/95">&quot;6 quick questions! ...No pressure, though I'd love to be your #1 match ♡&quot;</span>
               </div>
             </div>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <button id="btn-quiz-start" type="button"
                       class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:brightness-110 text-white font-black text-sm sm:text-base shadow-xl transition transform hover:-translate-y-0.5">
-                <span id="lbl-quiz-start">診断をはじめる（全6問）</span>
+                <span id="lbl-quiz-start">Start Quiz (6 Questions)</span>
               </button>
               <button type="button" onclick="switchMode('novel')"
                       class="px-5 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition">
-                💬 <span id="lbl-jump-novel">先にノベルで遊ぶ</span>
+                💬 <span id="lbl-jump-novel">Play Visual Novel</span>
               </button>
             </div>
           </div>
@@ -306,7 +306,7 @@
           <div class="lg:col-span-5 flex items-end justify-center h-[320px] sm:h-[400px] lg:h-[540px] relative">
             <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                  style="background: radial-gradient(circle, #f43f5e 0%, transparent 72%);"></div>
-            <img src="../assets/heroines/closeup_01.webp?v=8" alt="#01 緋月 恋羽"
+            <img id="img-quiz-intro-hero" src="../assets/heroines/closeup_01.webp?v=8" alt="#01 Kohane Hizuki"
                  class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
           </div>
         </div>
@@ -336,11 +336,11 @@
           <!-- Kohane Reaction Footer -->
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70">
             <div class="flex items-center gap-2.5">
-              <img src="../assets/heroines/thumb_01.webp?v=8" alt="緋月" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
+              <img id="img-quiz-react-host" src="../assets/heroines/thumb_01.webp?v=8" alt="Kohane Hizuki" class="w-9 h-9 rounded-full object-cover border border-rose-300 shrink-0" />
               <p id="quiz-reaction" class="text-xs sm:text-sm font-medium text-slate-600"></p>
             </div>
             <button id="btn-quiz-back" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 transition">
-              ← <span id="lbl-quiz-back">1問もどる</span>
+              ← <span id="lbl-quiz-back">Previous</span>
             </button>
           </div>
         </div>
@@ -358,7 +358,7 @@
                   🎉 YOUR PERFECT MATCH
                 </span>
                 <span id="res-score-pill" class="text-xs font-black px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200">
-                  相性 97%
+                  Match 97%
                 </span>
               </div>
 
@@ -366,7 +366,7 @@
                 <div id="res-medallion" class="w-16 h-16 shrink-0 drop-shadow-xl"></div>
                 <div>
                   <p id="res-no-vol" class="text-xs font-extrabold tracking-wider text-amber-200">#01 · Vol.01</p>
-                  <h2 id="res-name" class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">緋月 恋羽</h2>
+                  <h2 id="res-name" class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Kohane Hizuki</h2>
                   <p id="res-name-en" class="text-xs font-bold tracking-[0.2em] text-white/75 uppercase">KOHANE HIZUKI</p>
                 </div>
               </div>
@@ -377,7 +377,7 @@
               </div>
 
               <div class="rounded-2xl bg-black/35 border border-white/15 p-3.5 mb-4 text-xs sm:text-sm text-white/90 leading-relaxed">
-                <span id="lbl-res-reason" class="font-extrabold text-amber-300 block text-[11px] mb-1">あなたとの相性ポイント</span>
+                <span id="lbl-res-reason" class="font-extrabold text-amber-300 block text-[11px] mb-1">Why You Two Click</span>
                 <span id="res-reason"></span>
               </div>
 
@@ -385,32 +385,32 @@
               <div class="flex flex-wrap gap-2">
                 <button id="btn-res-novel" type="button"
                         class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition cursor-pointer">
-                  💬 <span id="lbl-res-novel">この子とおしゃべりノベルへ</span>
+                  💬 <span id="lbl-res-novel">Chat in Her Mini-Novel</span>
                 </button>
                 <button id="btn-res-voice" type="button" onclick="toggleGameVoice(lastMatch ? lastMatch.top.id : 0)"
                         class="hidden px-4 py-3 rounded-full bg-amber-300/95 hover:bg-amber-200 text-slate-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
-                  <span id="res-voice-icon">🔊</span> <span id="res-voice-lbl">声を聴く</span>
+                  <span id="res-voice-icon">🔊</span> <span id="res-voice-lbl">Play Voice</span>
                 </button>
                 <button id="btn-res-motion-card" type="button" onclick="openMotionReward()"
                         class="px-4 py-3 rounded-full bg-fuchsia-500/85 hover:bg-fuchsia-400 border border-white/25 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
-                  🎬 <span id="lbl-res-motion">動く恋羽カード</span>
+                  🎬 <span id="lbl-res-motion">Kohane Motion Card</span>
                 </button>
                 <button id="btn-res-cafe" type="button"
                         class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-                  ☕ <span id="lbl-res-cafe">カフェ会話へ</span>
+                  ☕ <span id="lbl-res-cafe">Café Chat</span>
                 </button>
                 <a id="btn-res-xshare" href="#" target="_blank" rel="noopener noreferrer"
                    class="px-4 py-3 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/20 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
                   <span>𝕏</span>
-                  <span id="lbl-res-share">結果をXでシェア</span>
+                  <span id="lbl-res-share">Share on X</span>
                 </a>
                 <button id="btn-res-copy" type="button"
                         class="px-3.5 py-3 rounded-full bg-white/[0.12] hover:bg-white/[0.22] border border-white/15 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-                  📋 <span id="lbl-res-copy">コピー</span>
+                  📋 <span id="lbl-res-copy">Copy</span>
                 </button>
                 <button id="btn-res-retry" type="button"
                         class="px-3.5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-bold text-xs sm:text-sm transition cursor-pointer">
-                  🔄 <span id="lbl-res-retry">もう一度診断</span>
+                  🔄 <span id="lbl-res-retry">Retake Quiz</span>
                 </button>
               </div>
             </div>
@@ -419,11 +419,11 @@
             <div class="lg:col-span-6 relative flex items-end justify-center h-[410px] sm:h-[490px] lg:h-[600px]">
               <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                    style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
-              <img id="res-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="診断結果ヒロイン"
+              <img id="res-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="Quiz result heroine"
                    class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
               <button id="btn-res-toggle-view" type="button"
                       class="absolute bottom-3 right-2 z-20 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/25 text-white text-xs font-extrabold backdrop-blur-md transition">
-                👗 <span id="lbl-res-toggle">全身を見る</span>
+                👗 <span id="lbl-res-toggle">Full Body</span>
               </button>
             </div>
           </div>
@@ -431,7 +431,7 @@
 
         <!-- 2nd & 3rd Runner-Ups -->
         <div class="mt-6 glass-card rounded-3xl p-5 sm:p-6">
-          <h3 id="lbl-runner-ups" class="text-sm font-black text-slate-900 mb-3">💗 あなたと相性のいいサブヒロイン（2位・3位）</h3>
+          <h3 id="lbl-runner-ups" class="text-sm font-black text-slate-900 mb-3">💗 Your Close Matches (#2 &amp; #3)</h3>
           <div id="res-runner-ups" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </div>
       </div>
@@ -448,14 +448,14 @@
           <div>
             <span class="text-[11px] font-extrabold tracking-widest uppercase text-rose-500">INTERACTIVE MINI VISUAL NOVEL</span>
             <h1 id="novel-sel-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">
-              💬 おしゃべりミニノベル（全10ヒロイン）
+              💬 Interactive Mini Visual Novel (All 10)
             </h1>
             <p id="novel-sel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              好きなヒロインを選ぶと、特大ビジュアル付きの分岐ミニ会話がはじまります！クリアして全10個のエンブレムを集めよう！
+              Pick any heroine for a branching café chat with jumbo visuals! Collect all 10 cleared emblems!
             </p>
           </div>
           <div class="px-4 py-2 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-black text-amber-800">
-            🏆 <span id="lbl-cleared-count">クリア：0 / 10</span>
+            🏆 <span id="lbl-cleared-count">Cleared: 0 / 10</span>
           </div>
         </div>
 
@@ -472,7 +472,7 @@
             <div class="flex items-center gap-2">
               <button id="btn-novel-list" type="button"
                       class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-xs font-extrabold text-white transition">
-                ← <span id="lbl-novel-list">一覧へ</span>
+                ← <span id="lbl-novel-list">Roster</span>
               </button>
               <span id="novel-scene-pill" class="px-2.5 py-1 rounded-full bg-white/[0.12] border border-white/15 text-[11px] font-bold text-amber-200">
                 SCENE 1 / 3
@@ -483,7 +483,7 @@
             <div class="flex items-center gap-2.5">
               <div class="flex items-center gap-2 bg-black/45 backdrop-blur-md border border-rose-300/30 rounded-full px-3 py-1.5">
                 <span id="novel-heart-icon" class="text-sm leading-none">💖</span>
-                <span id="lbl-tokimeki" class="text-[11px] font-extrabold text-rose-200">ときめき</span>
+                <span id="lbl-tokimeki" class="text-[11px] font-extrabold text-rose-200">Bond</span>
                 <div class="w-20 sm:w-28 h-2 rounded-full bg-white/15 overflow-hidden">
                   <div id="novel-meter-bar" class="h-full rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 transition-all duration-500" style="width: 30%;"></div>
                 </div>
@@ -491,7 +491,7 @@
               </div>
               <button id="btn-novel-view" type="button"
                       class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-[11px] font-extrabold text-white transition">
-                👗 <span id="lbl-novel-view">全身切替</span>
+                👗 <span id="lbl-novel-view">Full Body</span>
               </button>
             </div>
           </div>
@@ -502,7 +502,7 @@
             <div class="order-1 lg:order-2 lg:col-span-6 relative flex items-end justify-center h-[350px] sm:h-[430px] lg:h-[600px]">
               <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                    style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
-              <img id="novel-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="ヒロイン立ち絵"
+              <img id="novel-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="Heroine portrait"
                    class="hero-art relative z-10 max-h-full w-auto object-contain object-bottom rounded-2xl" />
             </div>
 
@@ -516,7 +516,7 @@
                     <span id="novel-hero-no" class="text-xs font-black text-amber-300">#01</span>
                     <span id="novel-scene-title" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/[0.12] border border-white/15 text-white/90"></span>
                   </div>
-                  <h2 id="novel-hero-name" class="text-xl sm:text-2xl font-black text-white leading-tight">緋月 恋羽</h2>
+                  <h2 id="novel-hero-name" class="text-xl sm:text-2xl font-black text-white leading-tight">Kohane Hizuki</h2>
                 </div>
               </div>
 
@@ -524,7 +524,7 @@
               <div id="novel-dialogue-box" class="novel-box rounded-2xl p-4 sm:p-5 cursor-pointer select-none min-h-[120px] flex flex-col justify-between mb-3.5">
                 <p id="novel-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
                 <div id="novel-click-hint" class="text-right text-[10px] font-bold text-amber-300/80 mt-2">
-                  ▼ クリックで全文表示
+                  ▼ Click to reveal line
                 </div>
               </div>
 
@@ -535,25 +535,25 @@
               <div id="novel-ending" class="hidden rounded-2xl bg-gradient-to-br from-amber-500/25 to-rose-600/25 border border-amber-300/45 p-4 sm:p-5 backdrop-blur-md animate-fade-up">
                 <div class="flex items-center gap-2 mb-1.5">
                   <span id="novel-end-badge" class="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">TRUE SWEET END</span>
-                  <span id="novel-end-unlocked" class="text-xs font-extrabold text-amber-200">🏆 エンブレム獲得！</span>
+                  <span id="novel-end-unlocked" class="text-xs font-extrabold text-amber-200">🏆 Emblem Unlocked!</span>
                 </div>
                 <p id="novel-end-summary" class="text-xs sm:text-sm text-white/95 leading-relaxed mb-3.5"></p>
                 <div class="flex flex-wrap gap-2">
                   <a id="btn-novel-xshare" href="#" target="_blank" rel="noopener noreferrer"
                      class="px-4 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition">
-                    𝕏 <span id="lbl-novel-share">クリアをXでシェア</span>
+                    𝕏 <span id="lbl-novel-share">Share on X</span>
                   </a>
                   <button type="button" onclick="openMotionReward()"
                           class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow transition cursor-pointer">
-                    🎬 <span id="lbl-novel-motion">動くご褒美カード</span>
+                    🎬 <span id="lbl-novel-motion">Reward Motion Card</span>
                   </button>
                   <button id="btn-novel-replay" type="button"
                           class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold transition">
-                    🔄 <span id="lbl-novel-replay">もう一度遊ぶ</span>
+                    🔄 <span id="lbl-novel-replay">Replay Story</span>
                   </button>
                   <button id="btn-novel-others" type="button"
                           class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition">
-                    🎀 <span id="lbl-novel-others">他のヒロインを選ぶ</span>
+                    🎀 <span id="lbl-novel-others">Pick Another</span>
                   </button>
                 </div>
               </div>
@@ -574,19 +574,19 @@
           <div>
             <span class="text-[11px] font-extrabold tracking-widest uppercase text-fuchsia-600">DUAL-PORTRAIT PAIR THEATER</span>
             <h1 id="pair-sel-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">
-              🎀 ペア掛け合い劇場（全14ペア）
+              🎀 Pair Theater (All 14 Duos)
             </h1>
             <p id="pair-sel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              可愛いペア相性マップに基づく2人の掛け合いショート劇場！途中の2択でリアクションが分岐します。
+              Dual-portrait mini skits based on our Cute Pair Map! Your choice sparks a unique reply.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-pair-random" type="button"
                     class="px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 text-white text-xs font-black shadow-md transition">
-              🎲 <span id="lbl-pair-random">ランダムで1組あそぶ</span>
+              🎲 <span id="lbl-pair-random">Play Random Pair</span>
             </button>
             <div class="px-4 py-2 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-black text-amber-800">
-              🏆 <span id="lbl-pair-cleared-count">クリア：0 / 14</span>
+              🏆 <span id="lbl-pair-cleared-count">Cleared: 0 / 14</span>
             </div>
           </div>
         </div>
@@ -608,7 +608,7 @@
             <div class="flex items-center gap-2">
               <button id="btn-pair-list" type="button"
                       class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-xs font-extrabold text-white transition">
-                ← <span id="lbl-pair-list">一覧へ</span>
+                ← <span id="lbl-pair-list">Roster</span>
               </button>
               <span id="pair-step-pill" class="px-2.5 py-1 rounded-full bg-white/[0.12] border border-white/15 text-[11px] font-bold text-amber-200">
                 LINE 1 / 4
@@ -629,7 +629,7 @@
           <div class="relative z-10 grid grid-cols-2 items-end gap-2 sm:gap-6 px-2.5 sm:px-8 pt-2 h-[250px] sm:h-[360px] lg:h-[430px]">
             <!-- Left Heroine -->
             <div id="pair-actor-left" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
-              <img id="pair-img-left" src="../assets/heroines/closeup_01.webp?v=8" alt="左ヒロイン"
+              <img id="pair-img-left" src="../assets/heroines/closeup_01.webp?v=8" alt="Left heroine"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl shadow-xl border border-white/20" />
               <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
                 <span id="pair-med-left" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
@@ -638,7 +638,7 @@
             </div>
             <!-- Right Heroine -->
             <div id="pair-actor-right" class="pair-actor listening relative flex items-end justify-center h-full min-w-0">
-              <img id="pair-img-right" src="../assets/heroines/closeup_02.webp?v=8" alt="右ヒロイン"
+              <img id="pair-img-right" src="../assets/heroines/closeup_02.webp?v=8" alt="Right heroine"
                    class="max-h-full w-auto max-w-full object-contain object-bottom rounded-2xl shadow-xl border border-white/20" />
               <div class="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[94%] flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
                 <span id="pair-med-right" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 block"></span>
@@ -652,14 +652,14 @@
             <div class="max-w-4xl mx-auto">
               <!-- Speaker Badge -->
               <div id="pair-speaker-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-t-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm ml-2 shadow">
-                <span id="pair-speaker-name">緋月 恋羽</span>
+                <span id="pair-speaker-name">Kohane Hizuki</span>
               </div>
 
               <!-- Dialogue Box -->
               <div id="pair-dialogue-box" class="novel-box rounded-2xl rounded-tl-sm p-4 sm:p-5 cursor-pointer select-none min-h-[108px] flex flex-col justify-between mb-3.5">
                 <p id="pair-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
                 <div id="pair-click-hint" class="text-right text-[10px] font-bold text-amber-300/80 mt-2">
-                  ▼ クリックで全文表示
+                  ▼ Click to reveal line
                 </div>
               </div>
 
@@ -669,26 +669,26 @@
               <!-- Ending Card -->
               <div id="pair-ending" class="hidden rounded-2xl bg-gradient-to-br from-amber-500/25 to-rose-600/25 border border-amber-300/45 p-4 sm:p-5 backdrop-blur-md animate-fade-up">
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span id="pair-end-badge" class="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">🏆 ペアクリア！</span>
-                  <span id="pair-end-unlocked" class="text-xs font-extrabold text-amber-200">スタンプ獲得</span>
+                  <span id="pair-end-badge" class="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">🏆 PAIR CLEARED!</span>
+                  <span id="pair-end-unlocked" class="text-xs font-extrabold text-amber-200">Stamp Unlocked</span>
                 </div>
                 <p id="pair-end-summary" class="text-xs sm:text-sm text-white/95 leading-relaxed mb-3.5"></p>
                 <div class="flex flex-wrap gap-2">
                   <a id="btn-pair-xshare" href="#" target="_blank" rel="noopener noreferrer"
                      class="px-4 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition">
-                    𝕏 <span id="lbl-pair-share">Xでシェア</span>
+                    𝕏 <span id="lbl-pair-share">Share on X</span>
                   </a>
                   <button id="btn-pair-next" type="button"
                           class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 text-xs font-black transition">
-                    → <span id="lbl-pair-next">次のペアへ</span>
+                    → <span id="lbl-pair-next">Next Pair</span>
                   </button>
                   <button id="btn-pair-replay" type="button"
                           class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-amber-100 text-xs font-extrabold transition">
-                    🔄 <span id="lbl-pair-replay">もう一度見る</span>
+                    🔄 <span id="lbl-pair-replay">Replay</span>
                   </button>
                   <button id="btn-pair-others" type="button"
                           class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition">
-                    🎀 <span id="lbl-pair-others">一覧へもどる</span>
+                    🎀 <span id="lbl-pair-others">Back to List</span>
                   </button>
                 </div>
               </div>
@@ -711,11 +711,11 @@
             <div>
               <span class="text-[10px] font-extrabold tracking-widest uppercase text-amber-300">HSGs COZY CAFÉ CHAT</span>
               <h1 id="cafe-title" class="text-base sm:text-lg font-black text-white leading-tight">
-                ☕ カフェでおしゃべり（立ち絵をタップしてね）
+                ☕ Cozy Café Chat (Tap her portrait!)
               </h1>
             </div>
             <span id="cafe-time-pill" class="px-3 py-1 rounded-full bg-white/[0.12] border border-white/20 text-[11px] font-extrabold text-amber-200">
-              ☀️ いまの挨拶
+              ☀️ Greeting
             </span>
           </div>
           <div id="cafe-hero-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -727,13 +727,13 @@
           <div class="lg:col-span-6 relative flex items-end justify-center h-[300px] sm:h-[410px] lg:h-[540px]">
             <div class="absolute inset-8 rounded-full blur-3xl opacity-45 pointer-events-none"
                  style="background: radial-gradient(circle, var(--hero-main) 0%, transparent 72%);"></div>
-            <button id="btn-cafe-tap-art" type="button" aria-label="立ち絵をタップしておしゃべり"
+            <button id="btn-cafe-tap-art" type="button" aria-label="Tap portrait to chat"
                     class="relative z-10 h-full flex items-end justify-center cursor-pointer focus:outline-none">
-              <img id="cafe-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="カフェのヒロイン"
+              <img id="cafe-main-img" src="../assets/heroines/closeup_01.webp?v=8" alt="Heroine at the café"
                    class="hero-art max-h-full w-auto object-contain object-bottom rounded-2xl select-none" />
             </button>
             <span id="cafe-tap-badge" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] font-extrabold text-amber-200 backdrop-blur-md whitespace-nowrap">
-              タップでおしゃべり
+              Tap to chat
             </span>
           </div>
 
@@ -743,7 +743,7 @@
               <div id="cafe-medallion" class="w-12 h-12 shrink-0 drop-shadow-lg"></div>
               <div>
                 <span id="cafe-hero-no" class="text-xs font-black text-amber-300">#01 · Vol.01</span>
-                <h2 id="cafe-hero-name" class="text-2xl sm:text-3xl font-black text-white leading-tight">緋月 恋羽</h2>
+                <h2 id="cafe-hero-name" class="text-2xl sm:text-3xl font-black text-white leading-tight">Kohane Hizuki</h2>
               </div>
             </div>
 
@@ -751,7 +751,7 @@
             <div class="novel-box rounded-2xl p-4 sm:p-5 min-h-[120px] flex flex-col justify-between mb-4">
               <div>
                 <span id="cafe-mood-tag" class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-2">
-                  ☀️ いまの挨拶
+                  ☀️ Greeting
                 </span>
                 <p id="cafe-dialogue-text" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
               </div>
@@ -759,15 +759,15 @@
                 <div class="flex items-center gap-2">
                   <button id="btn-cafe-voice" type="button" onclick="toggleGameVoice(HEROINES[cafeHeroIdx].id)"
                           class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-[11px] font-black shadow transition cursor-pointer">
-                    <span id="cafe-voice-icon">🔊</span> <span id="cafe-voice-lbl">声を聴く</span>
+                    <span id="cafe-voice-icon">🔊</span> <span id="cafe-voice-lbl">Play Voice</span>
                   </button>
                   <span id="cafe-voice-hint" class="text-[10px] font-bold text-white/55">
-                    🎧 ボイス収録対応データ連動
+                    🎧 Voice-script ready data
                   </span>
                 </div>
                 <button id="btn-cafe-next-random" type="button"
                         class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 cursor-pointer">
-                  ↻ <span id="lbl-cafe-another">もうひとこと</span>
+                  ↻ <span id="lbl-cafe-another">Another line</span>
                 </button>
               </div>
             </div>
@@ -779,11 +779,11 @@
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="btn-cafe-to-novel" type="button"
                       class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 hover:brightness-105 text-slate-950 text-xs font-black shadow-lg transition cursor-pointer">
-                💬 <span id="lbl-cafe-to-novel">この子のミニノベルへ →</span>
+                💬 <span id="lbl-cafe-to-novel">Her Mini-Novel →</span>
               </button>
               <button id="btn-cafe-to-pairs" type="button"
                       class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-extrabold transition cursor-pointer">
-                🎀 <span id="lbl-cafe-to-pairs">この子のペアを見る</span>
+                🎀 <span id="lbl-cafe-to-pairs">See Her Pairs</span>
               </button>
             </div>
           </div>
@@ -825,10 +825,10 @@
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">Starter Sampler &amp; Season 1 Bundle</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
-          <a href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
-          <a href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
-          <a href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
-          <a href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99 · 25% OFF)</a>
+          <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
+          <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
+          <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
+          <a id="store-gumroad-bundle" href="https://honeyspice.gumroad.com/l/weekly-honey-spice-season-1-bundle" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">Gumroad Bundle ($14.99 · 25% OFF)</a>
         </div>
       </div>
     </section>
@@ -836,8 +836,8 @@
     <!-- Footer -->
     <footer class="mt-8 pt-5 border-t border-rose-200/60 text-center pb-6">
       <p id="footer-note" class="text-xs text-slate-500 leading-relaxed">
-        ※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />
-        登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。
+        *All illustrations are AI-generated works (#AIGenerated).<br />
+        All characters are original adult characters (ages 20–24, all-ages content).
       </p>
       <p class="text-xs text-slate-400 mt-1.5 font-medium">&copy; 2026 Honey &amp; Spice (HSGs Interactive Lab)</p>
     </footer>
@@ -848,7 +848,7 @@
        class="hidden fixed inset-0 z-[70] bg-slate-950/[0.88] backdrop-blur-md p-4 items-center justify-center">
     <div class="relative w-full max-w-sm rounded-3xl overflow-hidden bg-slate-900 border border-amber-300/45 shadow-2xl">
       <div class="flex items-center justify-between gap-2 px-4 py-3 bg-black/50 border-b border-white/10">
-        <div class="text-xs font-black text-amber-200">🎬 <span id="reward-modal-title">スペシャル動く恋羽カード</span></div>
+        <div class="text-xs font-black text-amber-200">🎬 <span id="reward-modal-title">Special Kohane Motion Card</span></div>
         <button type="button" onclick="closeMotionReward()"
                 class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold cursor-pointer">✕</button>
       </div>
@@ -861,10 +861,10 @@
       <div class="px-4 py-3 bg-black/60 flex items-center justify-between gap-2 border-t border-white/10">
         <button type="button" onclick="toggleGameVoice(1)"
                 class="px-3.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black cursor-pointer">
-          🔊 <span id="reward-voice-lbl">恋羽の声を聴く</span>
+          🔊 <span id="reward-voice-lbl">Hear Kohane's Voice</span>
         </button>
         <a id="reward-live-link" href="./live.html" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">
-          📱 ライブ待機室へ →
+          📱 Open Live Lounge →
         </a>
       </div>
     </div>
@@ -873,11 +873,11 @@
   <!-- Toast -->
   <div id="toast" role="status" aria-live="polite"
        class="toast-leave fixed bottom-6 left-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-200">
-    コピーしました
+    Copied!
   </div>
 
   <script>
-    const PORTAL_URL = 'https://honeyspise-byte.github.io/';
+    const PORTAL_URL = 'https://honeyspise-byte.github.io/en/';
     const STORAGE_KEY = 'hsgs_cleared_v1';
     const PAIR_STORAGE_KEY = 'hsgs_pairs_cleared_v1';
     const GAME_VOICE_MAP = {
@@ -1943,11 +1943,11 @@
     const COPY = {
       ja: {
         docTitle: 'HSGs ミニゲームラボ｜相性診断クイズ＆おしゃべりミニノベル — Honey & Spice',
-        back: 'Back to Portal',
+        back: 'ポータルへ戻る',
         navVideo: '🎬 動画',
         navLive: '📱 ライブ',
         navMaking: '🧪 ラボ',
-        navArticles: '📰 Articles',
+        navArticles: '📰 記事',
         navEnPage: '🌐 EN (/en/)',
         navWorkflow: '🗺️ ワークフロー',
         tabQuiz: '相性診断',
@@ -1955,7 +1955,7 @@
         tabPair: 'ペア劇場',
         tabCafe: 'カフェ会話',
         quizKicker: '🍯 HSGs INTERACTIVE LAB · FREE MINI GAME',
-        quizTitle: 'Find Your Match!<br />10-Heroine Compatibility Quiz',
+        quizTitle: '運命の推しが見つかる！<br />10ヒロイン相性診断クイズ',
         quizIntroDesc: 'ちょっとした休日の過ごし方や好きなドリンクから、全10人のハニスパガールズ（HSGs）の中であなたにぴったりの相性No.1ヒロインを診断します！結果をそのままおしゃべりノベルやXシェアでも楽しめます！',
         quizHostName: '🍯 案内役：緋月',
         quizHostLine: '「全6問だよ！…えっと、私が1位になってくれたら嬉しいなぁ…なんてね♡」',
@@ -2009,14 +2009,28 @@
         cafeToNovel: 'この子のミニノベルへ →',
         cafeToPairs: 'この子のペアを見る',
         footerNote: '※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。',
-        crossTitle: 'Explore More HSGs Corners &amp; Articles Hub',
-        crossAiBadge: '#AIGenerated · All-Ages Free',
-        crossHomeT: 'Portal &amp; 33 Tracks', crossHomeD: '10 heroines &amp; free audio',
-        crossVideoT: '動画シアター', crossVideoD: 'Short clips &amp; YouTube medleys',
-        crossLiveT: 'ライブ待機室', crossLiveD: 'Gen 1 loops &amp; focus timer',
-        crossMakingT: 'AI制作ラボ', crossMakingD: 'Tests &amp; blind QA archive',
-        crossArtT: '公式記事書庫', crossArtD: 'Making logs &amp; glossary',
+        crossTitle: 'ハニスパの他のコーナー・公式記事書庫へ',
+        crossAiBadge: '#AI生成 · 全年齢無料案内',
+        crossHomeT: '公式トップ＆楽曲33曲', crossHomeD: '10ヒロイン図鑑・無料試聴',
+        crossVideoT: '動画シアター', crossVideoD: 'ショート動画・YouTubeメドレー',
+        crossLiveT: 'ライブ待機室', crossLiveD: '1期生ループ映像・作業タイマー',
+        crossMakingT: 'AI制作ラボ', crossMakingD: '検証比較・独立検品の記録',
+        crossArtT: '公式記事書庫', crossArtD: '制作メモ・辞典アーカイブ',
         storeStripLabel: '入門サンプラー・まとめ割',
+        storeBoothSampler: 'BOOTH 無料サンプラー (¥0)',
+        storeBoothBundle: 'BOOTH 第1期4巻 (¥900・25%OFF)',
+        storeGumroadSampler: 'Gumroad サンプラー ($0+)',
+        storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
+        bgmTitle: 'まったりBGM ON/OFF',
+        seTitle: '効果音 ON/OFF',
+        altKohane: '緋月 恋羽',
+        altQuizIntro: '#01 緋月 恋羽',
+        altResHero: '診断結果ヒロイン',
+        altNovelHero: 'ヒロイン立ち絵',
+        altPairLeft: '左ヒロイン',
+        altPairRight: '右ヒロイン',
+        ariaCafeTap: '立ち絵をタップしておしゃべり',
+        altCafeHero: 'カフェのヒロイン',
         copiedToast: 'シェア用テキストをコピーしました！',
         matchWord: '相性',
         rank2: '2位', rank3: '3位'
@@ -2097,6 +2111,20 @@
         crossMakingT: 'AI Making Lab', crossMakingD: 'Tests & blind QA archive',
         crossArtT: 'Articles Hub', crossArtD: 'Making logs & glossary',
         storeStripLabel: 'Starter Sampler & Season 1 Bundle',
+        storeBoothSampler: 'BOOTH Free Sampler (¥0)',
+        storeBoothBundle: 'BOOTH Season 1 (¥900 · 25% OFF)',
+        storeGumroadSampler: 'Gumroad Sampler ($0+)',
+        storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
+        bgmTitle: 'Toggle Chill BGM',
+        seTitle: 'Toggle Sound Effects',
+        altKohane: 'Kohane Hizuki',
+        altQuizIntro: '#01 Kohane Hizuki',
+        altResHero: 'Quiz result heroine',
+        altNovelHero: 'Heroine portrait',
+        altPairLeft: 'Left heroine',
+        altPairRight: 'Right heroine',
+        ariaCafeTap: 'Tap portrait to chat',
+        altCafeHero: 'Heroine at the café',
         copiedToast: 'Share text copied!',
         matchWord: 'Match',
         rank2: '#2', rank3: '#3'
@@ -2684,7 +2712,8 @@
        ========================================================================= */
     function renderIntroMedallions() {
       const wrap = document.getElementById('quiz-intro-medallions');
-      wrap.innerHTML = HEROINES.map(h => `<div class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-md" title="${h.nameJa}">${emblemSvg(h, 'intro')}</div>`).join('');
+      const isJa = currentLang === 'ja';
+      wrap.innerHTML = HEROINES.map(h => `<div class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-md" title="${isJa ? h.nameJa : h.nameEn}">${emblemSvg(h, 'intro')}</div>`).join('');
     }
 
     function startQuiz() {
@@ -2778,13 +2807,13 @@
 
       const img = document.getElementById('res-main-img');
       img.src = `../assets/heroines/${resViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=8`;
-      img.alt = h.nameJa;
+      img.alt = isJa ? h.nameJa : h.nameEn;
       document.getElementById('lbl-res-toggle').textContent = resViewMode === 'closeup' ? t.resToFull : t.resToClose;
 
       const shareText = isJa
         ? `🍯 HSGs 10ヒロイン相性診断の結果…\n私の運命の推しは【${h.no} ${h.nameJa}】（相性${lastMatch.topPct}%）でした！\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=quiz`
-        : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)!\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=quiz`;
-      document.getElementById('btn-res-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        : `🍯 My HSGs 10-Heroine Quiz Match is...\n【${h.no} ${h.nameEn}】(${lastMatch.topPct}% Match)!\n\nPlay free here 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=quiz`;
+      document.getElementById('btn-res-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
       document.getElementById('btn-res-copy').onclick = () => copyText(shareText);
       syncGameVoiceButtons();
 
@@ -2796,7 +2825,7 @@
       ].map(([rankLbl, rh, pct]) => `
         <button type="button" onclick="openNovelForHero(${rh.id - 1})"
                 class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200/80 hover:border-rose-300 flex items-center gap-3 transition">
-          <img src="../assets/heroines/thumb_${rh.pad}.webp?v=8" alt="${rh.nameJa}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
+          <img src="../assets/heroines/thumb_${rh.pad}.webp?v=8" alt="${isJa ? rh.nameJa : rh.nameEn}" class="w-14 h-14 rounded-xl object-cover border border-white shadow shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${rankLbl}</span>
@@ -2833,7 +2862,7 @@
                 <span class="text-xs font-black text-slate-900">${h.no}</span>
               </div>
               <div class="rounded-xl overflow-hidden aspect-[4/5] bg-slate-100 mb-2">
-                <img src="../assets/heroines/closeup_${h.pad}.webp?v=8" alt="${h.nameJa}" loading="lazy"
+                <img src="../assets/heroines/closeup_${h.pad}.webp?v=8" alt="${isJa ? h.nameJa : h.nameEn}" loading="lazy"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />
               </div>
               <div class="font-black text-sm text-slate-900">${isJa ? h.nameJa : h.nameEn}</div>
@@ -2878,7 +2907,7 @@
 
       const img = document.getElementById('novel-main-img');
       img.src = `../assets/heroines/${novelViewMode === 'closeup' ? 'closeup' : 'full'}_${h.pad}.webp?v=8`;
-      img.alt = h.nameJa;
+      img.alt = isJa ? h.nameJa : h.nameEn;
       document.getElementById('lbl-novel-view').textContent = novelViewMode === 'closeup' ? t.novelViewFull : t.novelViewClose;
     }
 
@@ -2977,8 +3006,8 @@
         document.getElementById('novel-end-summary').textContent = isJa ? sc.endJa : sc.endEn;
         const shareText = isJa
           ? `💬 HSGs おしゃべりミニノベル\n【${h.no} ${h.nameJa}】編クリア！（ときめき度 ${novelMeter}%）🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=novel`
-          : `💬 Cleared【${h.no} ${h.nameEn}】in the HSGs Mini Visual Novel! (${novelMeter}% Bond) 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=novel`;
-        document.getElementById('btn-novel-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+          : `💬 Cleared【${h.no} ${h.nameEn}】in the HSGs Mini Visual Novel! (${novelMeter}% Bond) 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=novel`;
+        document.getElementById('btn-novel-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
         playChime('win');
       }
     }
@@ -3023,8 +3052,8 @@
               </div>
               <div class="flex items-center gap-2 mb-2">
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <img src="../assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${ha.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
-                  <img src="../assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${hb.nameJa}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="../assets/heroines/thumb_${ha.pad}.webp?v=8" alt="${isJa ? ha.nameJa : ha.nameEn}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
+                  <img src="../assets/heroines/thumb_${hb.pad}.webp?v=8" alt="${isJa ? hb.nameJa : hb.nameEn}" class="w-11 h-11 rounded-full object-cover object-center border-2 border-white shadow-sm" />
                 </div>
                 <div class="min-w-0">
                   <div class="font-black text-[15px] sm:text-base text-slate-900 leading-snug group-hover:text-rose-600 transition">${isJa ? p.nameJa : p.nameEn}</div>
@@ -3077,12 +3106,12 @@
       document.getElementById('pair-combo-title').textContent = isJa ? p.nameJa : p.nameEn;
 
       document.getElementById('pair-img-left').src = `../assets/heroines/closeup_${ha.pad}.webp?v=8`;
-      document.getElementById('pair-img-left').alt = ha.nameJa;
+      document.getElementById('pair-img-left').alt = isJa ? ha.nameJa : ha.nameEn;
       document.getElementById('pair-med-left').innerHTML = emblemSvg(ha, 'pl');
       document.getElementById('pair-name-left').textContent = isJa ? ha.nameJa : ha.surnameEn;
 
       document.getElementById('pair-img-right').src = `../assets/heroines/closeup_${hb.pad}.webp?v=8`;
-      document.getElementById('pair-img-right').alt = hb.nameJa;
+      document.getElementById('pair-img-right').alt = isJa ? hb.nameJa : hb.nameEn;
       document.getElementById('pair-med-right').innerHTML = emblemSvg(hb, 'pr');
       document.getElementById('pair-name-right').textContent = isJa ? hb.nameJa : hb.surnameEn;
     }
@@ -3222,8 +3251,8 @@
       document.getElementById('pair-end-summary').textContent = isJa ? p.endJa : p.endEn;
       const shareText = isJa
         ? `🎀 HSGs ペア掛け合い劇場\n【PAIR ${String(p.num).padStart(2, '0')}：${p.nameJa}】（${ha.surnameJa}×${hb.surnameJa}）クリア！🏆\n\n無料で遊べるよ👇\n#ハニスパGirls #ハニースパイス #AI生成\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`
-        : `🎀 Cleared【PAIR ${String(p.num).padStart(2, '0')}: ${p.nameEn}】in HSGs Pair Theater! 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIart\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`;
-      document.getElementById('btn-pair-xshare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        : `🎀 Cleared【PAIR ${String(p.num).padStart(2, '0')}: ${p.nameEn}】in HSGs Pair Theater! 🏆\n\nPlay free 👇\n#HoneyAndSpice #HSGs #AIGenerated\n${PORTAL_URL}game.html?mode=pair&pair=${p.num}`;
+      document.getElementById('btn-pair-xshare').href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
       playChime('win');
     }
 
@@ -3283,7 +3312,7 @@
           const active = idx === cafeHeroIdx;
           return `<button type="button" onclick="selectCafeHero(${idx})"
                           class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition cursor-pointer ${active ? 'bg-white text-slate-900 border-amber-300 shadow-md' : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'}">
-            <img src="../assets/heroines/thumb_${item.pad}.webp?v=8" alt="${item.nameJa}" class="w-6 h-6 rounded-full object-cover object-center" />
+            <img src="../assets/heroines/thumb_${item.pad}.webp?v=8" alt="${isJa ? item.nameJa : item.nameEn}" class="w-6 h-6 rounded-full object-cover object-center" />
             <span class="text-[11px] font-extrabold whitespace-nowrap">${isJa ? item.surnameJa : item.surnameEn}</span>
           </button>`;
         }).join('');
@@ -3292,7 +3321,7 @@
       const img = document.getElementById('cafe-main-img');
       if (img) {
         img.src = `../assets/heroines/closeup_${h.pad}.webp?v=8`;
-        img.alt = h.nameJa;
+        img.alt = isJa ? h.nameJa : h.nameEn;
         if (bounce) {
           img.classList.remove('cafe-bounce');
           void img.offsetWidth;
@@ -3435,9 +3464,36 @@
         ['cross-live-t', 'crossLiveT'], ['cross-live-d', 'crossLiveD'],
         ['cross-making-t', 'crossMakingT'], ['cross-making-d', 'crossMakingD'],
         ['cross-art-t', 'crossArtT'], ['cross-art-d', 'crossArtD'],
-        ['store-strip-label', 'storeStripLabel']
+        ['store-strip-label', 'storeStripLabel'],
+        ['store-booth-sampler', 'storeBoothSampler'],
+        ['store-booth-bundle', 'storeBoothBundle'],
+        ['store-gumroad-sampler', 'storeGumroadSampler'],
+        ['store-gumroad-bundle', 'storeGumroadBundle']
       ];
       gPairs.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = t[key]; });
+      const bgmBtn = document.getElementById('btn-bgm');
+      if (bgmBtn) bgmBtn.title = t.bgmTitle;
+      const seBtn = document.getElementById('btn-se');
+      if (seBtn) seBtn.title = t.seTitle;
+      const qHost = document.getElementById('img-quiz-host');
+      if (qHost) qHost.alt = t.altKohane;
+      const qIntroH = document.getElementById('img-quiz-intro-hero');
+      if (qIntroH) qIntroH.alt = t.altQuizIntro;
+      const qReactH = document.getElementById('img-quiz-react-host');
+      if (qReactH) qReactH.alt = t.altKohane;
+      const resImgEl = document.getElementById('res-main-img');
+      if (resImgEl && !lastMatch) resImgEl.alt = t.altResHero;
+      const novImgEl = document.getElementById('novel-main-img');
+      if (novImgEl) novImgEl.alt = t.altNovelHero;
+      const pLeftEl = document.getElementById('pair-img-left');
+      if (pLeftEl) pLeftEl.alt = t.altPairLeft;
+      const pRightEl = document.getElementById('pair-img-right');
+      if (pRightEl) pRightEl.alt = t.altPairRight;
+      const cafeBtn = document.getElementById('btn-cafe-tap-art');
+      if (cafeBtn) cafeBtn.setAttribute('aria-label', t.ariaCafeTap);
+      const cafeImgEl = document.getElementById('cafe-main-img');
+      if (cafeImgEl) cafeImgEl.alt = t.altCafeHero;
+      renderIntroMedallions();
 
       const btnJa = document.getElementById('btn-ja');
       const btnEn = document.getElementById('btn-en');
