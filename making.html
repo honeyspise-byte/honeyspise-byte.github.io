@@ -64,11 +64,12 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <link rel="stylesheet" href="./assets/hsgs-design-system.css?v=21" />
 </head>
-<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+<body class="hsgs-editorial text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
 
   <!-- Common Top Bar -->
-  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/80 backdrop-blur-md">
+  <header class="hsgs-topbar sticky top-0 z-40 border-b border-rose-200/60 bg-white/80 backdrop-blur-md">
     <div class="max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <a href="./index.html" class="order-1 shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold text-xs text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 px-3 py-1.5 rounded-full transition">
         🍯 <span id="lbl-home">ポータル</span>
@@ -254,7 +255,7 @@
         <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全28商品・日英24冊公開済・全33曲・オフショット30枚）</span>
+          <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全28商品・日英24冊公開済・Flow Music全16リスト・オフショット30枚）</span>
           <span class="font-extrabold text-amber-300 whitespace-nowrap">🔍 <span id="zoom-lbl-3">高画質で拡大</span></span>
         </div>
       </div>
@@ -311,7 +312,7 @@
         </div>
         <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200/80 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
       </div>
-      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">入門サンプラー・まとめ割＆公式記事書庫</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
@@ -533,6 +534,17 @@
 
     const EVOLUTION_LOGS = [
       {
+        date: '2026-12-29', cat: 'site',
+        badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
+        badgeCls: 'bg-amber-100 text-amber-900',
+        titleJa: '全81ページ横断ビジュアル進化 v2.1 ＆ EX-01 Vee 全10曲・Flow Music全16リスト導線統一',
+        titleEn: 'Site-Wide Visual Evolution v2.1 (81 Pages) & EX-01 Vee / 16 Flow Music Playlists',
+        descJa: '共通デザインCSS（hsgs-design-system.css）と記事書庫CSSを刷新し、トップ・Vee日英・ゲーム・ライブ・制作ラボ・動画・全記事の見た目と操作性を統一。EX-01 Vee（26歳・特別客演）の英語ソウル10曲アルバム公開と全16プレイリスト無料導線を全ページへ配備しました。',
+        descEn: 'Rolled out unified design tokens (hsgs-design-system.css) and refreshed article hub styles across all 81 pages, integrating EX-01 Vee (age 26, special guest ambassador) and direct free streaming links for all 16 Flow Music playlists.',
+        tipJa: '学び：共通CSSへ集約すると、全ページの質感・フォーカス枠・動き抑制を一貫して軽量に保てる。',
+        tipEn: 'Takeaway: Centralizing design tokens keeps contrast, focus rings, and motion restraint consistent across every page.'
+      },
+      {
         date: '2026-12-28', cat: 'site',
         badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
         badgeCls: 'bg-indigo-100 text-indigo-800',
@@ -738,7 +750,7 @@
         sec4Desc: '制作担当と検品担当を切り分け、作り手の思い込みを渡さずに別モデルの3人チームが同時チェックする安全運用体制です。',
         teamBuildTitle: '🛠️ 作る側の省エネ4役',
         teamQaTitle: '🔍 独立ブラインド検品3人組＋学び監視役',
-        roadmapCap: `ハニースパイス ワークフロー＆ロードマップ（全${SITE_STATS.productsLive}商品・日英${SITE_STATS.booksLive}冊公開済・全${SITE_STATS.tracksTotal}曲・オフショット${SITE_STATS.offshotsTotal}枚）`,
+        roadmapCap: `ハニースパイス ワークフロー＆ロードマップ（全${SITE_STATS.productsLive}商品・日英${SITE_STATS.booksLive}冊公開済・Flow Music全16リスト・オフショット${SITE_STATS.offshotsTotal}枚）`,
         sec5Title: '最新＆面白い発見・進化タイムライン',
         sec5Desc: '制作中に見つけた工夫・失敗からの学び・自動化の進化記録を、あとで見返せるように時系列でまとめています。',
         sec6Title: '公式 制作記アーカイブ（記事書庫 ＆ note）',
@@ -756,11 +768,12 @@
         storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
         storeArticlesHub: '公式記事書庫',
         crossCards: [
-          { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '🎵', title: '音楽だけ聴く（全16リスト）', desc: 'Flow Music 無料で作業用BGM再生', href: 'https://www.flowmusic.app/haneyspise', ext: true, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '🎤', title: 'EX-01 Vee（10曲公開中）', desc: '特別客演・英語ソウル全10曲', href: './vee.html', ext: false, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
           { icon: '𝕏', title: '公式X (@haneyspise)', desc: '毎日の4コマ＆制作メモ無料公開', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
           { icon: '✍️', title: '公式 note 制作記', desc: 'AI創作の裏話と検証レポート', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
-          { icon: '📚', title: '応援アーカイブ', desc: 'BOOTH 50P写真集（全11巻公開中）', href: 'https://honey-spice.booth.pm/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+          { icon: '📚', title: '応援アーカイブ', desc: 'BOOTH 50P写真集（全12巻公開中）', href: 'https://honey-spice.booth.pm/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
         ],
         footer: '※掲載・保管しているイラスト・動画はすべてAI技術で制作したAI生成作品です（#AI生成）。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。'
       },
@@ -782,7 +795,7 @@
         sec4Desc: 'Builders and reviewers are strictly separated: three independent reviewers inspect layout, safety/visuals, and code/canon in parallel without seeing builder self-scores.',
         teamBuildTitle: '🛠️ Lean 4-Role Build Team',
         teamQaTitle: '🔍 Independent 3-Person Blind QA + Monitor',
-        roadmapCap: `Honey & Spice Workflow & Roadmap (${SITE_STATS.productsLive} Store Items · ${SITE_STATS.booksLive} Books Live · ${SITE_STATS.tracksTotal} Tracks · ${SITE_STATS.offshotsTotal} Offshots)`,
+        roadmapCap: `Honey & Spice Workflow & Roadmap (${SITE_STATS.productsLive} Store Items · ${SITE_STATS.booksLive} Books Live · 16 Flow Music Playlists · ${SITE_STATS.offshotsTotal} Offshots)`,
         sec5Title: 'Latest Finds & Evolution Timeline',
         sec5Desc: 'A living archive of practical tips, lessons from mistakes, and automation upgrades you can browse anytime.',
         sec6Title: 'Official Articles Hub & note Devlog Archive',
@@ -791,7 +804,7 @@
         zoom: 'Zoom HD',
         altLineup: 'All 10 heroines height and turnaround poster',
         altRoadmap: 'Honey & Spice project workflow and roadmap slide',
-        crossTitle: '🍯 Jump to Official 33-Track Music, Free Games & Archives',
+        crossTitle: '🍯 Jump to Free Music, Games & Archives',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
         storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
         storeBoothSampler: 'BOOTH Free Sampler (¥0)',
@@ -800,11 +813,12 @@
         storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
         storeArticlesHub: 'Articles Hub',
         crossCards: [
-          { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '🎵', title: 'Music Only (16 Playlists)', desc: 'Free Flow Music streaming hub', href: 'https://www.flowmusic.app/haneyspise', ext: true, cls: 'bg-amber-50/80 border-amber-200/80 hover:bg-amber-100/80' },
+          { icon: '🎤', title: 'EX-01 Vee (10 Tracks)', desc: 'Guest ambassador English soul', href: './vee.html', ext: false, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false, cls: 'bg-rose-50/80 border-rose-200/80 hover:bg-rose-100/80' },
           { icon: '𝕏', title: 'Official X (@haneyspise)', desc: 'Daily free 4-koma & AI tips', href: 'https://x.com/haneyspise', ext: true, cls: 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/80' },
           { icon: '✍️', title: 'Official note Logs', desc: 'Behind-the-scenes AI reports', href: 'https://note.com/haneyspise', ext: true, cls: 'bg-emerald-50/80 border-emerald-200/80 hover:bg-emerald-100/80' },
-          { icon: '📚', title: 'Support Archive', desc: 'Gumroad 50P Digital Artbooks (11 Vols)', href: 'https://honeyspice.gumroad.com/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
+          { icon: '📚', title: 'Support Archive', desc: 'Gumroad 50P Digital Artbooks (12 Vols)', href: 'https://honeyspice.gumroad.com/', ext: true, cls: 'bg-purple-50/80 border-purple-200/80 hover:bg-purple-100/80' }
         ],
         footer: '*All illustrations and videos are AI-generated works (#AIGenerated).<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).'
       }

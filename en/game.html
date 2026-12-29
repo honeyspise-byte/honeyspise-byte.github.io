@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HSGs Mini-Game Lab | Compatibility Quiz &amp; Visual Novel — Honey &amp; Spice</title>
-  <meta name="description" content="Play 4 free browser mini-games with all 10 Honey &amp; Spice (HSGs) original adult heroines (ages 20–24): Compatibility Quiz, Branching Visual Novel, 14-Pair Theater, and Café Chat. #AIGenerated #AI生成 · All-ages." />
+  <meta name="description" content="Play 4 free browser mini-games with all 10 Honey &amp; Spice (HSGs) original adult heroines (ages 20–24): Compatibility Quiz, Branching Visual Novel, 14-Pair Theater, and Café Chat. #AIGenerated · All-ages." />
   <link rel="canonical" href="https://honeyspise-byte.github.io/en/game.html" />
   <link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/game.html" />
   <link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/game.html" />
@@ -15,7 +15,7 @@
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:site_name" content="Honey &amp; Spice | HSGs" />
   <meta property="og:title" content="HSGs Mini-Game Lab | 10-Heroine Quiz, Visual Novel &amp; 14-Pair Theater" />
-  <meta property="og:description" content="Play 4 free browser mini-games with all 10 HSGs heroines: Compatibility Quiz, Branching Mini-Novel, 14-Pair Skits &amp; Tap Café Chat. #AIGenerated #AI生成 · All-ages." />
+  <meta property="og:description" content="Play 4 free browser mini-games with all 10 HSGs heroines: Compatibility Quiz, Branching Mini-Novel, 14-Pair Skits &amp; Tap Café Chat. #AIGenerated · All-ages." />
   <meta property="og:url" content="https://honeyspise-byte.github.io/en/game.html" />
   <meta property="og:image" content="https://honeyspise-byte.github.io/assets/ogp_card_en.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@haneyspise" />
   <meta name="twitter:title" content="HSGs Mini-Game Lab | 10-Heroine Quiz &amp; Visual Novel" />
-  <meta name="twitter:description" content="Free browser mini-games with all 10 original adult Honey &amp; Spice (HSGs) heroines. #AIGenerated #AI生成 · All-ages." />
+  <meta name="twitter:description" content="Free browser mini-games with all 10 original adult Honey &amp; Spice (HSGs) heroines. #AIGenerated · All-ages." />
   <meta name="twitter:image" content="https://honeyspise-byte.github.io/assets/ogp_card_en.jpg" />
   <script type="application/ld+json">
   [
@@ -180,11 +180,12 @@
     .toast-enter { opacity: 1; transform: translate(-50%, 0); }
     .toast-leave { opacity: 0; transform: translate(-50%, 10px); pointer-events: none; }
   </style>
+  <link rel="stylesheet" href="../assets/hsgs-design-system.css?v=21" />
 </head>
-<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+<body class="hsgs-editorial text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
 
   <!-- Sticky Top Bar: 2 clean rows on mobile (no tab clipping!), 1 row on md+ -->
-  <header class="sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
+  <header class="hsgs-topbar sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
     <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <!-- Left: Back to Portal + New Pages -->
       <div class="order-1 flex items-center gap-1.5">
@@ -800,9 +801,9 @@
         </div>
         <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 whitespace-nowrap">#AIGenerated · All-Ages Free</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
         <a href="./index.html" class="rounded-2xl bg-amber-50/80 hover:bg-amber-100/80 p-3.5 transition block min-w-0">
-          <div id="cross-home-t" class="font-black text-slate-900 truncate">Portal &amp; 33 Tracks</div>
+          <div id="cross-home-t" class="font-black text-slate-900 truncate">Portal &amp; Free Music</div>
           <p id="cross-home-d" class="text-[11px] text-slate-600 leading-snug mt-0.5">10 heroines &amp; free audio</p>
         </a>
         <a href="./video.html" class="rounded-2xl bg-rose-50/80 hover:bg-rose-100/80 p-3.5 transition block min-w-0">
@@ -811,7 +812,7 @@
         </a>
         <a href="./live.html" class="rounded-2xl bg-slate-50/90 hover:bg-slate-100/90 p-3.5 transition block min-w-0">
           <div id="cross-live-t" class="font-black text-slate-900 truncate">Live Lounge</div>
-          <p id="cross-live-d" class="text-[11px] text-slate-600 leading-snug mt-0.5">Gen 1 loops &amp; focus timer</p>
+          <p id="cross-live-d" class="text-[11px] text-slate-600 leading-snug mt-0.5">8 heroine loops &amp; focus timer</p>
         </a>
         <a href="./making.html" class="rounded-2xl bg-sky-50/80 hover:bg-sky-100/80 p-3.5 transition block min-w-0">
           <div id="cross-making-t" class="font-black text-slate-900 truncate">AI Making Lab</div>
@@ -821,10 +822,16 @@
           <div id="cross-art-t" class="font-black text-slate-900 truncate">Articles Hub</div>
           <p id="cross-art-d" class="text-[11px] text-slate-600 leading-snug mt-0.5">Making logs &amp; glossary</p>
         </a>
+        <a href="https://www.flowmusic.app/haneyspise" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-100 p-3.5 transition block min-w-0">
+          <div class="font-black truncate">Music Only (16 Playlists)</div>
+          <p class="text-[11px] text-amber-100/80 leading-snug mt-0.5">Free Flow Music hub</p>
+        </a>
       </div>
       <div class="mt-4 pt-3.5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-slate-600">Starter Sampler &amp; Season 1 Bundle</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
+          <a href="https://www.flowmusic.app/haneyspise" target="_blank" rel="noopener noreferrer" class="text-amber-700 hover:underline">Music Only (Flow Music · 16 Lists)</a>
+          <a href="./vee.html" class="text-slate-700 hover:underline">EX-01 Vee (10 Tracks Live)</a>
           <a id="store-booth-sampler" href="https://honey-spice.booth.pm/items/9542753" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">BOOTH Free Sampler (¥0)</a>
           <a id="store-booth-bundle" href="https://honey-spice.booth.pm/items/9542811" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline tabular-nums">BOOTH Season 1 (¥900 · 25% OFF)</a>
           <a id="store-gumroad-sampler" href="https://honeyspice.gumroad.com/l/hsgs-free-starter-sampler" target="_blank" rel="noopener noreferrer" class="text-emerald-800 hover:underline tabular-nums">Gumroad Sampler ($0+)</a>
@@ -2011,9 +2018,9 @@
         footerNote: '※掲載しているイラストはすべてAI技術で制作したAI生成作品です。<br />登場キャラクターはすべてオリジナル・成人キャラクター設定（20〜24歳設定・全年齢向け）です。',
         crossTitle: 'ハニスパの他のコーナー・公式記事書庫へ',
         crossAiBadge: '#AI生成 · 全年齢無料案内',
-        crossHomeT: '公式トップ＆楽曲33曲', crossHomeD: '10ヒロイン図鑑・無料試聴',
+        crossHomeT: '公式トップ＆無料音楽', crossHomeD: '10ヒロイン図鑑・無料試聴',
         crossVideoT: '動画シアター', crossVideoD: 'ショート動画・YouTubeメドレー',
-        crossLiveT: 'ライブ待機室', crossLiveD: '1期生ループ映像・作業タイマー',
+        crossLiveT: 'ライブ待機室', crossLiveD: '8名ループ映像・作業タイマー',
         crossMakingT: 'AI制作ラボ', crossMakingD: '検証比較・独立検品の記録',
         crossArtT: '公式記事書庫', crossArtD: '制作メモ・辞典アーカイブ',
         storeStripLabel: '入門サンプラー・まとめ割',
@@ -2105,9 +2112,9 @@
         footerNote: '*All illustrations are AI-generated works.<br />All characters are original adult characters (ages 20–24 in lore, all-ages content).',
         crossTitle: 'Explore More HSGs Corners & Articles Hub',
         crossAiBadge: '#AIGenerated · All-Ages Free',
-        crossHomeT: 'Portal & 33 Tracks', crossHomeD: '10 heroines & free audio',
+        crossHomeT: 'Portal & Free Music', crossHomeD: '10 heroines & free audio',
         crossVideoT: 'Video Theater', crossVideoD: 'Short clips & YouTube medleys',
-        crossLiveT: 'Live Lounge', crossLiveD: 'Gen 1 loops & focus timer',
+        crossLiveT: 'Live Lounge', crossLiveD: '8 heroine loops & focus timer',
         crossMakingT: 'AI Making Lab', crossMakingD: 'Tests & blind QA archive',
         crossArtT: 'Articles Hub', crossArtD: 'Making logs & glossary',
         storeStripLabel: 'Starter Sampler & Season 1 Bundle',

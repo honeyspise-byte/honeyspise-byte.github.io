@@ -129,8 +129,9 @@
     }
     body.immersive #btn-exit-immersive { display: inline-flex !important; }
   </style>
+  <link rel="stylesheet" href="./assets/hsgs-design-system.css?v=21" />
 </head>
-<body class="text-white antialiased selection:bg-amber-300 selection:text-slate-950">
+<body class="hsgs-lounge text-white antialiased selection:bg-amber-300 selection:text-slate-950">
 
   <!-- Hidden Preload-None Audio Elements (Zero Autoplay / Zero Initial Audio Fetch) -->
   <audio id="live-bgm-audio" preload="none" controlsList="nodownload" class="hidden"></audio>
@@ -143,7 +144,7 @@
   </button>
 
   <!-- Common Top Bar (Dark Glass) -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/35 backdrop-blur-md">
+  <header class="hsgs-topbar-dark sticky top-0 z-40 border-b border-white/10 bg-black/35 backdrop-blur-md">
     <div class="max-w-[1280px] mx-auto px-3.5 sm:px-6 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <a href="./index.html" class="order-1 shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold text-xs text-amber-200 bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-full transition">
         🍯 <span id="lbl-home">ポータル</span>
@@ -370,7 +371,7 @@
         </div>
         <span id="cross-ai-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-amber-200 border border-white/20 whitespace-nowrap">#AI生成 · 全年齢無料案内</span>
       </div>
-      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div id="cross-nav-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       <div class="mt-4 pt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="store-strip-label" class="font-bold text-white/80">入門サンプラー・まとめ割＆公式記事書庫</span>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold">
@@ -732,7 +733,8 @@
         storeGumroadBundle: 'Gumroad 第1期4巻 ($14.99・25%OFF)',
         storeArticlesHub: '公式記事書庫',
         crossCards: [
-          { icon: '🎵', title: '公式テーマ曲33曲', desc: '10人×3種＋全員合唱を無料試聴', href: './index.html#music-section', ext: false },
+          { icon: '🎵', title: '音楽だけ聴く（全16リスト）', desc: 'Flow Music 無料で作業用BGM再生', href: 'https://www.flowmusic.app/haneyspise', ext: true },
+          { icon: '🎤', title: 'EX-01 Vee（10曲公開中）', desc: '特別客演・英語ソウル全10曲', href: './vee.html', ext: false },
           { icon: '💬', title: '無料ミニノベル', desc: '全10ヒロインとおしゃべり体験', href: './game.html?mode=novel', ext: false },
           { icon: '𝕏', title: '公式X (@haneyspise)', desc: '毎日の4コマ＆制作メモ無料公開', href: 'https://x.com/haneyspise', ext: true },
           { icon: '✍️', title: '公式 note 制作記', desc: 'AI創作の裏話と検証レポート', href: 'https://note.com/haneyspise', ext: true },
@@ -774,9 +776,9 @@
           ? `Play chime & ${h.shortEn}'s voice cheer when timer finishes`
           : `Play chime when timer finishes (${h.shortEn}'s voice soon)`,
         upcomingTitle: '🎬 Final 2 Loops (#08 Momoka & #10 Airi) Coming Soon',
-        upcomingDesc: 'Each member joins the Live Lounge after passing final review. Meet all 10 right now in the portal showcase & 33-track player.',
+        upcomingDesc: 'Each member joins the Live Lounge after passing final review. Meet all 10 right now in the portal showcase & free music player.',
         upcomingPortalLink: '🎀 Meet All 10 →',
-        crossTitle: '🍯 Take a break with Official 33-Track Music, Free Games & Devlogs',
+        crossTitle: '🍯 Take a break with Free Music, Games & Devlogs',
         crossAiBadge: '#AIGenerated · All-Ages Free Guide',
         storeStripLabel: 'Starter Sampler, Season 1 Bundle & Articles Hub',
         storeBoothSampler: 'BOOTH Free Sampler (¥0)',
@@ -785,7 +787,8 @@
         storeGumroadBundle: 'Gumroad Bundle ($14.99 · 25% OFF)',
         storeArticlesHub: 'Articles Hub',
         crossCards: [
-          { icon: '🎵', title: '33 Official Tracks', desc: 'All 10 heroines × 3 + Chorus free', href: './index.html#music-section', ext: false },
+          { icon: '🎵', title: 'Music Only (16 Playlists)', desc: 'Free Flow Music streaming hub', href: 'https://www.flowmusic.app/haneyspise', ext: true },
+          { icon: '🎤', title: 'EX-01 Vee (10 Tracks)', desc: 'Guest ambassador English soul', href: './vee.html', ext: false },
           { icon: '💬', title: 'Free Mini-Novel', desc: 'Chat with all 10 heroines for free', href: './game.html?mode=novel', ext: false },
           { icon: '𝕏', title: 'Official X (@haneyspise)', desc: 'Daily free 4-koma & AI tips', href: 'https://x.com/haneyspise', ext: true },
           { icon: '✍️', title: 'Official note Logs', desc: 'Behind-the-scenes AI reports', href: 'https://note.com/haneyspise', ext: true },

@@ -1,5 +1,5 @@
 /* ==========================================================================
- * Honey & Spice (HSGs) Unified Design System v2.0.0
+ * Honey & Spice (HSGs) Unified Design System v2.1.0
  * Based on UI10原則 Ver. 2.0 (Apple HIG / Material 3 / Fluent 2 /
  * IBM Carbon / Atlassian Tokens / Ant Design 24-col & Anti-Slop Polish)
  * ========================================================================== */
@@ -162,6 +162,26 @@ body.hsgs-editorial .hsgs-topbar {
   backdrop-filter: blur(16px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
   border-bottom: 1px solid rgba(145, 98, 72, 0.14) !important;
+}
+
+body.hsgs-lounge .hsgs-topbar-dark {
+  background: rgba(18, 13, 23, 0.76) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  border-bottom: 1px solid rgba(246, 211, 139, 0.18) !important;
+}
+
+body.hsgs-editorial .hsgs-card-hover {
+  transition:
+    transform var(--dur-ui) var(--ease-hsgs),
+    border-color var(--dur-fast) ease-out,
+    box-shadow var(--dur-ui) var(--ease-hsgs);
+}
+
+body.hsgs-editorial .hsgs-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 164, 59, 0.48) !important;
+  box-shadow: 0 12px 26px -12px rgba(64, 34, 48, 0.22);
 }
 
 /* --------------------------------------------------------------------------

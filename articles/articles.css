@@ -74,12 +74,35 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background:
+    radial-gradient(ellipse 68% 36% at 8% 0%, rgba(226, 164, 59, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 36% at 94% 6%, rgba(184, 20, 59, 0.06) 0%, transparent 58%),
+    var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.75;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background:
+      radial-gradient(ellipse 60% 34% at 10% 0%, rgba(226, 164, 59, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 52% 34% at 92% 4%, rgba(229, 83, 115, 0.08) 0%, transparent 58%),
+      var(--bg);
+  }
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse 60% 34% at 10% 0%, rgba(226, 164, 59, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 52% 34% at 92% 4%, rgba(229, 83, 115, 0.08) 0%, transparent 58%),
+    var(--bg);
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -100,7 +123,9 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Header */
 .site-header {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -1019,4 +1044,29 @@ h1 {
   .stat-cell:nth-child(5) { grid-column: span 2; border-right: none; border-bottom: none; }
   .filter-sep { display: none; }
   .row-meta-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+}
+
+/* HSGs Unified v2.1: Accessible focus & reduced motion across all 71 article pages */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #e2a43b;
+  outline-offset: 2px;
+}
+
+.article-row,
+.btn,
+.nav-link,
+.theme-btn {
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
