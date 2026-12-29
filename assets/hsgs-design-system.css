@@ -1,0 +1,212 @@
+/* ==========================================================================
+ * Honey & Spice (HSGs) Unified Design System v2.0.0
+ * Based on UI10原則 Ver. 2.0 (Apple HIG / Material 3 / Fluent 2 /
+ * IBM Carbon / Atlassian Tokens / Ant Design 24-col & Anti-Slop Polish)
+ * ========================================================================== */
+
+:root {
+  /* Carbon / Atlassian spacing tokens (4px base grid) */
+  --space-50: 2px;
+  --space-100: 4px;
+  --space-200: 8px;
+  --space-300: 12px;
+  --space-400: 16px;
+  --space-500: 24px;
+  --space-600: 32px;
+  --space-800: 48px;
+
+  /* HSGs Brand Signature Palette (Honey Gold x Spice Ruby x Velvet Dark) */
+  --hsgs-honey: #e2a43b;
+  --hsgs-honey-bright: #f6d38b;
+  --hsgs-spice: #c8103a;
+  --hsgs-spice-deep: #7f0d2a;
+  --hsgs-velvet: #120d17;
+  --hsgs-velvet-2: #1c1324;
+  --hsgs-canvas: #faf6f1;
+  --hsgs-surface: rgba(255, 253, 250, 0.86);
+  --hsgs-surface-hover: rgba(255, 250, 244, 0.98);
+  --hsgs-hairline: rgba(145, 98, 72, 0.14);
+  --hsgs-hairline-strong: rgba(200, 16, 58, 0.22);
+  --hsgs-glass-edge: rgba(255, 255, 255, 0.92);
+
+  /* Motion discipline (Fluent 2 / Emil Kowalski: 150-250ms ease-out) */
+  --ease-hsgs: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 200ms;
+
+  /* Safe-area support (Apple HIG) */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Tabular numbers across all numeric metrics, timers, BPMs & counts */
+.num,
+.tabular-nums,
+[data-num] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+ * Editorial Light Canvas Upgrade (index.html / en/index.html)
+ * Warm champagne paper + restrained ambient Honey/Ruby light (Anti-Slop)
+ * -------------------------------------------------------------------------- */
+body.hsgs-editorial {
+  background:
+    radial-gradient(ellipse 68% 42% at 10% 4%, rgba(226, 164, 59, 0.13) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 44% at 92% 10%, rgba(200, 16, 58, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(232, 195, 122, 0.11) 0%, transparent 64%),
+    linear-gradient(175deg, #fbf8f3 0%, #f7f2ec 52%, #f5f1f6 100%) !important;
+  color: #1f1a24;
+}
+
+/* Refined Liquid-Glass Cards: 1px specular top edge + subtle warm shadow */
+body.hsgs-editorial .glass-card {
+  position: relative;
+  background: var(--hsgs-surface) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  border: 1px solid var(--hsgs-hairline) !important;
+  box-shadow:
+    0 1px 2px rgba(28, 19, 36, 0.04),
+    0 18px 42px -12px rgba(64, 34, 48, 0.11),
+    inset 0 1px 0 var(--hsgs-glass-edge) !important;
+}
+
+body.hsgs-editorial .glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(226, 164, 59, 0.55), rgba(200, 16, 58, 0.45), transparent);
+  pointer-events: none;
+  border-radius: 999px;
+}
+
+/* Heroine Velvet Showcase Stage: deeper contrast + 1px warm specular rim */
+body.hsgs-editorial .showcase-stage {
+  border: 1px solid rgba(246, 211, 139, 0.22);
+  box-shadow:
+    0 30px 70px -16px rgba(18, 10, 26, 0.44),
+    inset 0 1px 0 rgba(255, 240, 210, 0.22) !important;
+}
+
+/* De-clutter nested borders on link rows + crisp 180-200ms ease-out hover */
+body.hsgs-editorial .link-btn {
+  border-color: rgba(145, 98, 72, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.86);
+  transition:
+    transform var(--dur-ui) var(--ease-hsgs),
+    background-color var(--dur-fast) ease-out,
+    border-color var(--dur-fast) ease-out,
+    box-shadow var(--dur-ui) var(--ease-hsgs) !important;
+}
+
+body.hsgs-editorial .link-btn:hover {
+  transform: translateY(-1.5px) !important;
+  background-color: var(--hsgs-surface-hover);
+  border-color: rgba(226, 164, 59, 0.52) !important;
+  box-shadow:
+    0 10px 26px -10px rgba(80, 42, 54, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Dedicated "Music Only (Google Flow Music)" Signature Card */
+.hsgs-music-only-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(226, 164, 59, 0.28) 0%, transparent 54%),
+    radial-gradient(circle at 12% 90%, rgba(200, 16, 58, 0.24) 0%, transparent 56%),
+    linear-gradient(135deg, #17111e 0%, #241422 58%, #1d1526 100%) !important;
+  border: 1px solid rgba(246, 211, 139, 0.34) !important;
+  color: #fdf8f0 !important;
+  box-shadow:
+    0 12px 28px -10px rgba(24, 12, 32, 0.42),
+    inset 0 1px 0 rgba(255, 242, 214, 0.22);
+  transition:
+    transform var(--dur-ui) var(--ease-hsgs),
+    border-color var(--dur-fast) ease-out,
+    box-shadow var(--dur-ui) var(--ease-hsgs);
+}
+
+.hsgs-music-only-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 211, 139, 0.72) !important;
+  box-shadow:
+    0 18px 36px -12px rgba(24, 12, 32, 0.55),
+    inset 0 1px 0 rgba(255, 242, 214, 0.35);
+}
+
+.hsgs-music-only-icon {
+  background: linear-gradient(135deg, #f3be5c 0%, #d97706 58%, #c8103a 100%);
+  color: #160c09;
+  box-shadow: 0 4px 14px rgba(226, 164, 59, 0.35);
+}
+
+/* Sticky Top Navigation: Apple HIG frosted hairline */
+body.hsgs-editorial .hsgs-topbar {
+  background: rgba(251, 248, 243, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border-bottom: 1px solid rgba(145, 98, 72, 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Dark Velvet Lounge Theme Upgrade (vee.html / en/vee.html)
+ * -------------------------------------------------------------------------- */
+body.hsgs-lounge .panel {
+  background: rgba(255, 250, 244, 0.05) !important;
+  border: 1px solid rgba(246, 211, 139, 0.16) !important;
+  box-shadow:
+    0 22px 48px -18px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 232, 196, 0.14);
+}
+
+body.hsgs-lounge .hsgs-subtile {
+  background: rgba(0, 0, 0, 0.28);
+  border: 0 !important;
+  transition: background-color var(--dur-fast) ease-out;
+}
+
+body.hsgs-lounge .hsgs-subtile:hover {
+  background: rgba(255, 159, 28, 0.10);
+}
+
+body.hsgs-lounge .tr-row {
+  transition: background-color var(--dur-fast) ease-out;
+}
+
+/* Accessible focus outline across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--hsgs-honey);
+  outline-offset: 2px;
+}
+
+/* Motion accessibility (UI10原則 Ver. 2.0) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

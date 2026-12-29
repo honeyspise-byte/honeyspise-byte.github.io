@@ -52,6 +52,7 @@
   ]
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./assets/hsgs-design-system.css?v=20" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap');
 
@@ -172,7 +173,7 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+<body class="hsgs-editorial text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
 
   <!-- Non-forced English Browser Banner (JA root only; never redirects bots) -->
   <div id="en-browser-banner" class="hidden border-b border-amber-300/70 bg-amber-50 text-slate-800 text-xs" role="region" aria-label="English portal notice">
@@ -188,7 +189,7 @@
   </div>
 
   <!-- PC Top Ambient Header Bar (Hidden on Mobile so Mobile stays ultra-clean & identical in vertical speed) -->
-  <div class="hidden lg:block border-b border-rose-200/50 bg-white/65 backdrop-blur-md sticky top-0 z-40">
+  <div class="hsgs-topbar hidden lg:block border-b border-rose-200/50 bg-white/65 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-[1480px] mx-auto px-6 xl:px-8 py-2 flex items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-extrabold tracking-wider text-rose-600 bg-rose-50 border border-rose-200/80 px-3 py-1 rounded-full">
@@ -230,7 +231,7 @@
   </div>
 
   <!-- Mobile Sticky Quick-Jump Bar (1 clean row, hidden on PC) -->
-  <nav id="mobile-quick-nav" aria-label="クイックメニュー" class="lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
+  <nav id="mobile-quick-nav" aria-label="クイックメニュー" class="hsgs-topbar lg:hidden sticky top-0 z-40 border-b border-rose-200/60 bg-white/85 backdrop-blur-md">
     <div class="max-w-md mx-auto px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold text-center">
       <button type="button" id="mnav-about" onclick="openAbout()" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 whitespace-nowrap cursor-pointer">🍯 ハニスパとは？</button>
       <button type="button" id="mnav-workflow" onclick="openWorkflow()" class="shrink-0 px-2.5 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-800 whitespace-nowrap cursor-pointer">🗺️ ワークフロー</button>
@@ -300,8 +301,28 @@
             </div>
           </header>
 
-          <!-- Main Links Stack (Strict Order: TikTok -> YouTube Shorts -> BOOTH -> Gumroad -> X) -->
+          <!-- Main Links Stack (Music Only Signature Card -> TikTok -> YouTube Shorts -> BOOTH -> Gumroad -> X -> note) -->
           <nav id="official-links-nav" aria-label="公式リンク一覧" class="space-y-2.5">
+            <!-- 0. Music Only (Google Flow Music) -->
+            <a href="https://www.flowmusic.app/haneyspise" target="_blank" rel="noopener noreferrer"
+               class="hsgs-music-only-card flex items-center gap-3.5 w-full p-3.5 rounded-2xl">
+              <div class="hsgs-music-only-icon w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19a3 3 0 11-6 0 3 3 0 016 0zm12-3a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0 text-left">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="title-flowmusic" class="font-bold text-sm text-amber-50">音楽だけ聴く（Flow Music）</span>
+                  <span id="badge-flowmusic" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200 num">全16リスト無料</span>
+                </div>
+                <p id="desc-flowmusic" class="text-xs text-amber-100/80 leading-snug mt-0.5">広告なし・作業用BGMに全曲まとめて再生（#AI生成）</p>
+              </div>
+              <svg class="w-4 h-4 text-amber-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+
             <!-- 1. TikTok -->
             <a href="https://www.tiktok.com/@weekly_honey_spice" target="_blank" rel="noopener noreferrer"
                class="link-btn flex items-center gap-3.5 w-full p-3.5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-900/30">
@@ -1031,7 +1052,7 @@
               🎵 公式テーマ曲・全員合唱＆音楽リスト
             </h2>
             <p id="music-sub" class="text-[13px] sm:text-sm text-slate-500 mt-1 leading-relaxed">
-              10人それぞれのソロ30曲は上のステージから試聴OK！ここでは全員合唱スペシャル3種と、音楽アプリの公開リスト3本（全33曲）を楽しめます。
+              10人それぞれのソロ30曲は上のステージから試聴OK！ここでは全員合唱スペシャル3種と、音楽アプリの公開リスト全16本（無料）を楽しめます。
             </p>
           </div>
           <span id="music-ai-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 whitespace-nowrap">
@@ -1067,7 +1088,7 @@
                 FLOW MUSIC PLAYLISTS · FREE
               </span>
               <h3 id="playlist-title" class="text-base sm:text-lg font-black text-slate-900 mt-2">
-                🎧 音楽アプリ公開リスト（全3本・33曲）
+                🎧 音楽アプリ公開リスト（全16本・無料）
               </h3>
               <p id="playlist-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
                 作業やリラックスタイムにまとめて流したいときは、公開中の3プレイリストからどうぞ。
@@ -1075,6 +1096,30 @@
             </div>
 
             <div class="space-y-2.5">
+              <a href="https://www.flowmusic.app/haneyspise" target="_blank" rel="noopener noreferrer"
+                 class="hsgs-music-only-card flex items-center gap-3 p-3 rounded-2xl">
+                <div class="hsgs-music-only-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19a3 3 0 11-6 0 3 3 0 016 0zm12-3a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="pl-all-title" class="text-sm font-black text-amber-50 truncate">音楽だけ聴きたいときはこちら（全16リスト）</div>
+                  <div id="pl-all-desc" class="text-[11px] text-amber-100/80 truncate">Honey・Spice・キャラ別・Veeをまとめて無料再生</div>
+                </div>
+                <span class="text-xs font-extrabold text-amber-200 whitespace-nowrap shrink-0" id="pl-open-all">聴く ↗</span>
+              </a>
+
+              <a href="https://www.flowmusic.app/playlist/4f2d3e04-8573-4d00-a69b-ae59d192f4f6" target="_blank" rel="noopener noreferrer"
+                 class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-teal-50 border border-amber-200/80">
+                <img src="./assets/vee/vee_icon.webp" alt="EX-01 Vee Electric Honey" loading="lazy" class="w-12 h-12 rounded-xl object-cover shadow-sm shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div id="pl-vee-title" class="text-sm font-black text-slate-900 truncate">EX-01 Vee 英語ソウル（全10曲・33分）</div>
+                  <div id="pl-vee-desc" class="text-[11px] text-slate-500 truncate">Electric Honey｜マスタリング済アルバム公開中</div>
+                </div>
+                <span class="text-xs font-extrabold text-amber-700 whitespace-nowrap shrink-0" id="pl-open-vee">開く ↗</span>
+              </a>
+
               <a href="https://www.flowmusic.app/playlist/0afd8355-3a7d-4ba2-aeb7-df94e2676b10" target="_blank" rel="noopener noreferrer"
                  class="link-btn flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200/80">
                 <img src="./assets/gallery/playlist_cover_jp.webp" alt="HSGs JP MUSIC" loading="lazy" class="w-12 h-12 rounded-xl object-cover shadow-sm border border-white/80 shrink-0" />
@@ -1700,6 +1745,9 @@
         descGumroad: '海外向け応援アーカイブ（英語版 Weekly Honey & Spice）',
         descX: '看板娘・緋月の日常つぶやき、4コマ、AI制作メモ',
         descNote: 'AI制作の裏話・検証レポート連載（最新話まで公開中）',
+        titleFlowmusic: '音楽だけ聴く（Flow Music）',
+        badgeFlowmusic: '全16リスト無料',
+        descFlowmusic: '広告なし・作業用BGMに全曲まとめて再生（#AI生成）',
         girlsHeading: 'ハニスパガールズ（HSGs）',
         girlsSub: '全10人を見る →',
         roleHizuki: '看板娘・甘々×ヤンデレ',
@@ -1811,7 +1859,7 @@
         pairCardPlay: '🎭 劇場で見る →',
         musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
         musicHeading: '🎵 公式テーマ曲・全員合唱＆音楽リスト',
-        musicSub: '10人それぞれのソロ30曲は上のステージから試聴OK！ここでは全員合唱スペシャル3種と、音楽アプリの公開リスト3本（全33曲）を楽しめます。',
+        musicSub: '10人それぞれのソロは上のステージから試聴OK！音楽だけ流したいときは、Google Flow Music の全16公開リスト（Honey・Spice・Vee含む）をどうぞ。',
         musicAiPill: '#AI生成（Lyria 4 / SynthID）',
         specialBadge: '★ SPECIAL CHORUS · ALL 10 HEROINES',
         specialFreeNote: '無料ポータル試聴',
@@ -1824,8 +1872,13 @@
         specialPlayAria: '全員合唱曲を再生',
         specialStopAria: '全員合唱曲を停止',
         playlistBadge: 'FLOW MUSIC PLAYLISTS · FREE',
-        playlistTitle: '🎧 音楽アプリ公開リスト（全3本・33曲）',
-        playlistDesc: '作業やリラックスタイムにまとめて流したいときは、公開中の3プレイリストからどうぞ。',
+        playlistTitle: '🎧 音楽アプリ公開リスト（全16本・無料）',
+        playlistDesc: '作業やリラックスタイムに音楽だけまとめて流したいときは、Flow Music ページからどうぞ。',
+        plAllTitle: '音楽だけ聴きたいときはこちら（全16リスト）',
+        plAllDesc: 'Honey・Spice・キャラ別・Veeをまとめて無料再生',
+        plOpenAllLbl: '聴く ↗',
+        plVeeTitle: 'EX-01 Vee 英語ソウル（全10曲・33分）',
+        plVeeDesc: 'Electric Honey｜マスタリング済アルバム公開中',
         plJpTitle: '日本語版プレイリスト（全11曲）',
         plJpDesc: '10ヒロイン＋全員合唱（Flow Musicで開く）',
         plEnTitle: '英語版プレイリスト（全11曲）',
@@ -1879,7 +1932,7 @@
         workflowLead: 'A quick visual snapshot of what Honey & Spice has built so far — and where we are headed next!',
         workflowSteps: [
           ['✅ 01', 'Design & Ver. 3.1 Cast', 'Unified character bible, eyes, outfits, and 151–167cm heights across all 10 heroines.'],
-          ['✅ 02', 'Publish & Free SNS', '22 JP/EN digital artbooks live (Vol.01–11 incl. 2 Specials) plus free 4-koma comics & shorts.'],
+          ['✅ 02', 'Publish & Free SNS', '24 JP/EN digital artbooks live (Vol.01–12 incl. 2 Specials) plus free 4-koma comics & shorts.'],
           ['✅ 03', 'Official Portal (Now)', '4 free browser mini-games, 33 tracks, 30 free offshots (all 10 heroines), and Gen 1 Quartet live video loops.'],
           ['🚧 04', 'Expand (Next)', 'Launch Season 2 relay (12-track concept albums, refreshed 100-shot banks & MVs) plus Gen 2–3 live loops.'],
           ['🚀 05', 'Video, 3D & Music Expansion', 'Expanding into short MVs, 3D model showcases, original music, and backstage 4-koma worldwide.']
@@ -1927,6 +1980,9 @@
         descGumroad: 'Support Archive: Digital Artbooks (Weekly Honey & Spice)',
         descX: 'Mascot Hizuki daily notes, 4-koma comics & AI tips',
         descNote: 'Behind-the-scenes AI dev logs & reports (serialized)',
+        titleFlowmusic: 'Listen to Music Only',
+        badgeFlowmusic: '16 Free Playlists',
+        descFlowmusic: 'Stream all Honey, Spice & Vee playlists free on Google Flow Music (#AIGenerated)',
         girlsHeading: 'Honey & Spice Girls (HSGs)',
         girlsSub: 'Meet All 10 →',
         roleHizuki: 'Mascot · Sweet & Devoted',
@@ -2038,7 +2094,7 @@
         pairCardPlay: '🎭 Watch →',
         musicKicker: 'FREE OFFICIAL SOUNDTRACK · 33 TRACKS',
         musicHeading: '🎵 Official All-10 Chorus & Playlists',
-        musicSub: 'Solo tracks (30) live on each heroine spotlight above! Enjoy the 3 All-10 Chorus editions and 3 public Flow Music playlists (33 tracks total) below.',
+        musicSub: 'Solo tracks live on each heroine spotlight above! To stream music only, open all 16 public playlists on Google Flow Music (including Honey, Spice & Vee).',
         musicAiPill: '#AIGenerated (Lyria 4 / SynthID)',
         specialBadge: '★ SPECIAL CHORUS · ALL 10 HEROINES',
         specialFreeNote: 'Free portal preview',
@@ -2051,8 +2107,13 @@
         specialPlayAria: 'Play All-10 chorus',
         specialStopAria: 'Stop All-10 chorus',
         playlistBadge: 'FLOW MUSIC PLAYLISTS · FREE',
-        playlistTitle: '🎧 Public Flow Music Playlists (3 Lists · 33 Tracks)',
-        playlistDesc: 'Stream full collections while studying, working, or relaxing with these 3 free playlists.',
+        playlistTitle: '🎧 Public Flow Music Playlists (16 Lists · Free)',
+        playlistDesc: 'Stream full collections while studying, working, or relaxing — music only, zero clutter.',
+        plAllTitle: 'Listen to Music Only (All 16 Playlists)',
+        plAllDesc: 'Honey, Spice, Heroines & Vee — free on Flow Music',
+        plOpenAllLbl: 'Listen ↗',
+        plVeeTitle: 'EX-01 Vee English Soul (10 Tracks · 33m)',
+        plVeeDesc: 'Electric Honey | Mastered album now streaming',
         plJpTitle: 'Japanese Playlist (11 Tracks)',
         plJpDesc: '10 Heroines + All-10 Chorus (opens Flow Music)',
         plEnTitle: 'English Playlist (11 Tracks)',
@@ -2959,7 +3020,7 @@
       document.getElementById('stage-tagline').textContent = isJa ? h.taglineJa : h.taglineEn;
       document.getElementById('stage-reading').textContent = isJa ? h.readingJa : h.readingEn;
       document.getElementById('stage-name-ja').textContent = isJa ? h.nameJa : h.nameEn;
-      document.getElementById('stage-name-en').textContent = isJa ? h.nameEn : `${h.vol} · ${h.cohortEn}`;
+      document.getElementById('stage-name-en').textContent = isJa ? h.nameEn : h.cohortEn;
       document.getElementById('stage-catchphrase').textContent = isJa ? h.catchphraseJa : h.catchphraseEn;
       document.getElementById('stage-job').textContent = isJa ? h.jobJa : h.jobEn;
       document.getElementById('stage-charm').textContent = isJa ? h.charmJa : h.charmEn;
@@ -3379,6 +3440,9 @@
         ['desc-gumroad', 'descGumroad'],
         ['desc-x', 'descX'],
         ['desc-note', 'descNote'],
+        ['title-flowmusic', 'titleFlowmusic'],
+        ['badge-flowmusic', 'badgeFlowmusic'],
+        ['desc-flowmusic', 'descFlowmusic'],
         ['girls-heading', 'girlsHeading'],
         ['girls-sub', 'girlsSub'],
         ['role-hizuki', 'roleHizuki'],
@@ -3462,6 +3526,12 @@
         ['pl-open-1', 'plOpenLbl'],
         ['pl-open-2', 'plOpenLbl'],
         ['pl-open-3', 'plOpenLbl'],
+        ['pl-all-title', 'plAllTitle'],
+        ['pl-all-desc', 'plAllDesc'],
+        ['pl-open-all', 'plOpenAllLbl'],
+        ['pl-vee-title', 'plVeeTitle'],
+        ['pl-vee-desc', 'plVeeDesc'],
+        ['pl-open-vee', 'plOpenLbl'],
         ['roster-heading', 'rosterHeading'],
         ['roster-hint', 'rosterHint'],
         ['onboard-title', 'onboardTitle'],
