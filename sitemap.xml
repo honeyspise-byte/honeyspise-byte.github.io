@@ -101,6 +101,26 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- JA & EN Special Guest Ambassador Diva EX-01 Vee -->
+  <url>
+    <loc>https://honeyspise-byte.github.io/vee.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/vee.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/vee.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honeyspise-byte.github.io/vee.html" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://honeyspise-byte.github.io/en/vee.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://honeyspise-byte.github.io/vee.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://honeyspise-byte.github.io/en/vee.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honeyspise-byte.github.io/vee.html" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- Articles Hub Entry (managed by B2) -->
   <url>
     <loc>https://honeyspise-byte.github.io/articles/</loc>
