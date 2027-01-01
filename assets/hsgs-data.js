@@ -98,6 +98,13 @@ window.HSGS_DATA = {
     "loft": "./assets/vee/vee_off_loft.webp",
     "emblem": "./assets/vee/vee_emblem.webp"
   },
+  "ex02Coach": {
+    "code": "EX-02",
+    "nameJa": "外部コーチ",
+    "nameEn": "External Coach",
+    "age": 42,
+    "emblem": "./assets/brand/ex02_coach_emblem.webp"
+  },
   "existingVideos": [
     "flow_01_kohane_wallpaper.mp4",
     "flow_02_kohane_cafe_blink.mp4",
@@ -160,6 +167,7 @@ window.HSGS_DATA = {
       "diaryJa": "今日のわたし、ちょっと独占欲つよめかも…？ みんな、ちゃんと見ててね🍯",
       "diaryEn": "I might be feeling a little possessive today... Keep your eyes on me, okay? 🍯",
       "motifKey": "star",
+      "emblem": "./assets/heroines/emblem_01.webp",
       "colors": {
         "main": "#c8103a",
         "deep": "#3a0614",
@@ -196,6 +204,7 @@ window.HSGS_DATA = {
       "diaryJa": "紗夜ちゃん、眼鏡かけてるときの顔も、外したときの顔も、どっちも好きなんだよね🌙",
       "diaryEn": "Whether Saya-chan has her glasses on or off, I love both sides of her! 🌙",
       "motifKey": "moon",
+      "emblem": "./assets/heroines/emblem_02.webp",
       "colors": {
         "main": "#1f4fd1",
         "deep": "#070b1e",
@@ -232,6 +241,7 @@ window.HSGS_DATA = {
       "diaryJa": "めるちゃん、日なたでうたた寝してた☀️ 起こすのちょっと迷っちゃった",
       "diaryEn": "Meru-chan was dozing off in a sunny spot earlier☀️ Too cute to wake up!",
       "motifKey": "sun",
+      "emblem": "./assets/heroines/emblem_03.webp",
       "colors": {
         "main": "#e08a2e",
         "deep": "#2a1808",
@@ -268,6 +278,7 @@ window.HSGS_DATA = {
       "diaryJa": "ゆあちゃんに『今日のわたしどう？』って聞かれて、答えに困った🌸 どっちみち可愛いのに",
       "diaryEn": "Yua-chan asked me \"How do I look today?\" 🌸 Adorable either way, obviously!",
       "motifKey": "sakura",
+      "emblem": "./assets/heroines/emblem_04.webp",
       "colors": {
         "main": "#db6b92",
         "deep": "#260f19",
@@ -304,6 +315,7 @@ window.HSGS_DATA = {
       "diaryJa": "紬ちゃん、いつもふわふわしてるのに、ときどきドキッとするくらい大胆なこと言うんだよね…❄️",
       "diaryEn": "Tsumugi-chan seems so soft and dreamy, yet says the boldest things sometimes... ❄️",
       "motifKey": "lily",
+      "emblem": "./assets/heroines/emblem_05.webp",
       "colors": {
         "main": "#6f8ea9",
         "deep": "#18222d",
@@ -340,6 +352,7 @@ window.HSGS_DATA = {
       "diaryJa": "琥珀ちゃん、頼れるのに二人きりだと急にそわそわするの、知ってる人いる？🍊",
       "diaryEn": "Kohaku-chan is super reliable, yet gets so flustered one-on-one! 🍊",
       "motifKey": "citrus",
+      "emblem": "./assets/heroines/emblem_06.webp",
       "colors": {
         "main": "#e86317",
         "deep": "#281104",
@@ -376,6 +389,7 @@ window.HSGS_DATA = {
       "diaryJa": "玲奈ちゃんって完璧に見えるけど、地図アプリとにらめっこしてる姿がかわいいんだよね💜",
       "diaryEn": "Reina-chan looks so graceful, yet gets lost staring at her map app💜",
       "motifKey": "rose",
+      "emblem": "./assets/heroines/emblem_07.webp",
       "colors": {
         "main": "#723199",
         "deep": "#1b0a28",
@@ -412,6 +426,7 @@ window.HSGS_DATA = {
       "diaryJa": "ももかちゃんにまたからかわれた〜！ でも帰り際、ちょっと寂しそうだったんだよね🍑",
       "diaryEn": "Momoka-chan teased me again! Though she looked a little lonely saying goodbye🍑",
       "motifKey": "wingedheart",
+      "emblem": "./assets/heroines/emblem_08.webp",
       "colors": {
         "main": "#f03e78",
         "deep": "#271226",
@@ -448,6 +463,7 @@ window.HSGS_DATA = {
       "diaryJa": "雫ちゃん、雨の音を聞くと少しだけ表情がゆるむんだって☔ 穏やかな時間、いいよね",
       "diaryEn": "Shizuku-chan softens up whenever she hears the rain☔ Such a calming vibe.",
       "motifKey": "umbrella",
+      "emblem": "./assets/heroines/emblem_09.webp",
       "colors": {
         "main": "#2b6f80",
         "deep": "#0b191e",
@@ -484,6 +500,7 @@ window.HSGS_DATA = {
       "diaryJa": "愛莉ちゃん、ステージでは華やかなアイドル。でも舞台裏ではちょっと甘えんぼさん。",
       "diaryEn": "Airi-chan shines on stage, and backstage she's the sweetest cozy sweetheart.",
       "motifKey": "tiara",
+      "emblem": "./assets/heroines/emblem_10.webp",
       "colors": {
         "main": "#d9a126",
         "deep": "#261c06",

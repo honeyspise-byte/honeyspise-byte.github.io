@@ -584,6 +584,16 @@
     updateAutoButton();
   }
 
+  function renderEmblemImg(h, opts = {}) {
+    const { lazy = true, decorative = true, cls = "emblem-img" } = opts;
+    const src = assetPath(h.emblem || `./assets/heroines/emblem_${h.pad}.webp`);
+    const alt = decorative
+      ? ""
+      : escapeHtml(`${heroDisplayName(h)} ${state.lang === "en" ? "Official Emblem" : "公式シンボル"}`);
+    const loadAttr = lazy ? ' loading="lazy"' : "";
+    return `<img class="${cls}" src="${src}" alt="${alt}"${loadAttr} decoding="async">`;
+  }
+
   /* ---- Rendering: Left Rail ---- */
   function renderRail() {
     const list = $("hero-rail-list");
@@ -692,8 +702,20 @@
     $("stage-cap-cohort").textContent = state.lang === "en" ? h.cohortEn : h.cohortJa;
     $("stage-cap-tagline").textContent = state.lang === "en" ? h.taglineEn : h.taglineJa;
 
-    // Emblem (unique prefix)
-    $("stage-emblem").innerHTML = DATA.emblemSvg(h, "stage");
+    // Emblem (official v3 Plan A circular WebP, click to zoom in lightbox)
+    const stageEmb = $("stage-emblem");
+    const embSrc = assetPath(h.emblem || `./assets/heroines/emblem_${h.pad}.webp`);
+    const embLabel = state.lang === "en"
+      ? `${heroDisplayName(h)} Official Emblem`
+      : `${heroDisplayName(h)} 公式シンボル`;
+    const embAria = state.lang === "en"
+      ? `Expand official emblem of ${heroDisplayName(h)}`
+      : `${heroDisplayName(h)} の公式シンボルを拡大`;
+    stageEmb.innerHTML = `<button type="button" class="stage-emblem-btn" aria-label="${escapeHtml(embAria)}">${renderEmblemImg(h, { lazy: false, decorative: false })}</button>`;
+    const embBtn = stageEmb.querySelector(".stage-emblem-btn");
+    if (embBtn) {
+      embBtn.addEventListener("click", () => openLightbox([{ src: embSrc, caption: embLabel }], 0, embBtn));
+    }
 
     // Identity
     $("stage-archetype").textContent = state.lang === "en" ? h.archetypeEn : h.archetypeJa;
@@ -915,8 +937,8 @@
           <div class="pair-avatars">
             <img class="pair-avatar-img" src="${assetPath(`./assets/heroines/thumb_${ha.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(ha))}" loading="lazy" decoding="async">
             <img class="pair-avatar-img" src="${assetPath(`./assets/heroines/thumb_${hb.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(hb))}" loading="lazy" decoding="async">
-            <span class="emblem-box pair-emblem-mini" aria-hidden="true">${DATA.emblemSvg(ha, `p${p.num}a`)}</span>
-            <span class="emblem-box pair-emblem-mini" aria-hidden="true">${DATA.emblemSvg(hb, `p${p.num}b`)}</span>
+            <span class="emblem-box pair-emblem-mini" aria-hidden="true">${renderEmblemImg(ha)}</span>
+            <span class="emblem-box pair-emblem-mini" aria-hidden="true">${renderEmblemImg(hb)}</span>
           </div>
           <span class="pair-num">PAIR ${String(p.num).padStart(2, "0")}</span>
         </div>
@@ -954,7 +976,10 @@
             <img src="${assetPath(`./assets/heroines/closeup_${h.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(h))}" loading="lazy" decoding="async">
           </span>
           <span class="cast-body">
-            <span class="cast-no">${h.no} · ${h.vol}</span>
+            <span class="cast-head-row">
+              <span class="cast-no">${h.no} · ${h.vol}</span>
+              <span class="emblem-box cast-emblem-badge" aria-hidden="true">${renderEmblemImg(h)}</span>
+            </span>
             <h3 class="cast-name">${escapeHtml(heroDisplayName(h))}</h3>
             <p class="cast-role">${escapeHtml(role)}</p>
           </span>

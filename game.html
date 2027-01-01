@@ -1133,14 +1133,7 @@
     }
 
     function emblemSvg(h, prefix) {
-      const c = h.colors;
-      const gid = `gm_${prefix}_${h.pad}`;
-      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
-        <defs><radialGradient id="${gid}" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="${c.main}" stop-opacity="0.96"/><stop offset="1" stop-color="${c.deep}"/></radialGradient></defs>
-        <circle cx="60" cy="60" r="56" fill="url(#${gid})" stroke="${c.accent}" stroke-width="2.5"/>
-        <circle cx="60" cy="60" r="49" fill="none" stroke="${c.accent}" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2.5 4"/>
-        ${motifSvg(h.motifKey, c)}
-      </svg>`;
+      return `<img src="./assets/heroines/emblem_${h.pad}.webp" alt="" class="w-full h-full object-contain block rounded-full" loading="lazy" decoding="async" />`;
     }
 
     /* =========================================================================
