@@ -4,9 +4,19 @@
   const DATA = window.HSGS_DATA;
   if (!DATA || !Array.isArray(DATA.HEROINES)) return;
 
+  const ASSET_BASE = (document.documentElement.getAttribute("data-asset-base") || ".").replace(/\/+$/, "");
+
+  function assetPath(p) {
+    const s = String(p || "");
+    if (!s) return "";
+    if (s.startsWith("./")) return `${ASSET_BASE}/${s.slice(2)}`;
+    if (s.startsWith("assets/")) return `${ASSET_BASE}/${s}`;
+    return s;
+  }
+
   const I18N = {
     ja: {
-      docTitle: "ハニースパイス｜Honey & Spice（HSGs）公式サイト — 10ヒロイン図鑑・音楽・無料ミニゲーム",
+      docTitle: "ハニースパイス｜Honey & Spice（HSGs）公式サイト — 10ヒロイン図鑑・Original Songs・無料ミニゲーム",
       skipLink: "メインコンテンツへ移動",
       navStage: "ステージ",
       navMusic: "音楽",
@@ -48,8 +58,18 @@
       relatedPairsLabel: "関連ペア",
       toNovel: "ノベル体験へ",
       toArchive: "アーカイブを見る",
-      entriesEyebrow: "QUICK START",
-      entriesTitle: "30秒でわかる5つの入口",
+      guideBarKicker: "3秒ガイド · 目的別の4入口",
+      guideBarDesc: "成人10ヒロイン＋EX-01 Veeの図鑑・無料ゲーム・Original Songs・Google Flow映像を1か所で体験できます。",
+      qg1Title: "無料ミニゲームで遊ぶ",
+      qg1Tag: "診断・ノベル",
+      qg2Title: "Original Songsを聴く",
+      qg2Tag: "無料試聴",
+      qg3Title: "Google Flow映像を観る",
+      qg3Tag: "動画シアター",
+      qg4Title: "制作ノートを読む",
+      qg4Tag: "note",
+      entriesEyebrow: "PLAY MODES & SAMPLER",
+      entriesTitle: "4つのプレイモード＋無料見本",
       entry1Tag: "診断",
       entry1Title: "推し診断クイズ",
       entry1Desc: "数問の選択から、相性のよいヒロインを案内します。",
@@ -68,7 +88,7 @@
       entryGo: "開く",
       entryOpenExternal: "ストアへ",
       musicEyebrow: "SOUND STAGE",
-      musicTitle: "音楽ステージ（全員合唱・ソロ10曲・16リスト）",
+      musicTitle: "音楽ステージ（全員合唱・Original Songs・16リスト）",
       musicDesc: "全曲このページで無料試聴できます。自動再生は行わず、再生した曲は画面下部のミニプレイヤーへ同期されます。#AI生成（Lyria 4 / SynthID）",
       chorusKicker: "SPECIAL TRACK",
       chorusTitle: "HONEY & SPICE（全員合唱）",
@@ -81,7 +101,7 @@
       colBpm: "BPM",
       colDur: "時間",
       colPlay: "試聴",
-      flowTitle: "Flow Music 公式プレイリスト（全16リスト / 33曲）",
+      flowTitle: "Flow Music 公式プレイリスト（Original Songs / 全16リスト）",
       flowDesc: "言語別・気分別のまとめリストを外部ページでそのまま連続再生できます。",
       flowAllLabel: "全16リスト一覧",
       flowAllCount: "16本",
@@ -136,7 +156,7 @@
       statBoothLabel: "BOOTH",
       statGumroadLabel: "Gumroad",
       statNoteLabel: "note記事",
-      statTracksLabel: "公開楽曲",
+      statTracksLabel: "公式楽曲（JP/EN/Inst）",
       statListsLabel: "プレイリスト",
       socX: "日々の更新",
       socYt: "動画・音楽",
@@ -146,6 +166,7 @@
       socFlow: "全16リスト",
       socBooth: "日本語ストア",
       socGumroad: "英語ストア",
+      socItch: "無料ゲーム・素材",
       socBundleJa: "シーズン1まとめ（JP）",
       socBundleEn: "Season 1 Bundle (EN)",
       guideTitle: "ガイドライン・権利表記",
@@ -157,6 +178,7 @@
       footPair: "ペア会話",
       footCafe: "カフェ休憩モード",
       footEn: "English Portal",
+      footJa: "日本語ポータル",
       footerCopy: "© Honey & Spice (HSGs) · 個人制作プロジェクト · #AI生成 · 全年齢向け",
       backToTop: "先頭へ戻る",
       dockIdle: "待機中（再生ボタンを押すと試聴を開始します）",
@@ -174,15 +196,15 @@
       offshotCaption: (name, idx) => `${name} オフショット ${idx}`,
       stageZoomCaption: (name, modeLabel) => `${name}（${modeLabel}）`,
       shareText: (name) => `${name} | Honey & Spice (HSGs) 公式サイト #AI生成`,
-      unitItems: (n) => `${n}件`,
-      unitVols: (n) => `${n}巻`,
-      unitNotes: (n) => `${n}本`,
-      unitTracks: (n) => `${n}曲`,
-      unitLists: (n) => `${n}本`,
+      unitItems: (n) => `${n ?? 0}件`,
+      unitVols: (n) => `${n ?? 0}巻`,
+      unitNotes: (n) => `${n ?? 0}本`,
+      unitTracks: (n) => String(n || "Original Songs"),
+      unitLists: (n) => `${n ?? 0}本`,
       specialTrackName: "全員合唱"
     },
     en: {
-      docTitle: "Honey & Spice (HSGs) Official Site — Velvet Cinema Stage",
+      docTitle: "Honey & Spice (HSGs) Official Site — 10 Heroines, Original Songs & Google Flow",
       skipLink: "Skip to main content",
       navStage: "Stage",
       navMusic: "Music",
@@ -224,8 +246,18 @@
       relatedPairsLabel: "Related Pairs",
       toNovel: "Open Novel Mode",
       toArchive: "View Archive",
-      entriesEyebrow: "QUICK START",
-      entriesTitle: "5 Ways to Start in 30 Seconds",
+      guideBarKicker: "3-SEC GUIDE · 4 QUICK ENTRIES",
+      guideBarDesc: "Explore 10 adult heroines + EX-01 Vee, free mini-games, Original Songs, and Google Flow video studies in one place.",
+      qg1Title: "Play Free Mini-Games",
+      qg1Tag: "Quiz & Novel",
+      qg2Title: "Listen to Original Songs",
+      qg2Tag: "Free Preview",
+      qg3Title: "Watch Google Flow Clips",
+      qg3Tag: "Video Room",
+      qg4Title: "Read Creator Notes",
+      qg4Tag: "note",
+      entriesEyebrow: "PLAY MODES & SAMPLER",
+      entriesTitle: "4 Play Modes & Free Sampler",
       entry1Tag: "Quiz",
       entry1Title: "Heroine Quiz",
       entry1Desc: "Answer a few light questions to find your best match.",
@@ -244,7 +276,7 @@
       entryGo: "Open",
       entryOpenExternal: "Visit Store",
       musicEyebrow: "SOUND STAGE",
-      musicTitle: "Music Stage (All-10 Chorus, 10 Solos & 16 Playlists)",
+      musicTitle: "Music Stage (All-10 Chorus, Original Songs & 16 Playlists)",
       musicDesc: "Preview every track for free here. Playback never starts automatically and syncs to the bottom mini player. #AIGenerated (Lyria 4 / SynthID)",
       chorusKicker: "SPECIAL TRACK",
       chorusTitle: "HONEY & SPICE (All 10 Chorus)",
@@ -257,7 +289,7 @@
       colBpm: "BPM",
       colDur: "Time",
       colPlay: "Play",
-      flowTitle: "Flow Music Official Playlists (16 Lists / 33 Tracks)",
+      flowTitle: "Flow Music Official Playlists (Original Songs / 16 Lists)",
       flowDesc: "Stream curated playlists by language and mood on Flow Music.",
       flowAllLabel: "All 16 Playlists",
       flowAllCount: "16",
@@ -312,7 +344,7 @@
       statBoothLabel: "BOOTH",
       statGumroadLabel: "Gumroad",
       statNoteLabel: "note Posts",
-      statTracksLabel: "Tracks",
+      statTracksLabel: "JP / EN / Inst",
       statListsLabel: "Playlists",
       socX: "Daily updates",
       socYt: "Video & Music",
@@ -322,6 +354,7 @@
       socFlow: "16 playlists",
       socBooth: "JP Store",
       socGumroad: "EN Store",
+      socItch: "Free Games & Packs",
       socBundleJa: "Season 1 Bundle (JP)",
       socBundleEn: "Season 1 Bundle (EN)",
       guideTitle: "Guidelines & Credits",
@@ -333,6 +366,7 @@
       footPair: "Pair Dialogues",
       footCafe: "Cafe Mode",
       footEn: "English Portal",
+      footJa: "Japanese Portal",
       footerCopy: "© Honey & Spice (HSGs) · Personal Creative Project · #AIGenerated · All Ages",
       backToTop: "Back to Top",
       dockIdle: "Standby (press Play to preview audio)",
@@ -350,17 +384,17 @@
       offshotCaption: (name, idx) => `${name} Offshot ${idx}`,
       stageZoomCaption: (name, modeLabel) => `${name} (${modeLabel})`,
       shareText: (name) => `${name} | Honey & Spice (HSGs) Official Site #AIGenerated`,
-      unitItems: (n) => `${n}`,
-      unitVols: (n) => `${n}`,
-      unitNotes: (n) => `${n}`,
-      unitTracks: (n) => `${n}`,
-      unitLists: (n) => `${n}`,
+      unitItems: (n) => `${n ?? 0}`,
+      unitVols: (n) => `${n ?? 0}`,
+      unitNotes: (n) => `${n ?? 0}`,
+      unitTracks: (n) => String(n || "Original Songs"),
+      unitLists: (n) => `${n ?? 0}`,
       specialTrackName: "All 10 Chorus"
     }
   };
 
   const state = {
-    lang: "ja",
+    lang: document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ja",
     heroId: 1,
     viewMode: "closeup",
     motionIndex: 0,
@@ -377,7 +411,7 @@
     audioSourceKey: "solo:1:jp",
     audioHeroId: 1, // 0 means All 10 Chorus
     audioVariant: "jp",
-    audioUrl: DATA.THEME_SONGS["1"].audioUrl,
+    audioUrl: assetPath(DATA.THEME_SONGS["1"].audioUrl),
     audioTitle: "",
     audioDuration: DATA.THEME_SONGS["1"].durationSec || 0,
     isPlaying: false,
@@ -412,7 +446,7 @@
   function stripDecor(str) {
     return String(str || "")
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
-      .replace(/[★☆✨♡♥⭐]/g, "")
+      .replace(/[\u2605\u2606\u2728\u2661\u2665\u2b50]/g, "")
       .replace(/\s{2,}/g, " ")
       .replace(/·\s*$/, "")
       .trim();
@@ -463,13 +497,13 @@
   function getSongUrl(heroId, variant) {
     if (heroId === 0) {
       const v = DATA.SPECIAL_SONG.variants[variant] || DATA.SPECIAL_SONG.variants.jp;
-      return { url: v.url, durationSec: v.durationSec };
+      return { url: assetPath(v.url), durationSec: v.durationSec };
     }
     const s = DATA.THEME_SONGS[String(heroId)];
     if (!s) return { url: "", durationSec: 0 };
-    if (variant === "en") return { url: s.enAudioUrl, durationSec: s.durationSec };
-    if (variant === "inst") return { url: s.instUrl, durationSec: s.durationSec };
-    return { url: s.audioUrl, durationSec: s.durationSec };
+    if (variant === "en") return { url: assetPath(s.enAudioUrl), durationSec: s.durationSec };
+    if (variant === "inst") return { url: assetPath(s.instUrl), durationSec: s.durationSec };
+    return { url: assetPath(s.audioUrl), durationSec: s.durationSec };
   }
 
   function buildTrackLabel(heroId, variant) {
@@ -521,20 +555,20 @@
     const roadBtn = $("gallery-roadmap-btn");
     const roadImg = $("gallery-roadmap-img");
     if (roadBtn && roadImg) {
-      const src = state.lang === "en" ? DATA.gallery.workflowEn : DATA.gallery.workflowJa;
+      const src = assetPath(state.lang === "en" ? DATA.gallery.workflowEn : DATA.gallery.workflowJa);
       roadBtn.setAttribute("data-lightbox-img", src);
       roadImg.src = src;
       roadImg.alt = dict.galWorkflow;
     }
 
     // Store summary stats with unified units per language
-    const sum = DATA.storeSummary;
-    $("stat-live").textContent = dict.unitItems(sum.totalLiveItems);
-    $("stat-booth").textContent = dict.unitVols(sum.boothVolumes);
-    $("stat-gumroad").textContent = dict.unitItems(sum.gumroadProducts);
-    $("stat-note").textContent = dict.unitNotes(sum.notePublished);
-    $("stat-tracks").textContent = dict.unitTracks(sum.musicTracks);
-    $("stat-lists").textContent = dict.unitLists(sum.flowMusicPlaylists);
+    const sum = DATA.storeSummary || {};
+    $("stat-live").textContent = dict.unitItems(sum.totalLiveItems ?? 0);
+    $("stat-booth").textContent = dict.unitVols(sum.boothVolumes ?? 0);
+    $("stat-gumroad").textContent = dict.unitItems(sum.gumroadProducts ?? 0);
+    $("stat-note").textContent = dict.unitNotes(sum.notePublished ?? 0);
+    $("stat-tracks").textContent = dict.unitTracks(sum.originalSongsLabel);
+    $("stat-lists").textContent = dict.unitLists(sum.flowMusicPlaylists ?? 0);
 
     // Update chorus meta
     const sv = DATA.SPECIAL_SONG.variants;
@@ -566,7 +600,7 @@
       const oshiMark = state.oshiId === h.id ? '<span class="rail-oshi-mark" aria-hidden="true"></span>' : "";
 
       btn.innerHTML = `
-        <img class="rail-thumb" src="./assets/heroines/thumb_${h.pad}.webp" alt="${escapeHtml(heroDisplayName(h))}" loading="lazy" decoding="async">
+        <img class="rail-thumb" src="${assetPath(`./assets/heroines/thumb_${h.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(h))}" loading="lazy" decoding="async">
         <span class="rail-meta">
           <span class="rail-num tabular">${h.no}${oshiMark}</span>
           <span class="rail-name">${escapeHtml(surname)}</span>
@@ -608,11 +642,13 @@
 
     if (state.viewMode === "motion" && motions.length > 0) {
       const clip = motions[state.motionIndex];
+      const clipSrc = assetPath(clip.src);
+      const clipPoster = assetPath(clip.poster);
       imgEl.hidden = true;
       vidEl.hidden = false;
-      vidEl.poster = clip.poster;
-      if (vidEl.getAttribute("src") !== clip.src) {
-        vidEl.src = clip.src;
+      vidEl.poster = clipPoster;
+      if (vidEl.getAttribute("src") !== clipSrc) {
+        vidEl.src = clipSrc;
       }
       const p = vidEl.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
@@ -642,9 +678,9 @@
       picksEl.hidden = true;
       picksEl.innerHTML = "";
 
-      const src = state.viewMode === "full"
+      const src = assetPath(state.viewMode === "full"
         ? `./assets/heroines/full_${h.pad}.webp`
-        : `./assets/heroines/closeup_${h.pad}.webp`;
+        : `./assets/heroines/closeup_${h.pad}.webp`);
       imgEl.src = src;
       imgEl.alt = heroDisplayName(h);
       imgEl.classList.toggle("is-full", state.viewMode === "full");
@@ -725,15 +761,15 @@
     const offWrap = $("stage-offshots");
     offWrap.innerHTML = "";
     const offItems = offshots.map((src, idx) => ({
-      src,
+      src: assetPath(src),
       caption: I18N[state.lang].offshotCaption(heroDisplayName(h), idx + 1)
     }));
-    offshots.forEach((src, idx) => {
+    offItems.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "offshot-btn";
-      btn.setAttribute("aria-label", offItems[idx].caption);
-      btn.innerHTML = `<img src="${src}" alt="${escapeHtml(offItems[idx].caption)}" loading="eager" decoding="async">`;
+      btn.setAttribute("aria-label", item.caption);
+      btn.innerHTML = `<img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="eager" decoding="async">`;
       btn.addEventListener("click", () => openLightbox(offItems, idx, btn));
       offWrap.appendChild(btn);
     });
@@ -780,7 +816,7 @@
       row.innerHTML = `
         <span class="track-num">${h.no}</span>
         <span class="track-name-cell">
-          <img class="track-mini-thumb" src="./assets/heroines/thumb_${h.pad}.webp" alt="" loading="lazy" decoding="async">
+          <img class="track-mini-thumb" src="${assetPath(`./assets/heroines/thumb_${h.pad}.webp`)}" alt="" loading="lazy" decoding="async">
           <span class="track-title-wrap">
             <span class="track-hero-label">${escapeHtml(heroDisplayName(h))}</span>
             <span class="track-sub-label">${escapeHtml(s.title)}</span>
@@ -811,7 +847,7 @@
     const grid = $("newyear-grid");
     grid.innerHTML = "";
     const items = DATA.gallery.newyear.map((n) => ({
-      src: n.img,
+      src: assetPath(n.img),
       caption: state.lang === "en" ? n.nameEn : n.nameJa
     }));
     items.forEach((item, idx) => {
@@ -877,8 +913,8 @@
       card.innerHTML = `
         <div class="pair-card-head">
           <div class="pair-avatars">
-            <img class="pair-avatar-img" src="./assets/heroines/thumb_${ha.pad}.webp" alt="${escapeHtml(heroDisplayName(ha))}" loading="lazy" decoding="async">
-            <img class="pair-avatar-img" src="./assets/heroines/thumb_${hb.pad}.webp" alt="${escapeHtml(heroDisplayName(hb))}" loading="lazy" decoding="async">
+            <img class="pair-avatar-img" src="${assetPath(`./assets/heroines/thumb_${ha.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(ha))}" loading="lazy" decoding="async">
+            <img class="pair-avatar-img" src="${assetPath(`./assets/heroines/thumb_${hb.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(hb))}" loading="lazy" decoding="async">
             <span class="emblem-box pair-emblem-mini" aria-hidden="true">${DATA.emblemSvg(ha, `p${p.num}a`)}</span>
             <span class="emblem-box pair-emblem-mini" aria-hidden="true">${DATA.emblemSvg(hb, `p${p.num}b`)}</span>
           </div>
@@ -915,7 +951,7 @@
       card.innerHTML = `
         <button type="button" class="cast-select-btn" data-select-cast="${h.id}">
           <span class="cast-thumb-wrap">
-            <img src="./assets/heroines/closeup_${h.pad}.webp" alt="${escapeHtml(heroDisplayName(h))}" loading="lazy" decoding="async">
+            <img src="${assetPath(`./assets/heroines/closeup_${h.pad}.webp`)}" alt="${escapeHtml(heroDisplayName(h))}" loading="lazy" decoding="async">
           </span>
           <span class="cast-body">
             <span class="cast-no">${h.no} · ${h.vol}</span>
@@ -998,7 +1034,7 @@
   }
 
   function toggleVoice(heroId) {
-    const url = DATA.VOICE_MAP[String(heroId)];
+    const url = assetPath(DATA.VOICE_MAP[String(heroId)]);
     if (!url) return;
     const isSameActive = state.isPlaying && state.audioKind === "voice" && state.audioHeroId === heroId;
     if (isSameActive) {
@@ -1154,6 +1190,10 @@
   /* ---- Language Switch ---- */
   function setLang(lang) {
     if (lang !== "ja" && lang !== "en") return;
+    if (ASSET_BASE === ".." && lang === "ja") {
+      window.location.href = "../index.html";
+      return;
+    }
     state.lang = lang;
     applyStaticI18n();
     renderRail();
@@ -1222,13 +1262,13 @@
     $("stage-zoom-btn").addEventListener("click", (e) => {
       const h = getHero(state.heroId);
       const motions = DATA.MOTION_MAP[String(h.id)] || [];
-      let src = `./assets/heroines/closeup_${h.pad}.webp`;
+      let src = assetPath(`./assets/heroines/closeup_${h.pad}.webp`);
       let modeLabel = t("viewCloseup");
       if (state.viewMode === "full") {
-        src = `./assets/heroines/full_${h.pad}.webp`;
+        src = assetPath(`./assets/heroines/full_${h.pad}.webp`);
         modeLabel = t("viewFull");
       } else if (state.viewMode === "motion" && motions.length > 0) {
-        src = motions[state.motionIndex].poster;
+        src = assetPath(motions[state.motionIndex].poster);
         modeLabel = t("viewMotion");
       }
       openLightbox([{ src, caption: I18N[state.lang].stageZoomCaption(heroDisplayName(h), modeLabel) }], 0, e.currentTarget);

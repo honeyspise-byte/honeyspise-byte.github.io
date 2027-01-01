@@ -8,11 +8,11 @@ window.HSGS_DATA = {
     "./assets/brand/brand_asset_3.jpg"
   ],
   "storeSummary": {
-    "totalLiveItems": 29,
-    "boothVolumes": 14,
+    "totalLiveItems": 30,
+    "boothVolumes": 15,
     "gumroadProducts": 15,
-    "notePublished": 50,
-    "musicTracks": 33,
+    "notePublished": 57,
+    "originalSongsLabel": "Original Songs",
     "flowMusicPlaylists": 16
   },
   "links": {
@@ -20,6 +20,8 @@ window.HSGS_DATA = {
     "youtube": "https://www.youtube.com/channel/UCz1gHvRnNPOtn4AuuI_lbFg",
     "booth": "https://honey-spice.booth.pm/",
     "gumroad": "https://honeyspice.gumroad.com/",
+    "itch": "https://honeyspise.itch.io/",
+    "itchMiniGameLab": "https://honeyspise.itch.io/hsgs-mini-game-lab",
     "x": "https://x.com/haneyspise",
     "note": "https://note.com/haneyspise",
     "bluesky": "https://bsky.app/profile/haneyspise.bsky.social",
@@ -471,16 +473,16 @@ window.HSGS_DATA = {
       "archetypeEn": "Star Idol × Backstage Secret Smile",
       "taglineJa": "ステージの笑顔の裏に、あなただけの距離。",
       "taglineEn": "Behind the stage lights, a smile meant only for you.",
-      "catchphraseJa": "「ステージの上じゃ言えないこと……今なら全部、教えてあげる♡」",
-      "catchphraseEn": "\"Things I can't say on stage... I'll tell you all of them right now♡\"",
+      "catchphraseJa": "「ステージの上じゃ言えないこと……今なら全部、教えてあげる。」",
+      "catchphraseEn": "\"Things I can't say on stage... I'll tell you all of them right now.\"",
       "jobJa": "デビュー5年目の国民的トップソロアイドル",
       "jobEn": "5th-Year Chart-Topping National Solo Idol",
       "charmJa": "160cm / シャンパンゴールドゆるカールロング＋金星ヘアピン / 紫×金グラデの星瞳",
       "charmEn": "160cm / Champagne-gold loose curls + gold star hairpin / Starry violet-gold eyes",
       "favJa": "はちみつレモン・スムージー ／ 星形クッキー＆いちご大福",
       "favEn": "Honey lemon & fruit smoothie / Star cookies & strawberry daifuku",
-      "diaryJa": "愛莉ちゃん、ステージではキラキラのアイドル。でも舞台裏ではちょっと甘えんぼさん⭐",
-      "diaryEn": "Airi-chan shines on stage, and backstage she's the sweetest cozy sweetheart⭐",
+      "diaryJa": "愛莉ちゃん、ステージでは華やかなアイドル。でも舞台裏ではちょっと甘えんぼさん。",
+      "diaryEn": "Airi-chan shines on stage, and backstage she's the sweetest cozy sweetheart.",
       "motifKey": "tiara",
       "colors": {
         "main": "#d9a126",
@@ -497,7 +499,7 @@ window.HSGS_DATA = {
       "b": 2,
       "nameJa": "熱×氷の看板コンビ",
       "nameEn": "Fire & Ice Mascot Duo",
-      "catJa": "初期×初期 · ★おすすめ1位",
+      "catJa": "初期×初期 · おすすめ1位",
       "catEn": "Gen 1 × Gen 1 (#1 Pick)",
       "dynJa": "テンション高めの緋月に氷室が淡々と返すが、二人きりになるとそっと袖をつかんで甘える逆転関係。",
       "dynEn": "Cheerful Kohane meets cool Saya — until quiet streets make Saya gently tug her sleeve.",
@@ -553,7 +555,7 @@ window.HSGS_DATA = {
       "catEn": "Gen 1 × Gen 2",
       "dynJa": "154cm×151cmの小柄正反対コンビ。互いの魅力を褒め合いながらウインク勝負に発展。",
       "dynEn": "Petite opposites who end their wink rivalry laughing together.",
-      "komaJa": "4コマ予告：最強ウインク選手権のはずが、失敗して仲良しオフショットに！",
+      "komaJa": "4コマ予告：本気ウインク選手権のはずが、失敗して仲良しオフショットに！",
       "komaEn": "4-Koma Preview: A killer-wink showdown that melts into matching giggles."
     },
     {
