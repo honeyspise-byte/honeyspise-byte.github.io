@@ -17,6 +17,7 @@ window.HSGS_DATA = {
   },
   "links": {
     "tiktok": "https://www.tiktok.com/@weekly_honey_spice",
+    "instagram": "https://www.instagram.com/honeyspise/",
     "youtube": "https://www.youtube.com/channel/UCz1gHvRnNPOtn4AuuI_lbFg",
     "booth": "https://honey-spice.booth.pm/",
     "gumroad": "https://honeyspice.gumroad.com/",
