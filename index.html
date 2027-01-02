@@ -399,7 +399,7 @@
       <div class="container">
         <div class="vee-poster">
           <div class="vee-stage-media">
-            <button type="button" class="poster-zoom-trigger" data-lightbox-img="./assets/vee/vee_stage_full.webp" data-lightbox-cap-ja="EX-01 Vee ステージビジュアル（26歳）" data-lightbox-cap-en="EX-01 Vee Stage Visual (Age 26)">
+            <button type="button" class="poster-zoom-trigger" data-lightbox-img="./assets/vee/vee_stage_full.webp" data-lightbox-cap-ja="EX-01 Vee ステージビジュアル（26歳）" data-lightbox-cap-en="EX-01 Vee Stage Visual (Age 26)" data-lightbox-lore-ja="夜のラウンジで英語ソウル＆ジャズを歌う特別枠ゲスト。アルバム『Electric Honey』公開中。" data-lightbox-lore-en="Special guest vocalist performing English soul &amp; jazz from Electric Honey.">
               <img src="./assets/vee/vee_stage_full.webp" alt="EX-01 Vee" loading="lazy" decoding="async">
             </button>
           </div>
@@ -424,10 +424,10 @@
               </div>
             </dl>
             <div class="vee-sub-thumbs">
-              <button type="button" class="sub-thumb-btn" data-lightbox-img="./assets/vee/vee_off_loft.webp" data-lightbox-cap-ja="EX-01 Vee ロフトオフショット" data-lightbox-cap-en="EX-01 Vee Loft Offshot">
+              <button type="button" class="sub-thumb-btn" data-lightbox-img="./assets/vee/vee_off_loft.webp" data-lightbox-cap-ja="EX-01 Vee ロフトオフショット" data-lightbox-cap-en="EX-01 Vee Loft Offshot" data-lightbox-lore-ja="レコードに囲まれたレコーディングロフトでのオフ時間。穏やかで温かいハニーハスキーの声。" data-lightbox-lore-en="Quiet off-stage moments in the sunlit vinyl loft recording studio.">
                 <img src="./assets/vee/vee_off_loft.webp" alt="Vee Loft" loading="lazy" decoding="async">
               </button>
-              <button type="button" class="sub-thumb-btn is-emblem" data-lightbox-img="./assets/vee/vee_emblem.webp" data-lightbox-cap-ja="EX-01 Vee エンブレム" data-lightbox-cap-en="EX-01 Vee Emblem">
+              <button type="button" class="sub-thumb-btn is-emblem" data-lightbox-img="./assets/vee/vee_emblem.webp" data-lightbox-cap-ja="EX-01 Vee エンブレム" data-lightbox-cap-en="EX-01 Vee Emblem" data-lightbox-lore-ja="EX-01 Valerie &quot;Vee&quot; Sterling · 公式シンボルマーク（v3 案A 決定版）" data-lightbox-lore-en="EX-01 Valerie &quot;Vee&quot; Sterling · Official Emblem (v3 Plan A)">
                 <img src="./assets/vee/vee_emblem.webp" alt="Vee Emblem" loading="lazy" decoding="async">
               </button>
             </div>
@@ -664,7 +664,7 @@
   <button type="button" class="dock-reopen-btn" id="dock-reopen-btn" hidden data-i18n="dockReopen">音楽バーを開く</button>
 
   <!-- ライトボックス -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-describedby="lightbox-lore" hidden>
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox-dialog">
       <div class="lightbox-top">
@@ -678,6 +678,7 @@
       <div class="lightbox-body">
         <img id="lightbox-img" src="./assets/heroines/closeup_01.webp" alt="">
       </div>
+      <p class="lightbox-lore" id="lightbox-lore" hidden></p>
     </div>
   </div>
 

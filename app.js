@@ -716,7 +716,8 @@
     stageEmb.innerHTML = `<button type="button" class="stage-emblem-btn" aria-label="${escapeHtml(embAria)}">${renderEmblemImg(h, { lazy: false, decorative: false })}</button>`;
     const embBtn = stageEmb.querySelector(".stage-emblem-btn");
     if (embBtn) {
-      embBtn.addEventListener("click", () => openLightbox([{ src: embSrc, caption: embLabel }], 0, embBtn));
+      const embLore = state.lang === "en" ? `${h.no} ${h.nameEn} · ${h.jobEn}` : `${h.no} ${h.nameJa} · ${h.jobJa}`;
+      embBtn.addEventListener("click", () => openLightbox([{ src: embSrc, caption: embLabel, lore: embLore }], 0, embBtn));
     }
 
     // Identity
@@ -784,9 +785,13 @@
     const offshots = DATA.OFFSHOTS_MAP[String(h.id)] || [];
     const offWrap = $("stage-offshots");
     offWrap.innerHTML = "";
+    const offLore = state.lang === "en"
+      ? `${stripDecor(h.catchphraseEn)} — ${h.taglineEn}`
+      : `${stripDecor(h.catchphraseJa)} — ${h.taglineJa}`;
     const offItems = offshots.map((src, idx) => ({
       src: assetPath(src),
-      caption: I18N[state.lang].offshotCaption(heroDisplayName(h), idx + 1)
+      caption: I18N[state.lang].offshotCaption(heroDisplayName(h), idx + 1),
+      lore: offLore
     }));
     offItems.forEach((item, idx) => {
       const btn = document.createElement("button");
@@ -1203,6 +1208,12 @@
     img.src = item.src;
     img.alt = item.caption || "";
     $("lightbox-caption").textContent = item.caption || "";
+    const loreEl = $("lightbox-lore");
+    if (loreEl) {
+      const loreText = item.lore || "";
+      loreEl.textContent = loreText;
+      loreEl.hidden = !loreText;
+    }
     const multi = state.lbItems.length > 1;
     $("lightbox-prev").hidden = !multi;
     $("lightbox-next").hidden = !multi;
@@ -1347,7 +1358,10 @@
         const cap = state.lang === "en"
           ? btn.getAttribute("data-lightbox-cap-en")
           : btn.getAttribute("data-lightbox-cap-ja");
-        openLightbox([{ src, caption: cap || "" }], 0, btn);
+        const lore = state.lang === "en"
+          ? btn.getAttribute("data-lightbox-lore-en")
+          : btn.getAttribute("data-lightbox-lore-ja");
+        openLightbox([{ src, caption: cap || "", lore: lore || "" }], 0, btn);
       });
     });
 

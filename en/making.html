@@ -260,7 +260,7 @@
         <img id="img-roadmap" src="../assets/gallery/hsgs_workflow_roadmap.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="roadmap-cap" class="font-bold">Honey &amp; Spice Workflow &amp; Roadmap (28 Store Items · 24 Books Live · 16 Flow Music Playlists · 30 Offshots)</span>
+          <span id="roadmap-cap" class="font-bold">Honey &amp; Spice Workflow &amp; Roadmap (30 Store Items · 24 Books Live · 16 Flow Music Playlists · 30 Offshots)</span>
           <span class="font-extrabold text-amber-300 whitespace-nowrap">🔍 <span id="zoom-lbl-3">Zoom HD</span></span>
         </div>
       </div>
@@ -331,11 +331,16 @@
     </section>
 
     <footer class="pt-6 border-t border-rose-200/60 text-center pb-6">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600 mb-2">
+        <a href="https://www.instagram.com/honeyspise/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-600 transition">Instagram (@honeyspise)</a>
+        <a href="https://bsky.app/profile/haneyspise.bsky.social" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 transition">Bluesky</a>
+        <a href="https://honeyspise.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-600 transition">itch.io</a>
+      </div>
       <p id="footer-note" class="text-xs text-slate-500 leading-relaxed">
         *All illustrations and videos are AI-generated works (#AIGenerated).<br />
         All characters are original adult characters (ages 20–24, all-ages content).
       </p>
-      <p class="text-xs text-slate-400 mt-2 font-medium">&copy; 2026 Honey &amp; Spice (HSGs AI Making Lab)</p>
+      <p class="text-xs text-slate-400 mt-2 font-medium">&copy; 2026–2027 Honey &amp; Spice (HSGs AI Making Lab)</p>
     </footer>
   </main>
 
@@ -356,7 +361,7 @@
       heroines: 10,
       volumesLive: 12,
       booksLive: 24,
-      productsLive: 28,
+      productsLive: 30,
       tracksTotal: 33,
       offshotsTotal: 30
     };
@@ -524,7 +529,7 @@
     const MILESTONES = [
       { valueJa: `${SITE_STATS.heroines}名`, valueEn: `${SITE_STATS.heroines}`, labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
       { valueJa: `${SITE_STATS.productsLive}商品`, valueEn: `${SITE_STATS.productsLive}`, labelJa: `日英${SITE_STATS.booksLive}冊＋入門＆まとめ割`, labelEn: `${SITE_STATS.booksLive} Books + Sampler & Bundle`, cls: 'text-amber-600' },
-      { valueJa: `${SITE_STATS.tracksTotal}曲`, valueEn: `${SITE_STATS.tracksTotal}`, labelJa: '10人×3種＋全員合唱', labelEn: 'Tracks (10×3 + Chorus)', cls: 'text-sky-600' },
+      { valueJa: 'Original', valueEn: 'Original', labelJa: '10人×3種＋全員合唱（Songs）', labelEn: 'Original Songs (10×3 + Chorus)', cls: 'text-sky-600' },
       { valueJa: `${SITE_STATS.offshotsTotal}枚`, valueEn: `${SITE_STATS.offshotsTotal}`, labelJa: '全10名無料オフショット', labelEn: 'Free Offshots (All 10)', cls: 'text-purple-600' },
       { valueJa: '3+1名', valueEn: '3+1', labelJa: '独立検品＋学び監視役', labelEn: 'Blind QA + Monitor', cls: 'text-emerald-600' }
     ];
@@ -538,6 +543,28 @@
     ];
 
     const EVOLUTION_LOGS = [
+      {
+        date: '2027-01-02', cat: 'media',
+        badgeJa: '🎵 音楽・動画', badgeEn: '🎵 Music & Video',
+        badgeCls: 'bg-rose-100 text-rose-800',
+        titleJa: 'Instagram（@honeyspise）開設＆Google Flow 短尺「黄金1周サイクル v1.1」確立',
+        titleEn: 'Launched Instagram (@honeyspise) & Verified Google Flow Short-Form Standard v1.1',
+        descJa: 'Reels専用の公式Instagramを開設し、公式サイトのSNS導線へ追加しました。短尺動画は冒頭0.33秒同倍率フラッシュフォワード×拍頭ハードカット（H1×T1）と #AI生成 安全圏配置（y=300）を標準化し、YouTube向け背景完全固定v5二言語歌詞MV（Vol.01〜03）も稼働開始しました。',
+        descEn: 'Launched our Reels-only official Instagram (@honeyspise) linked from the portal, standardized the 0.33s same-scale flash-forward + beat-hit hard cut (H1xT1) short-form template with IG 3:4-safe #AIgenerated badge placement (y=300), and started our static-background v5 bilingual lyric MV line.',
+        tipJa: '学び：冒頭の同倍率先出しと固定背景は、視聴者の離脱・酔いを抑えて複数媒体へ展開しやすい。',
+        tipEn: 'Takeaway: Same-scale opening hooks and locked backgrounds keep viewers comfortable across every vertical and wide channel.'
+      },
+      {
+        date: '2027-01-01', cat: 'site',
+        badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
+        badgeCls: 'bg-amber-100 text-amber-900',
+        titleJa: '全12名公式シンボルマーク v3 案A決定版＆全30商品・itch.io 導線統一',
+        titleEn: 'Official Symbol Marks v3 Plan A (12 Cast) & 30 Live Store Items + itch.io Hub',
+        descJa: '本編10名＋EX-01 Vee＋EX-02 外部コーチの公式シンボルマークを統一白銀ベゼル版（v3 案A）へ刷新し、公式サイト・ロッカー・ミニゲームへ反映。BOOTH 15・Gumroad 15の全30商品体制に加え、itch.io と Lightbox 1行セリフ表示を統合しました。',
+        descEn: 'Rolled out unified v3 Plan A circular emblems for all 10 heroines plus EX-01 Vee and EX-02 External Coach across the portal and mini-games, synced 30 live store items (15 BOOTH / 15 Gumroad), and integrated itch.io plus bilingual Lightbox captions.',
+        tipJa: '学び：共通サイズ・透過ベゼルで紋章を揃えると、ダーク面でもライト面でも一瞬で識別できる。',
+        tipEn: 'Takeaway: A shared bezel and circular cutout keeps every character emblem crisp on both dark and light UI surfaces.'
+      },
       {
         date: '2026-12-29', cat: 'site',
         badgeJa: '🌐 サイト進化', badgeEn: '🌐 Portal',
