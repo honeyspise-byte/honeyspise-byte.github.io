@@ -252,7 +252,7 @@
 
       <div onclick="openLightbox(getRoadmapSrc(), document.getElementById('roadmap-cap').textContent)"
            class="group relative rounded-2xl overflow-hidden border border-purple-200 bg-white cursor-zoom-in shadow-sm">
-        <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
+        <img id="img-roadmap" src="./assets/gallery/hsgs_workflow_roadmap_ja.webp?v=20270102" alt="Honey &amp; Spice workflow roadmap" loading="lazy"
              class="w-full h-auto block group-hover:scale-[1.01] transition duration-300" />
         <div class="px-4 py-2.5 bg-slate-900/90 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
           <span id="roadmap-cap" class="font-bold">ハニースパイス ワークフロー＆ロードマップ（全30商品・日英24冊公開済・Flow Music全16リスト・オフショット30枚）</span>
@@ -523,8 +523,8 @@
 
     const MILESTONES = [
       { valueJa: `${SITE_STATS.heroines}名`, valueEn: `${SITE_STATS.heroines}`, labelJa: 'ヒロイン外見統一', labelEn: 'Heroines Unified', cls: 'text-rose-600' },
-      { valueJa: `${SITE_STATS.productsLive}商品`, valueEn: `${SITE_STATS.productsLive}`, labelJa: `日英${SITE_STATS.booksLive}冊＋入門＆まとめ割`, labelEn: `${SITE_STATS.booksLive} Books + Sampler & Bundle`, cls: 'text-amber-600' },
-      { valueJa: 'Original', valueEn: 'Original', labelJa: '10人×3種＋全員合唱（Songs）', labelEn: 'Original Songs (10×3 + Chorus)', cls: 'text-sky-600' },
+      { valueJa: `${SITE_STATS.productsLive}商品`, valueEn: `${SITE_STATS.productsLive}`, labelJa: `日英${SITE_STATS.booksLive}冊＋入門・まとめ割・音源`, labelEn: `${SITE_STATS.booksLive} Books + Sampler, Bundle & Audio`, cls: 'text-amber-600' },
+      { valueJa: 'Original Songs', valueEn: 'Original Songs', labelJa: '公式楽曲（JP / EN / Inst）', labelEn: 'Official Tracks (JP / EN / Inst)', cls: 'text-sky-600' },
       { valueJa: `${SITE_STATS.offshotsTotal}枚`, valueEn: `${SITE_STATS.offshotsTotal}`, labelJa: '全10名無料オフショット', labelEn: 'Free Offshots (All 10)', cls: 'text-purple-600' },
       { valueJa: '3+1名', valueEn: '3+1', labelJa: '独立検品＋学び監視役', labelEn: 'Blind QA + Monitor', cls: 'text-emerald-600' }
     ];
@@ -858,8 +858,8 @@
 
     function getRoadmapSrc() {
       return lang === 'ja'
-        ? './assets/gallery/hsgs_workflow_roadmap_ja.webp?v=33'
-        : './assets/gallery/hsgs_workflow_roadmap.webp?v=33';
+        ? './assets/gallery/hsgs_workflow_roadmap_ja.webp?v=20270102'
+        : './assets/gallery/hsgs_workflow_roadmap.webp?v=20270102';
     }
 
     function syncPlay() { v0.play().catch(() => {}); v4.play().catch(() => {}); }

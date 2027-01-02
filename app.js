@@ -566,7 +566,7 @@
     // Store summary stats with unified units per language
     const sum = DATA.storeSummary || {};
     $("stat-live").textContent = dict.unitItems(sum.totalLiveItems ?? 0);
-    $("stat-booth").textContent = dict.unitVols(sum.boothVolumes ?? 0);
+    $("stat-booth").textContent = dict.unitItems(sum.boothVolumes ?? 0);
     $("stat-gumroad").textContent = dict.unitItems(sum.gumroadProducts ?? 0);
     $("stat-note").textContent = dict.unitNotes(sum.notePublished ?? 0);
     $("stat-tracks").textContent = dict.unitTracks(sum.originalSongsLabel);
